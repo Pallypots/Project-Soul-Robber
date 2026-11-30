@@ -1562,3 +1562,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x47450 (heap allocate from the top) hard after 4 tries: all events match except the call order; cl always lays the failure unlock loop after the carve (0x47240) path, the original puts it first (the sibling 0x47390 works only because its search is a call). Tried if/else swap, goto, optimize("s"). Draft removed.
 - r4g_10 PASS: 0x1B85B0 (skin nodes init; r4g.h: R4gModel root88/countC0/itemsC4, R4gSkinNode type8C/srcF4/dataF8, new R4gSkelHdr/R4gSkinData; all r4g.h users rebuilt, full check passes). A volatile member pointer reproduces the placement-new null check.
 - m1_402 PASS: 0x5D400 (debug axes), 0x5D510 (debug sphere), 0x3A9A0 (axes at size s). Colour unpacked into a volatile uint8 cb[4] in the slot order each original uses.
+- r1i_19 PASS: 0x1A9F0 (camera update; R1iCam fits as is).
