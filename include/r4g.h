@@ -107,12 +107,17 @@ typedef struct R4gBoneDesc {   /* 0x50 bytes */
 } R4gBoneDesc;
 typedef struct R4gSubInfo { int32_t f00; R4gBoneDesc *bones04; uint8_t unk08[4]; int32_t size0C; } R4gSubInfo;  /* 0x10 bytes */
 typedef struct R4gModelInfo { uint8_t *base; R4gSubInfo *subs; } R4gModelInfo;
+struct R4gSkinNode;
 typedef struct R4gModel {     /* model / mesh owning the draw nodes */
-    uint8_t  unk00[0xB4];
+    uint8_t  unk00[0x88];
+    struct R4gSkinNode *root88; /* +0x88 root skin node (0x1B85B0) */
+    uint8_t  unk8C[0xB4 - 0x8C];
     void    *texB4;           /* +0xB4 (texture, see r4b) */
     void    *iB8;             /* +0xB8 */
     R4gModelInfo *infoBC;     /* +0xBC */
-    uint8_t  unkC0[0xCC - 0xC0];
+    int32_t  countC0;         /* +0xC0 node count */
+    struct R4gSkinNode *itemsC4; /* +0xC4 */
+    uint8_t  unkC8[0xCC - 0xC8];
     float    vCC[4];          /* +0xCC */
     uint8_t  unkDC[0xE0 - 0xDC];
     int32_t  iE0, iE4;        /* +0xE0 */
@@ -168,7 +173,8 @@ typedef struct R4gSkinNode {  /* 0x110 bytes */
     struct R4gSkinNode *parent80; /* +0x80 */
     struct R4gSkinNode *sib84;    /* +0x84 */
     struct R4gSkinNode *child88;  /* +0x88 */
-    uint8_t  unk8C[0xB0 - 0x8C];
+    int32_t  type8C;          /* +0x8C node type (13 = skin) */
+    uint8_t  unk90[0xB0 - 0x90];
     int32_t  iB0;             /* +0xB0 */
     int32_t  subB4;           /* +0xB4 */
     R4gBoneDesc *descB8;      /* +0xB8 */
@@ -181,12 +187,28 @@ typedef struct R4gSkinNode {  /* 0x110 bytes */
     int32_t  iD4;             /* +0xD4 */
     float    vD8[4];          /* +0xD8 */
     int32_t  fmtE8, fmtEC;    /* +0xE8 */
-    uint8_t  unkF0[0xFC - 0xF0];
+    uint8_t  unkF0[4];
+    int32_t  srcF4;           /* +0xF4 value from the mesh data (+0x80) */
+    void    *dataF8;          /* +0xF8 mesh data +0x90 */
     int16_t  boneFC;          /* +0xFC */
     uint8_t  unkFE[2];
     float    v100[4];         /* +0x100 */
 } R4gSkinNode;
 void r4g_SkinLinkNode(R4gModel *m, R4gSkinNode *base, int idx);   /* 0x001B8410 */
+/* Skeleton image header (R4gModelInfo.base): root index and the 0x50-byte bone table. */
+typedef struct R4gSkelHdr {
+    uint8_t  unk00[0x0C];
+    int32_t  root0C;          /* +0x0C root node index */
+    uint8_t  unk10[0x10];
+    R4gBoneDesc bones[1];     /* +0x20 */
+} R4gSkelHdr;
+/* Mesh data block at image base + R4gBoneDesc.off08. */
+typedef struct R4gSkinData {
+    uint8_t  unk00[0x80];
+    int32_t  v80;             /* +0x80 */
+    uint8_t  unk84[0x0C];
+    uint8_t  data90[1];       /* +0x90 */
+} R4gSkinData;
 
 /* ------------------------------------------------------------ music tracks (0x0019B6A0, 0x0019B800) */
 typedef struct R4gSeqPart { int16_t id; uint16_t vol; uint16_t a; uint16_t b; } R4gSeqPart;
