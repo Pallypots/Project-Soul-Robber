@@ -1352,3 +1352,7 @@ va,name,state,source,obj,waivers,notes
 0x0017e9b0,m1_AiCharge17E9B0,Structurally compared,src/game/m1_389.c,build/obj_m1/m1_389.obj,,new include/m1_enemy4.h; volatile copy keeps the signed range tests
 0x0017e720,m1_ChargeShots17E720,Structurally compared,src/game/m1_389.c,build/obj_m1/m1_389.obj,,regargs s=EAX; M1Enemy4State shot slots
 0x0017e5d0,m1_AiRetire17E5D0,Structurally compared,src/game/m1_389.c,build/obj_m1/m1_389.obj,,M1Enemy4State pool (same records as r3_recs3FDED8; to merge)
+0x00056800,m1_SaveStep056800,Structurally compared,src/game/m1_390.c,build/obj_m1/m1_390.obj,,new include/m1_save.h (M1SaveData + save sequence globals)
+0x000568c0,m1_LoadStep0568C0,Structurally compared,src/game/m1_390.c,build/obj_m1/m1_390.obj,,M1SaveData.slots (Hypothesis on slot base 0x122AB0)
+0x00056980,m1_ContinueStep056980,Structurally compared,src/game/m1_390.c,build/obj_m1/m1_390.obj,,M1SaveData.slots
+0x000543c0,m1_RoomRead0543C0,Structurally compared,src/game/m1_gs11.c,build/obj_m1/m1_gs11.obj,,/GS; regargs n=ECX; M1SaveData.roomBuf; volatile copy keeps the signed range tests
