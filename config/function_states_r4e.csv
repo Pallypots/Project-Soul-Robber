@@ -51,3 +51,5 @@ va,name,state,source,obj,waivers,notes
 0x001a2370,r4e_DrawVertexBlockFmt,Structurally compared,src/game/r4e_6.c,build/obj_r4e/r4e_6.obj,,"stack args (fmt h); alias keeps the two draw calls"
 0x001ae060,r4e_MatInverseRigid,Structurally compared,src/game/r4e_24.c,build/obj_r4e/r4e_24.obj,,stack args (d s); -1.0 multiplies written with SSE intrinsics so cl keeps them
 0x001ae140,r4e_ProjectToScreen,Structurally compared,src/game/r4e_24.c,build/obj_r4e/r4e_24.obj,,stack args (out p); SSE intrinsics keep the multiply order and cvttss2si truncation
+0x001a76a0,r4e_SetBrightness,Structurally compared,src/game/r4e_gs1.c,build/obj_r4e/r4e_gs1.obj,,"Build a linear gamma ramp from the brightness option (-255..255) and apply it with the statically linked D3D SetGammaRamp (flags 2); volatile scale/base keep the x87 loop; /GS."
+0x001ae650,r4e_TriVbCreate,Structurally compared,src/game/r4e_25.c,build/obj_r4e/r4e_25.obj,,"Create a 48-byte vertex buffer and copy in one coloured triangle; returns E_FAIL when creation fails. Volatile stack array and size mode keep the stack build plus rep movsd copy."

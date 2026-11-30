@@ -1547,3 +1547,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_395 PASS: 0x13D3F0 (thrower shot release; new include/m1_enemy5.h M1Enemy5State.shot[3] +0x34; m1_344.c M1St344 to merge).
 - m1_396 PASS: 0x34110 (effect part path; twin of 0x34050; m1_fpNameFmt261500b second symbol for the pooled string).
 - m1_397 PASS: 0x1A38C0 (string erase; new include/m1_str.h M1String; volatile zero written as "n > zero" keeps the jbe; m1_220.c M1Str to merge).
+- r4f_gs1 PASS: 0x1AD1B0 (XACT wave bank open; R4fSlot; bank names table 0x337F08 of char[20]).
+- r4e_gs1 PASS: 0x1A76A0 (brightness gamma ramp; 1/255 is a literal, not a symbol; volatile scale/base keep the memory-based x87 loop).
+- r4e_25 PASS: 0x1AE650 (test triangle vertex buffer; volatile local array stops cl writing straight into the locked buffer; optimize("s") for rep movsd).
+- Not code / mis-sized: 0x64240 is a jump table (data); 0x6DC70 jump-table cases lie past its listed end; 0x101910 is a switch continuing past its listed end.
