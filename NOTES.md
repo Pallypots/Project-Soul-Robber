@@ -1509,3 +1509,15 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x79910: hard after 3 tries (cl folds the found-row copy into the shared final copy; original keeps three copy sites).
 - m1_368 PASS: 0x6CA50 (new shared header include/m1_fan.h), 0x75850 (new shared header include/m1_uvanim.h).
 - r1k_12 PASS: 0x45C60 (title star init; was an m1 register-input skip, belongs with r1k stars).
+- m1_369 PASS: 0xA9440 (shared include/m1_voice.h). m1_370 PASS: 0x34050 (cases in source order default/11/1; the kind-1 call names its own copy of the pooled format literal, otherwise cl merges it into default).
+- Hard: 0x33F30 / 0x33FC0 (effect sound/light paths): cl cross-jumps the two printf calls into one shared tail (push args then jmp); tried case order, separate literal copies, per-case accumulate.
+- m1_372 PASS: 0x52F30 (character data folder; regargs sub=EAX kind=EDX buf=ESI). Hard: 0x52FD0 (particle path): cl cross-jumps the identical printf tails (even with per-site literal aliases, the 4-arg kind-6 call joins the shared tail); the original keeps 5 separate calls.
+- m1_374 PASS: 0x98230 (entity overlap; new shared include/m1_ent.h: M1Ent table at 0x4242C0, M1Volume). Old per-area copies of this table (aa0.h, aab.h, ac0.h, r6*.h) still to merge.
+- 0x183C40 skip: returns its float in XMM0 (angle to player wrapped to +-pi); C float returns use st0. Same blocker as 0x3B350.
+- 0x1B2A30 later: packs a 16-byte GPU descriptor with bitfields (words 2-3 look like a 64-bit bitfield: cdq before the store); write as a typed bitfield struct.
+- m1_374 PASS: 0x98130 (kinds 2/4/5 overlap), 0x18BBB0 (actor overlap; M1Actor.id), 0xBD670 (effect on held object; M1Player.held, new M1FxSlot in m1_fx.h). Other per-file copies of the 0x41E2A0 effect table (M1EntE0, M1Fx139, M1Slot138, M3Fx25) still to merge.
+- m1_375 PASS: 0x11F520 (hover height; new include/m1_flyer.h M1FlyerState, M1EnemyAi.climb +0x7C). Reopens 0x120C80.
+- m1_376 PASS: 0x120C80 (hover flight; M1FlyerState gains point/from/to/t and look blend; M1EnemyAi.move[4] at +0x78, climb = move[1]). Separate file so 0x11F520 is not inlined.
+- m1_377 PASS: 0x1E8C0 (motion copy; new include/m1_motion.h: M1MotionCtl/Node/Link/Obj/Rig).
+- m1_378 PASS: 0x81930 (bounding tree finish; new include/m1_bvh.h).
+- m1_379/m1_380 PASS: 0x811D0 (leaf bounds), 0x81850 (subtree measure), each in its own file so callers do not inline them.

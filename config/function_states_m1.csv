@@ -1329,3 +1329,14 @@ va,name,state,source,obj,waivers,notes
 0x000c2a40,m1_PlActRun0C2A40,Structurally compared,src/game/m1_367.c,build/obj_m1/m1_367.obj,,"Run the player current action from the handler table of its costume set; special modes 4 and 5 go to 0xBD770 (which takes the player in esi; written as an ordinary parameter)."
 0x0006ca50,m1_FanLayout06CA50,Structurally compared,src/game/m1_368.c,build/obj_m1/m1_368.obj,,"Lay out a fan: create each slot (0x6C270, which takes index/owner/id in eax/ecx/edx; written as ordinary parameters) and spread the slot angles evenly over the span."
 0x00075850,m1_UvAnimStepB075850,Structurally compared,src/game/m1_368.c,build/obj_m1/m1_368.obj,,"Step the second UV-animation list: advance to the next key when its time is reached (wrapping), add the frame time and apply the UVs (0x75780 takes model/part/uv in eax/ebx/edi; written as ordinary parameters)."
+0x000a9440,m1_VoiceStartFade0A9440,Structurally compared,src/game/m1_369.c,build/obj_m1/m1_369.obj,,typed M1Voice (include/m1_voice.h)
+0x00034050,m1_FxPath034050,Structurally compared,src/game/m1_370.c,build/obj_m1/m1_370.obj,,regargs mode=EAX buf=ECX kind=EBX; kind-1 path uses its own (linker-pooled) copy of the format string
+0x00052f30,m1_CharDataPath052F30,Structurally compared,src/game/m1_372.c,build/obj_m1/m1_372.obj,,regargs sub=EAX kind=EDX buf=ESI
+0x00098230,m1_EntTouchAny098230,Structurally compared,src/game/m1_374.c,build/obj_m1/m1_374.obj,,regargs self=EDI; typed M1Ent/M1Volume (include/m1_ent.h); -1 multiply via SSE intrinsic
+0x0018bbb0,m1_ActorTouchAny18BBB0,Structurally compared,src/game/m1_374.c,build/obj_m1/m1_374.obj,,regargs self=ESI; typed M1Actor/M1Volume
+0x000bd670,m1_FxOnHeld0BD670,Structurally compared,src/game/m1_374.c,build/obj_m1/m1_374.obj,,regargs pl=EBX kind=EDI; typed M1Player.held, M1FxSlot (include/m1_fx.h)
+0x00098130,m1_EntTouchKinds098130,Structurally compared,src/game/m1_374.c,build/obj_m1/m1_374.obj,,regargs self=EAX; typed M1Ent/M1Volume
+0x0011f520,m1_HoverHeight11F520,Structurally compared,src/game/m1_375.c,build/obj_m1/m1_375.obj,,regargs o=EBX e=EDI; new include/m1_flyer.h (M1FlyerState); x2 via SSE intrinsic
+0x00120c80,m1_HoverFly120C80,Structurally compared,src/game/m1_376.c,build/obj_m1/m1_376.obj,,typed M1FlyerState flight fields, M1EnemyAi.move
+0x0001e8c0,m1_MotionCopy01E8C0,Structurally compared,src/game/m1_377.c,build/obj_m1/m1_377.obj,,regargs n=ECX o=EBX; new include/m1_motion.h
+0x00081930,m1_BvhFinish081930,Structurally compared,src/game/m1_378.c,build/obj_m1/m1_378.obj,,new include/m1_bvh.h (M1BvhNode)

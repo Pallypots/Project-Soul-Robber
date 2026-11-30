@@ -16,4 +16,13 @@ typedef struct M1PropCtl {
     void    *st;            /* +0x74  per-prop state block */
 } M1PropCtl;
 
+/* Running effect slot: 32 records of 0xE0 bytes at 0x0041E2A0 (older files still carry
+   per-file copies of this table under other type names). */
+typedef struct M1FxSlot {
+    uint32_t flags;         /* +0x00  bit 1 = follows its owner */
+    uint8_t  unk04[0x54 - 0x04];
+    void    *owner;         /* +0x54 */
+    uint8_t  unk58[0xE0 - 0x58];
+} M1FxSlot;
+
 #endif

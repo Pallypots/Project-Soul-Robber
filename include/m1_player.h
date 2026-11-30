@@ -13,6 +13,8 @@ typedef struct M1Player {
     int32_t  costumeSet;    /* +0x1B8  which handler table set (0..2) */
     uint8_t  unk1BC[0xE04 - 0x1BC];
     int32_t  soulPoints;    /* +0xE04 */
+    uint8_t  unkE08[0xEFC - 0xE08];
+    struct M1Actor *held;   /* +0xEFC  object in the player's hands, 0 = none */
 } M1Player;
 
 #endif

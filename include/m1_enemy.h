@@ -27,7 +27,7 @@ typedef struct M1Rig {
 
 /* World object (the body the AI drives, the player, a target). */
 typedef struct M1Actor {
-    uint8_t  unk000[4];
+    int32_t  id;            /* +0x00  with kind and subKind, identifies the object */
     int32_t  kind;          /* +0x04  0xD = throwable body (inferred) */
     int32_t  subKind;       /* +0x08  e.g. enemy type 3 or 4 */
     uint32_t drawFlags;     /* +0x0C */
@@ -117,7 +117,8 @@ typedef struct M1EnemyAi {
     int32_t  voice;         /* +0x6C  sound handle, -1 = none */
     void    *fx;            /* +0x70 */
     float    timer;         /* +0x74 */
-    uint8_t  unk078[0xF8 - 0x78];
+    float    move[4];       /* +0x78  move requested this frame (move[1] = climb) */
+    uint8_t  unk088[0xF8 - 0x88];
     int32_t  targetKind;    /* +0xF8 */
     uint8_t  unk0FC[0x104 - 0xFC];
     M1Actor *target;        /* +0x104 */
