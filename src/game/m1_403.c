@@ -16,7 +16,7 @@ extern const uint8_t m1_launchTbl278DF0[];
 void m1_CamHandover103A80(M1Actor *o, M1EnemyAi *e)
 {
     if (3.4f > e->holdTime)
-        m1_scr3F6130->f1AC = 0.0f;
+        m1_scr3F6130->timer = 0.0f;
     sub_001023A0(1, 3.5f);
     if (!afc_NodeActive(o))
         return;

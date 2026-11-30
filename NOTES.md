@@ -1564,3 +1564,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_402 PASS: 0x5D400 (debug axes), 0x5D510 (debug sphere), 0x3A9A0 (axes at size s). Colour unpacked into a volatile uint8 cb[4] in the slot order each original uses.
 - r1i_19 PASS: 0x1A9F0 (camera update; R1iCam fits as is).
 - m1_403 PASS: 0x103A80 (camera handover; new include/m1_script.h M1Script; M1EnemyAi.holdTime +0x68). All m1_enemy.h users rebuilt, full check passes.
+- m1_404 PASS: 0x103880 (grab script step; M1Script phase/timer/limit/paired/probed, M1Actor.launch +0xA0, M1Sphere in m1_aim.h; _mm_cvtt_ss2si for the cvttss2si). Header users rebuilt, full check passes.

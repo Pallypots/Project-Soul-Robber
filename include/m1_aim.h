@@ -17,4 +17,10 @@ typedef struct M1StageEntry {
     int32_t  a8, aC;        /* +0x08 */
 } M1StageEntry;
 
+/* Collision probe sphere for 0xF61D0. */
+typedef struct M1Sphere {
+    float    c[4];          /* +0x00 centre */
+    float    r;             /* +0x10 radius */
+} M1Sphere;
+
 #endif

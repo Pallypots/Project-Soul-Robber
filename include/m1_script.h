@@ -7,13 +7,19 @@
 typedef struct M1Script {
     uint8_t  unk000[0x8C];
     void    *cam;           /* +0x8C  scripted camera actor */
-    uint8_t  unk090[0x1AC - 0x90];
-    float    f1AC;          /* +0x1AC */
+    uint8_t  unk090[0x1A8 - 0x90];
+    int16_t  phase;         /* +0x1A8 */
+    uint8_t  unk1AA[2];
+    float    timer;         /* +0x1AC */
     uint8_t  unk1B0[0x1C0 - 0x1B0];
     int32_t  camTaken;      /* +0x1C0 */
     uint8_t  unk1C4[0x1CC - 0x1C4];
     int32_t  dir;           /* +0x1CC */
-    uint8_t  unk1D0[0x314 - 0x1D0];
+    uint8_t  unk1D0[0x208 - 0x1D0];
+    float    limit;         /* +0x208 */
+    int32_t  paired;        /* +0x20C */
+    int32_t  probed;        /* +0x210 */
+    uint8_t  unk214[0x314 - 0x214];
 } M1Script;
 
 extern M1Script *m1_scr3F6130;

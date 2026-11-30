@@ -48,7 +48,8 @@ typedef struct M1Actor {
     float    pos[3];        /* +0x60 */
     float    posW;          /* +0x6C */
     float    scale;         /* +0x70 */
-    uint8_t  unk074[0xB0 - 0x74];
+    uint8_t  unk074[0xA0 - 0x74];
+    float    launch[4];     /* +0xA0  launch vector (turned by the yaw in 0x103880) */
     float    colRadius;     /* +0xB0 */
     float    colHeight;     /* +0xB4 */
     uint8_t  unk0B8[0xE8 - 0xB8];
