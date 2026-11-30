@@ -1544,3 +1544,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1AE7C0 later: endless render/boot loop calling the statically linked D3D (0x1D2E10, 0x1D2CF0, 0x1D6ED0, ...); needs D3D prototypes first.
 - m1_393 PASS: 0x1A3F10 asinf, 0x1A3F20 acosf (CRT rows _CIasin 0x1C8D78, _CIacos 0x1C8E44).
 - m1_394 PASS: 0xA5470 (new include/m1_world.h: M1World.modelRoot +0x1E8, M1ModelRes.id +8; mode test written as != 12 to keep branch order). Older per-file copies in m1_121/172/177 to merge.
+- m1_395 PASS: 0x13D3F0 (thrower shot release; new include/m1_enemy5.h M1Enemy5State.shot[3] +0x34; m1_344.c M1St344 to merge).
+- m1_396 PASS: 0x34110 (effect part path; twin of 0x34050; m1_fpNameFmt261500b second symbol for the pooled string).
+- m1_397 PASS: 0x1A38C0 (string erase; new include/m1_str.h M1String; volatile zero written as "n > zero" keeps the jbe; m1_220.c M1Str to merge).
