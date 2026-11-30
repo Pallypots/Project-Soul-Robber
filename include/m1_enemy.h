@@ -111,7 +111,8 @@ typedef struct M1EnemyAi {
     uint32_t ctlFlags;      /* +0x4C */
     uint8_t  unk050[0x58 - 0x50];
     int32_t  phase;         /* +0x58 */
-    uint8_t  unk05C[0x64 - 0x5C];
+    float    stateTime;     /* +0x5C  time in the current state (inferred) */
+    uint8_t  unk060[0x64 - 0x60];
     int32_t  animId;        /* +0x64 */
     uint8_t  unk068[0x6C - 0x68];
     int32_t  voice;         /* +0x6C  sound handle, -1 = none */

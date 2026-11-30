@@ -1521,3 +1521,11 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_377 PASS: 0x1E8C0 (motion copy; new include/m1_motion.h: M1MotionCtl/Node/Link/Obj/Rig).
 - m1_378 PASS: 0x81930 (bounding tree finish; new include/m1_bvh.h).
 - m1_379/m1_380 PASS: 0x811D0 (leaf bounds), 0x81850 (subtree measure), each in its own file so callers do not inline them.
+- 0x810F0 later: leaf box walk; original keeps the six running bounds in xmm2-5 across the loop and indexes the 0x50-byte part table with lea/shl 4; ours (globals) uses x87 compares and scales differently (imm 0x4 missing). Draft removed.
+- m1_382 PASS: 0x142270 (spawn companion; M1Enemy1State.buddy +0x20, type Hypothesis).
+- m1_383 PASS: 0x186600 (third enemy type take hit; new include/m1_enemy3.h). Reopens 0x186470 callers.
+- m1_384 PASS: 0x186470 (third type reaction entry; alias for the second goto call).
+- m1_385 PASS: 0x188120 (third type wake-up; launch test written as one or-chain gives the jae compares; M1EnemyAi.stateTime +0x5C, M1Enemy3State home/dir).
+- m1_386 PASS: 0x13D1D0 (state entry by mode; assigning k before f in each case stops cl building constants with lea from a 0/1 register).
+- m1_387 PASS: 0x4EFE0 (controller start-up; new include/m1_pad.h M1Pad; 0xAD090 aliases name the driver calls the linker folded into one return-0 stub; volatile byte stores keep the four dead-zone writes). Reopens 0x4ED90 (pad reset, edx input).
+- 0x4ED90 (pad reset) later: the checker splits orig absolute table addresses at other areas' symbols (m1_mode42CA24, a30_rec4C/r1_holds at 0x42CA2C), so typed M1Pad access reports data/imm differences; unify those symbols into m1_pads42CA20 first.
