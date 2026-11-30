@@ -36,7 +36,18 @@ extern uint32_t  a3c_mask3DA330;    /* 0x003DA330 */
 extern int32_t   a3c_n3DA334;       /* 0x003DA334 */
 extern int32_t   a3c_tbl3DA338[16]; /* 0x003DA338 */
 extern int32_t   a3c_g3DA390;       /* 0x003DA390 */
-extern char      a3c_obj3DCDA8[];   /* 0x003DCDA8 */
+/* Render view object at 0x003DCDA8 (0xB0 bytes; the screen width/height words follow at
+   0x003DCE58/0x003DCE5C). Names inferred; the viewport word meanings are a Hypothesis. */
+typedef struct A3cView {
+    float    pos[4];          /* +0x00 */
+    uint8_t  sub10[0x28];     /* +0x10  sub-object reset by 0x12010 */
+    uint32_t mode;            /* +0x38 */
+    uint32_t f3C;             /* +0x3C */
+    uint8_t  unk40[0x94 - 0x40];
+    uint16_t vp[8];           /* +0x94  viewport/scissor words in 1/16 pixel units */
+    uint8_t  unkA4[0xB0 - 0xA4];
+} A3cView;
+extern A3cView   a3c_obj3DCDA8;     /* 0x003DCDA8 */
 extern int32_t   a3c_w3DCE58, a3c_h3DCE5C, a3c_w3DA4A0, a3c_h3DCDA4;
 extern A3cRec1450 a3c_tbl3DB944[];  /* 0x003DB944 */
 extern int32_t   a3c_g3DCD94;       /* 0x003DCD94 */

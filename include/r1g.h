@@ -238,7 +238,9 @@ typedef struct R1gCharUnit {
     struct R1gCharUnit *child;  /* +0x3C */
     R1gLink *links;             /* +0x40 */
     int32_t  tex[3];            /* +0x44 texture handles, -1 none */
-    uint8_t  unk50[0x12C - 0x50];
+    uint8_t  unk50[0x90 - 0x50];
+    float    pos90[4];          /* +0x90 copied to the model's +0xD0 by 0x1F4A0 */
+    uint8_t  unkA0[0x12C - 0xA0];
     R1gBufObj *obj12C;          /* +0x12C */
     R1gBufObj *obj130;          /* +0x130 */
     uint8_t  unk134[4];
@@ -287,8 +289,23 @@ typedef struct R1gModel {
     int32_t  dA8;               /* +0xA8 */
     uint8_t  unkAC[0xC0 - 0xAC];
     uint32_t used;              /* +0xC0 */
-    uint8_t  unkC4[0xF0 - 0xC4];
+    uint8_t  unkC4[0xCC - 0xC4];
+    union {
+        float pos1[4];                              /* +0xCC  position of a type-1 model */
+        struct { uint32_t u; float pos[4]; } t9;    /* +0xD0  position of a type-9 model */
+    } at;
+    uint8_t  unkE0[0xF0 - 0xE0];
 } R1gModel;
+/* Model part description handed to 0x1F4A0 (type 9) and 0x1F5B0 (type 1). Names inferred. */
+typedef struct R1gPartDesc {
+    uint8_t  unk00[0x0C];
+    void    *data;              /* +0x0C packet data for 0x1B1430 */
+    int32_t  e0[2];             /* +0x10 for 0x1BBA00 */
+    int32_t  e8[2];             /* +0x18 for 0x1B1540 */
+    uint8_t  unk20[4];
+    void    *bone;              /* +0x24 attach target, 0 none */
+    int32_t  noParts;           /* +0x28 nonzero: skip the part set-up */
+} R1gPartDesc;
 /* unit link of kind 1: attach to another unit */
 typedef struct R1gAttach {
     int32_t  kind;              /* +0x00 */

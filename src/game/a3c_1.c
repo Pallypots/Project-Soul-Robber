@@ -81,12 +81,12 @@ void a3c_QueuePush(int v)
 /* 0x00038F80: process the object at 0x003DCDA8 and pass the argument through. */
 int a3c_ProcessPass(int v)
 {
-    sub_001A4FB0(a3c_obj3DCDA8);
+    sub_001A4FB0(&a3c_obj3DCDA8);
     return v;
 }
 
 /* 0x000390A0: address of the object at 0x003DCDA8. */
-void *a3c_ObjGet(void) { return a3c_obj3DCDA8; }
+void *a3c_ObjGet(void) { return &a3c_obj3DCDA8; }
 
 /* 0x000390B0: set the default 512x224 sizes. */
 void a3c_SizeDefaults(void)
