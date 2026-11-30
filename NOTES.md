@@ -1537,3 +1537,8 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_390 PASS: 0x568C0 (load sequence step; M1SaveSlot x5 at +0x122AB0 is a Hypothesis, rooms at +0x1C).
 - m1_390 PASS: 0x56980 (continue-from-save step).
 - m1_gs11 PASS: 0x543C0 (room image read; M1SaveData.roomBuf[2][0x10480] at +0, room globals in m1_save.h).
+- m1_391 PASS: 0x3D7B0 (light set builder; new include/m1_light.h; volatile walk pointer keeps base+offset stores).
+- m1_392 PASS: 0x3D6F0 (point lights; M1LightSet.point[64], M1PointLight).
+- m1_374 PASS: 0xCC070 (lock-on camera; M1Player lockCount/lockSel/lockKind/lockTarget/lockOrder, M1Rig.root union with height).
+- 0x2C3C0 later: HUD item widget at 0x37DA98..0x37DAE0 and 0x37F480; its fields already exist as many per-address symbols across areas (r1i_*, m1_item*, a12_*), so a typed widget struct needs those merged first.
+- 0x1AE7C0 later: endless render/boot loop calling the statically linked D3D (0x1D2E10, 0x1D2CF0, 0x1D6ED0, ...); needs D3D prototypes first.

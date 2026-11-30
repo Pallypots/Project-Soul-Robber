@@ -115,3 +115,40 @@ int m1_EntTouchKinds098130(M1Ent *self) {
     }
     return 0;
 }
+
+float sub_000CBB70(M1Player *pl);
+void  sub_000EDE60(M1Actor *t, float *out);          /* aim point of a body */
+void  m1_RaisedPosA1FD0(M1Actor *t, float *out);
+void  sub_000262A0(float *p, int a, int b);           /* point the camera at p */
+void  sub_000262A0b(float *p, int a, int b);          /* same function; keeps the kind-12 call apart */
+
+/* 0xCC070: aim the camera at the player's selected lock-on target (unless that entry is of
+   kind 1 or 6): bodies of kinds 2-5 and 7-9 at their aim point, kind 12 at its raised
+   point, anything else at its rig root. */
+void m1_LockCamera0CC070(M1Player *pl) {
+    float p[4];
+    M1Actor *t;
+    int i, k;
+    p[0] = 0.0f; p[1] = 0.0f; p[2] = 0.0f; p[3] = 0.0f;
+    if (!pl->lockCount)
+        return;
+    i = pl->lockOrder[pl->lockSel];
+    k = pl->lockKind[i];
+    if (k == 6 || k == 1)
+        return;
+    sub_000CBB70(pl);
+    t = pl->lockTarget[pl->lockOrder[pl->lockSel]];
+    switch (t->kind) {
+    case 2: case 3: case 4: case 5: case 7: case 8: case 9:
+        sub_000EDE60(t, p);
+        sub_000262A0(p, 0, 0);
+        return;
+    case 12:
+        m1_RaisedPosA1FD0(t, p);
+        sub_000262A0b(p, 0, 0);
+        return;
+    default:
+        sub_000262A0(t->rig->root, 0, 0);
+        return;
+    }
+}

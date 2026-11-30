@@ -1356,3 +1356,6 @@ va,name,state,source,obj,waivers,notes
 0x000568c0,m1_LoadStep0568C0,Structurally compared,src/game/m1_390.c,build/obj_m1/m1_390.obj,,M1SaveData.slots (Hypothesis on slot base 0x122AB0)
 0x00056980,m1_ContinueStep056980,Structurally compared,src/game/m1_390.c,build/obj_m1/m1_390.obj,,M1SaveData.slots
 0x000543c0,m1_RoomRead0543C0,Structurally compared,src/game/m1_gs11.c,build/obj_m1/m1_gs11.obj,,/GS; regargs n=ECX; M1SaveData.roomBuf; volatile copy keeps the signed range tests
+0x0003d7b0,sub_0003D7B0,Structurally compared,src/game/m1_391.c,build/obj_m1/m1_391.obj,,new include/m1_light.h (M1LightSet); volatile walk pointer
+0x0003d6f0,sub_0003D6F0,Structurally compared,src/game/m1_392.c,build/obj_m1/m1_392.obj,,regargs n=EAX src=ECX set=EDX; M1LightSet.point; volatile walk pointers
+0x000cc070,m1_LockCamera0CC070,Structurally compared,src/game/m1_374.c,build/obj_m1/m1_374.obj,,M1Player lock-on fields, M1Rig.root; alias keeps the kind-12 camera call apart

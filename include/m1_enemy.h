@@ -19,9 +19,12 @@ typedef struct M1Bone {
     uint8_t  unk078[0x180 - 0x78];
 } M1Bone;
 typedef struct M1Rig {
-    uint8_t  unk000[0x74];
-    float    height;        /* +0x74  root height */
-    uint8_t  unk078[0xC4 - 0x78];
+    uint8_t  unk000[0x70];
+    union {                 /* +0x70  root position; root[1] is the root height */
+        float root[4];
+        struct { float rootX; float height; };
+    };
+    uint8_t  unk080[0xC4 - 0x80];
     M1Bone  *bones;         /* +0xC4 */
 } M1Rig;
 
