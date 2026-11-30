@@ -18,5 +18,10 @@ typedef struct M1String {
 
 void  sub_001D1087(void);                                       /* 0x001D1087 throw out_of_range */
 void *sub_001C84B0(void *d, const void *s, uint32_t n);         /* 0x001C84B0 memmove */
+void  sub_001D1144(void);                                       /* 0x001D1144 throw length_error */
+/* Member functions (thiscall, s in ECX) written as __fastcall with an unused EDX. */
+void      __fastcall sub_001A3940(M1String *s, int unusedEdx, uint32_t newCap, uint32_t keep);  /* 0x001A3940 grow */
+M1String *__fastcall m1_StrErase1A38C0(M1String *s, int unusedEdx, uint32_t pos, uint32_t n);   /* 0x001A38C0 */
+M1String *__fastcall m1_StrAssignSub1A3AD0(M1String *s, int unusedEdx, const M1String *r, uint32_t pos, uint32_t n);   /* 0x001A3AD0 */
 
 #endif

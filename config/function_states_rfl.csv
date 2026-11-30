@@ -63,3 +63,4 @@ va,name,state,source,obj,waivers,notes
 0x001711f0,rfl_TrapHoldRelease,Structurally compared,src/game/rfl_16.c,build/obj_rfl/rfl_16.obj,data:fconst:-1.0;imm:0xbf800000;jcc:b/ae;jcc:be/a,float argument -1.0f pushed as an immediate by the original vs loaded from .rdata by modern cl (same value); float compare operands swapped (fcompi d;60 jae vs 60;d jbe); uses the float result of 0x001B2770
 0x00172ee0,rfl_TurnTowardStep,Structurally compared,src/game/rfl_17.c,build/obj_rfl/rfl_17.obj,,regargs: o=ESI pos=EAX (maxStep on the stack); uses the float results of 0x00113200 and 0x001A3F30
 0x00173030,rfl_ClampMotionTo,Structurally compared,src/game/rfl_17.c,build/obj_rfl/rfl_17.obj,,regargs: o=ECX pos=EAX; uses the float results of 0x001B2770 and 0x00082D70
+0x000e9ab0,rfl_Caption4Kick,Structurally compared,src/game/rfl_18.c,build/obj_rfl/rfl_18.obj,,"Act on the fourth caption phase: 0 clears flag bit 0, 1 fade in, 2 fade out, 3 sets state 1 when 0, 4 runs 0xE9830."

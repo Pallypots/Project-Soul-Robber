@@ -1551,3 +1551,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r4e_gs1 PASS: 0x1A76A0 (brightness gamma ramp; 1/255 is a literal, not a symbol; volatile scale/base keep the memory-based x87 loop).
 - r4e_25 PASS: 0x1AE650 (test triangle vertex buffer; volatile local array stops cl writing straight into the locked buffer; optimize("s") for rep movsd).
 - Not code / mis-sized: 0x64240 is a jump table (data); 0x6DC70 jump-table cases lie past its listed end; 0x101910 is a switch continuing past its listed end.
+- m1_398/m1_399 PASS: 0x1A3AD0 (string assign from part of a string), 0x1A3BC0 (string assign from a pointer; own file so the first is not inlined). __movsd/__movsb intrinsics give the rep movsd + rep movsb copy; the byte part's offset written as n - (n & 3). 0x1A3940 (string grow) has a C++ try/catch frame: out of scope.
+- rfl_18 PASS: 0xE9AB0 (fourth caption phase switch; listed size 240 includes the jump table).
