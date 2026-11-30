@@ -117,7 +117,7 @@ typedef struct M1EnemyAi {
     float    stateTime;     /* +0x5C  time in the current state (inferred) */
     uint8_t  unk060[0x64 - 0x60];
     int32_t  animId;        /* +0x64 */
-    uint8_t  unk068[0x6C - 0x68];
+    float    holdTime;      /* +0x68  (inferred; compared with 3.4 s in 0x103A80) */
     int32_t  voice;         /* +0x6C  sound handle, -1 = none */
     void    *fx;            /* +0x70 */
     float    timer;         /* +0x74 */
