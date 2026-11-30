@@ -1533,3 +1533,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_389 PASS: 0x17E9B0 (fourth enemy type charge; new include/m1_enemy4.h). Reopens 0x17E5D0 (also calls 0x17E720/0x17E4D0).
 - m1_389 PASS: 0x17E720 (charge shots; M1Enemy4State gains owner/aim/shot slots).
 - m1_389 PASS: 0x17E5D0 (retire; M1Enemy4State pool at 0x3FDED8 is the same table as r3_recs3FDED8 in r3 - merge the two types).
+- m1_390 PASS: 0x56800 (save sequence step; new include/m1_save.h). Older views of the save data (m1_164.c, m1_184.c offsets) to merge.
+- m1_390 PASS: 0x568C0 (load sequence step; M1SaveSlot x5 at +0x122AB0 is a Hypothesis, rooms at +0x1C).
+- m1_390 PASS: 0x56980 (continue-from-save step).
+- m1_gs11 PASS: 0x543C0 (room image read; M1SaveData.roomBuf[2][0x10480] at +0, room globals in m1_save.h).

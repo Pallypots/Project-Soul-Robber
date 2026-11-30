@@ -1348,3 +1348,7 @@ va,name,state,source,obj,waivers,notes
 0x00188120,m1_AiWake3_188120,Structurally compared,src/game/m1_385.c,build/obj_m1/m1_385.obj,,typed M1Enemy3State home/dir/flags, M1EnemyAi.stateTime; alias keeps the two reaction calls apart
 0x0013d1d0,m1_AiEnterMode13D1D0,Structurally compared,src/game/m1_386.c,build/obj_m1/m1_386.obj,,state set before flag in each case keeps the immediate loads
 0x0004efe0,m1_PadInit04EFE0,Structurally compared,src/game/m1_387.c,build/obj_m1/m1_387.obj,,new include/m1_pad.h; stub aliases for the folded driver calls; volatile byte stores
+0x000d6ec0,m1_SceneTick0D6EC0,Structurally compared,src/game/m1_388.c,build/obj_m1/m1_388.obj,,new include/m1_scene.h (M1Scene, M1SceneLight, M1PlayerModel.lightAnchor)
+0x0017e9b0,m1_AiCharge17E9B0,Structurally compared,src/game/m1_389.c,build/obj_m1/m1_389.obj,,new include/m1_enemy4.h; volatile copy keeps the signed range tests
+0x0017e720,m1_ChargeShots17E720,Structurally compared,src/game/m1_389.c,build/obj_m1/m1_389.obj,,regargs s=EAX; M1Enemy4State shot slots
+0x0017e5d0,m1_AiRetire17E5D0,Structurally compared,src/game/m1_389.c,build/obj_m1/m1_389.obj,,M1Enemy4State pool (same records as r3_recs3FDED8; to merge)
