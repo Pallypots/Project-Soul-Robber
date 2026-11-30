@@ -1529,3 +1529,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_386 PASS: 0x13D1D0 (state entry by mode; assigning k before f in each case stops cl building constants with lea from a 0/1 register).
 - m1_387 PASS: 0x4EFE0 (controller start-up; new include/m1_pad.h M1Pad; 0xAD090 aliases name the driver calls the linker folded into one return-0 stub; volatile byte stores keep the four dead-zone writes). Reopens 0x4ED90 (pad reset, edx input).
 - 0x4ED90 (pad reset) later: the checker splits orig absolute table addresses at other areas' symbols (m1_mode42CA24, a30_rec4C/r1_holds at 0x42CA2C), so typed M1Pad access reports data/imm differences; unify those symbols into m1_pads42CA20 first.
+- m1_388 PASS: 0xD6EC0 (per-frame scene update; new include/m1_scene.h). Older per-file scene types (m1_126.c M1Sc2_126, m1_149.c) to merge.
+- m1_389 PASS: 0x17E9B0 (fourth enemy type charge; new include/m1_enemy4.h). Reopens 0x17E5D0 (also calls 0x17E720/0x17E4D0).
+- m1_389 PASS: 0x17E720 (charge shots; M1Enemy4State gains owner/aim/shot slots).
+- m1_389 PASS: 0x17E5D0 (retire; M1Enemy4State pool at 0x3FDED8 is the same table as r3_recs3FDED8 in r3 - merge the two types).

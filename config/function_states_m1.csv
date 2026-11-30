@@ -1346,4 +1346,5 @@ va,name,state,source,obj,waivers,notes
 0x00186600,m1_TakeHit3_186600,Structurally compared,src/game/m1_383.c,build/obj_m1/m1_383.obj,,new include/m1_enemy3.h (M1Enemy3State)
 0x00186470,m1_React3_186470,Structurally compared,src/game/m1_384.c,build/obj_m1/m1_384.obj,,regargs o=EBX e=EDI; alias m1_AiGoto113040b keeps the two calls apart
 0x00188120,m1_AiWake3_188120,Structurally compared,src/game/m1_385.c,build/obj_m1/m1_385.obj,,typed M1Enemy3State home/dir/flags, M1EnemyAi.stateTime; alias keeps the two reaction calls apart
-0x00186160,m1_RunScript186160,Structurally compared,src/game/m1_384.c,build/obj_m1/m1_384.obj,,regargs n=EAX o=EBX e=EDI; two separate signed range tests
+0x0013d1d0,m1_AiEnterMode13D1D0,Structurally compared,src/game/m1_386.c,build/obj_m1/m1_386.obj,,state set before flag in each case keeps the immediate loads
+0x0004efe0,m1_PadInit04EFE0,Structurally compared,src/game/m1_387.c,build/obj_m1/m1_387.obj,,new include/m1_pad.h; stub aliases for the folded driver calls; volatile byte stores

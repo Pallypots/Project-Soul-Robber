@@ -48,7 +48,7 @@ va,name,state,source,obj,waivers,notes
 0x0017cea0,r3_Tick17CEA0,Structurally compared,src/game/r3_7.c,build/obj_r3/r3_7.obj,,stack args (unused act); calls 0x0017C670 with ESI=act->work278
 0x0017e4d0,r3_ClearRec17E4D0,Structurally compared,src/game/r3_8.c,build/obj_r3/r3_8.obj,,regargs: r=EAX; PASS* loop unrolling (original fully unrolled the six-entry loop)
 0x0017eac0,r3_ClearAll17EAC0,Structurally compared,src/game/r3_7.c,build/obj_r3/r3_7.obj,jcc:l/ge;jcc:b/ae,no inputs; calls 0x0017E4D0 with EAX=record; PASS* signed vs unsigned loop end on the pointer compare
-0x00186160,r3_CheckConds186160,Structurally compared,src/game/r3_5.c,build/obj_r3/r3_5.obj,imm:0xa;imm:0x9;jcc:l/ge;jcc:be/a,regargs: table=EAX a=EBX b=EDI; each callback gets (a b entry) on the stack; PASS* unsigned bounds check in ours vs two signed compares
+0x00186160,r3_CheckConds186160,Structurally compared,src/game/r3_5.c,build/obj_r3/r3_5.obj,,regargs: table=EAX a=EBX b=EDI; each callback gets (a b entry) on the stack; the two range tests written as separate ifs keep the signed compares
 0x00186b00,r3_State186B00,Structurally compared,src/game/r3_6.c,build/obj_r3/r3_6.obj,,calls 0x00186470 with EBX=obj EDI=act (obj and act are the two stack args)
 0x00186bf0,r3_State186BF0,Structurally compared,src/game/r3_6.c,build/obj_r3/r3_6.obj,,calls 0x00186470 with EBX=obj EDI=act (obj and act are the two stack args)
 0x00186cf0,r3_State186CF0,Structurally compared,src/game/r3_6.c,build/obj_r3/r3_6.obj,,calls 0x00186470 with EBX=obj EDI=act (obj and act are the two stack args)

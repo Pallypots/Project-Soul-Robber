@@ -87,7 +87,9 @@ int r3_CheckConds186160(int table, void *a, void *b)
         for (;;) ;
     for (; c->active; c++) {
         k = c->kind;
-        if (k < 0 || k >= 10)
+        if (k < 0)
+            for (;;) ;
+        if (k >= 10)
             for (;;) ;
         fn = r3_condFns186[k];
         if (!fn)
