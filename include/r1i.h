@@ -208,7 +208,10 @@ typedef struct R1iAimCfg {
     uint32_t u00;
     uint32_t flags;             /* +0x004 2 limit, 0x400/0x800 rebuild axes */
     float    thresh;            /* +0x008 blend start threshold */
-    uint8_t  u00C[0x538];
+    uint8_t  u00C[0x520 - 0x00C];
+    float    curveA[4];         /* +0x520 blend curve points (0x18F60) */
+    float    curveB[4];         /* +0x530 */
+    float    speed;             /* +0x540 blend speed when advancing (flag 8) */
     float    rate;              /* +0x544 blend rate */
     float    limYaw;            /* +0x548 */
     float    limPitch;          /* +0x54C */
