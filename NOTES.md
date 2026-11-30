@@ -1542,3 +1542,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_374 PASS: 0xCC070 (lock-on camera; M1Player lockCount/lockSel/lockKind/lockTarget/lockOrder, M1Rig.root union with height).
 - 0x2C3C0 later: HUD item widget at 0x37DA98..0x37DAE0 and 0x37F480; its fields already exist as many per-address symbols across areas (r1i_*, m1_item*, a12_*), so a typed widget struct needs those merged first.
 - 0x1AE7C0 later: endless render/boot loop calling the statically linked D3D (0x1D2E10, 0x1D2CF0, 0x1D6ED0, ...); needs D3D prototypes first.
+- m1_393 PASS: 0x1A3F10 asinf, 0x1A3F20 acosf (CRT rows _CIasin 0x1C8D78, _CIacos 0x1C8E44).
+- m1_394 PASS: 0xA5470 (new include/m1_world.h: M1World.modelRoot +0x1E8, M1ModelRes.id +8; mode test written as != 12 to keep branch order). Older per-file copies in m1_121/172/177 to merge.
