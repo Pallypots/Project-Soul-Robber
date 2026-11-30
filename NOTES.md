@@ -1553,3 +1553,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - Not code / mis-sized: 0x64240 is a jump table (data); 0x6DC70 jump-table cases lie past its listed end; 0x101910 is a switch continuing past its listed end.
 - m1_398/m1_399 PASS: 0x1A3AD0 (string assign from part of a string), 0x1A3BC0 (string assign from a pointer; own file so the first is not inlined). __movsd/__movsb intrinsics give the rep movsd + rep movsb copy; the byte part's offset written as n - (n & 3). 0x1A3940 (string grow) has a C++ try/catch frame: out of scope.
 - rfl_18 PASS: 0xE9AB0 (fourth caption phase switch; listed size 240 includes the jump table).
+- m1_400 PASS: 0x107220 (throw at player by stage entry kind; new include/m1_aim.h M1AimReq/M1StageEntry; volatile flag/count keep the constant stores).
+- m1_401 PASS: 0x57160 (frame loop with title text and prompt; new include/m1_screen.h M1ScreenSlot/M1Tint; volatile tint view keeps four byte stores). Twin of 0x2E2F0 (m1_142.c M1Scr142 to merge).
+- 0x38FA0 (a3c view reset) hard after 3 tries: everything matches except cl encodes 0xF000 - w as -0x1000 - w (imm 0xFFFFF000) because only the low 16 bits are stored; a3c.h now types the view object (A3cView at 0x3DCDA8, a3c_1 still passes). Draft removed.
