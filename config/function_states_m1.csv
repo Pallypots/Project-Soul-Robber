@@ -1340,3 +1340,5 @@ va,name,state,source,obj,waivers,notes
 0x00120c80,m1_HoverFly120C80,Structurally compared,src/game/m1_376.c,build/obj_m1/m1_376.obj,,typed M1FlyerState flight fields, M1EnemyAi.move
 0x0001e8c0,m1_MotionCopy01E8C0,Structurally compared,src/game/m1_377.c,build/obj_m1/m1_377.obj,,regargs n=ECX o=EBX; new include/m1_motion.h
 0x00081930,m1_BvhFinish081930,Structurally compared,src/game/m1_378.c,build/obj_m1/m1_378.obj,,new include/m1_bvh.h (M1BvhNode)
+0x000811d0,m1_LeafBounds0811D0,Structurally compared,src/game/m1_379.c,build/obj_m1/m1_379.obj,,regargs items=EDX min=ESI max=EDI
+0x00081850,m1_BvhMeasure081850,Structurally compared,src/game/m1_380.c,build/obj_m1/m1_380.obj,,typed M1BvhNode
