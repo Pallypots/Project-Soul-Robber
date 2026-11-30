@@ -53,3 +53,5 @@ va,name,state,source,obj,waivers,notes
 0x001ae140,r4e_ProjectToScreen,Structurally compared,src/game/r4e_24.c,build/obj_r4e/r4e_24.obj,,stack args (out p); SSE intrinsics keep the multiply order and cvttss2si truncation
 0x001a76a0,r4e_SetBrightness,Structurally compared,src/game/r4e_gs1.c,build/obj_r4e/r4e_gs1.obj,,"Build a linear gamma ramp from the brightness option (-255..255) and apply it with the statically linked D3D SetGammaRamp (flags 2); volatile scale/base keep the x87 loop; /GS."
 0x001ae650,r4e_TriVbCreate,Structurally compared,src/game/r4e_25.c,build/obj_r4e/r4e_25.obj,,"Create a 48-byte vertex buffer and copy in one coloured triangle; returns E_FAIL when creation fails. Volatile stack array and size mode keep the stack build plus rep movsd copy."
+0x001a78a0,r4e_DrawMode0,Structurally compared,src/game/r4e_26.c,build/obj_r4e/r4e_26.obj,,"Call 0x1A61D0 in mode 0 with reordered arguments; the callee's six XMM float arguments written as ordinary parameters."
+0x001a78f0,r4e_DrawMode1,Structurally compared,src/game/r4e_26.c,build/obj_r4e/r4e_26.obj,,"Same as 0x1A78A0 in mode 1."
