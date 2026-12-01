@@ -61,8 +61,8 @@ void m1_AiSetup1453B0(M1AiBody *o, M1AiHost *h)
     o->reachB0 = o->scale70[0] * 6.5f;
     o->senseE8 = o->scale70[0] * 10.0f;
     v = o->scale70[0] * -15.0f;
-    o->floorDC = v;
-    o->floorFC = v;
+    o->lookD8[1] = v;
+    o->ptF8[1] = v;
     o->shadowD0 = k;
     o->modeF0 = 2;
     o->modeF4 = 2;

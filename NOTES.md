@@ -1659,3 +1659,10 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r1i_21 PASS: 0x28CB0 (life gain popup queue).
 - r6j_15 PASS: 0x4AEB0 (menu backdrop).
 - m1_458 PASS*: 0x92F50 (timed switch; -10000.0 push waived). M1Lever gained near48 and a typed model chain.
+- m1_459 PASS: 0x119D30 (flying enemy set-up); M1AiRigB/M1AiHostB added.
+- m1_460 PASS: 0x114E90 (flying enemy aim points). Keep a callee out of its caller file or cl inlines it.
+- m1_461 PASS: 0xF8EC0 (helper update by mode).
+- m1_462 PASS: 0xFD210 (helper intro steps); M1TrioHelper gained model8C/step94/busyE8, M1Trio life54/power58/hold1C0.
+- Rule: do not give a new data symbol array columns (elem,count) over a range other functions reference with address waivers (0x37C504 broke r1k_5 waivers); use a plain symbol.
+- m1_463 PASS: 0x18EE50 (knock-back messages).
+- m1_464 PASS: 0x134DB0 (spawner release). Separate bit tests that cl merges into one mask: read through a volatile pointer.
