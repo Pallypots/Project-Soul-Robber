@@ -1598,3 +1598,8 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_427 PASS: 0xF09E0 (shove player; M1MobState rumble108). x87 "fld K; fcompi st(1); jb" against a call result: write !(x <= K) (the unordered-true form), not K < x.
 - adc_5 PASS: 0xDF9E0 (script reset). An index loop over a global array gives the signed jl end test of the original pointer walk; a pointer loop gives jne.
 - m1_428 PASS: 0xFF0D0 (minion intro; new include/m1_minion.h M1Minion, m1_302.c M1Mh302 to merge; the global is re-read between calls in step 3).
+- r1j_21 PASS: 0x54240 (boot save check; free bytes are a 64-bit result shifted by 14).
+- 0xCD180 deferred (stick-rotation detector, 0x8C-byte slot per pad; 0xCCC90 reads the slot in EDX; long, retry later).
+- m1_429 PASS: 0x1814C0 (quarter enemy step; new include/m1_quarter.h M1QuarterState/M1QuarterAi, m1_270.c M1Q270 to merge).
+- 0x111AD0 deferred (part hit handler with a byte-indexed jump table; 0x10A140 is called with different ESI objects per case; retry with m1_421 notes).
+- 0x120A90 deferred (hit intake: copies the 0x30-byte hit, 0x11E020 called with register inputs, long tail).
