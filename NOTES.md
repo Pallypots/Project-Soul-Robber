@@ -1676,3 +1676,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r4g_14 PASS*: 0x1A4D70 (screen overlay draw; imul stride waiver).
 - r4g_15 PASS: 0x1A4FB0 (coloured screen fade). 0x1A4190 takes its first colour value in XMM0 (r4g_14 call fixed to pass all four).
 - r4g_16 PASS: 0x1A6620 (texture rectangle copy). (float)(unsigned) matches the fild/fadd 2^32 idiom; sums via a volatile temp keep test+jge.
+- r4g_17 PASS: 0x1A5990 (textured screen rectangle). Packed colour shifts that cl regroups: OR each term into a volatile.
+- 0x1B2DA0 deferred (display list builder: nested loops, magic-number divides, arg slots reused as counters).
+- m1_466 PASS: 0x177500 (wandering enemy set-up); M1AiRigC/M1AiHostC added, M1AiBody gained mat20/rot50.
+- m1_467 PASS: 0x175E00 (lurking enemy set-up); M1AiRigD/M1AiHostD added.
