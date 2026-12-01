@@ -1634,3 +1634,8 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_444 PASS: 0xCC510 (guard buttons); new shared header m1_act150.h (M1ActIn).
 - m1_445 PASS: 0x185E10 (shot at player and locked target); M1Probe gained flags04C/rig278, M1ProbeCmd/M1ProbeRig added.
 - m1_446 PASS: 0x1784E0 (waiting enemy messages; byte-table switch, random branch first).
+- m1_447 PASS: 0xA7B70 (kind motion table). Stack table built entry by entry: volatile local array.
+- m1_448 PASS: 0x10CD50 (mini-boss intro steps; case 6 written first to keep layout).
+- m1_449 PASS: 0x114460 (pooled enemy spawn). Variable inline memset: __stosd(n>>2) then __stosb(p+(n>>2)*4, n&3).
+- m1_450 PASS: 0x3D360 (two nearest point lights).
+- m1_451 PASS: 0xC77B0 (shatter pieces; double-precision speed math matches).

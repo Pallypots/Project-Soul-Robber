@@ -2882,3 +2882,7 @@ m1_fxPool3FD7D4,0x003FD7D4,data,,
 m1_fxKinds279F08,0x00279F08,data,12,41
 sub_00113E60,0x00113E60,func,,
 m1_FxSlot1D960,0x0001D960,func,,
+m1_minBossCam319D28,0x00319D28,data,20,4
+m1_enemyKinds279338,0x00279338,data,12,18
+m1_EnemyHooks1D960,0x0001D960,func,,
+m1_EnemySlot1D960,0x0001D960,func,,

@@ -29,6 +29,22 @@ typedef struct M1FxSlot {
     int32_t  link278;                 /* +0x278 */
 } M1FxSlot;
 
+typedef struct M1EnemySlot {
+    uint8_t  unk000[0x278];
+    uint8_t *ai278;                   /* +0x278 AI work block */
+} M1EnemySlot;
+
+typedef void (*M1EnemyFn)(void);
+typedef struct M1EnemyHooks {
+    uint8_t  unk00[0x24];
+    M1EnemyFn tick24;                 /* +0x24 */
+    M1EnemyFn step28;                 /* +0x28 */
+    M1EnemyFn hit2C;                  /* +0x2C */
+} M1EnemyHooks;
+
+typedef int (*M1EnemyInit)(M1FxObj *e, M1EnemySlot *s, int arg);
+typedef struct M1EnemyKind { M1EnemyInit init; int32_t a4; int32_t a8; } M1EnemyKind;   /* 12 bytes */
+
 typedef int (*M1FxInit)(M1FxObj *e, M1FxSlot *s, int arg);
 typedef struct M1FxKind { M1FxInit init; int32_t a4; int32_t a8; } M1FxKind;   /* 12 bytes */
 
