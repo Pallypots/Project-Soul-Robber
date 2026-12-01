@@ -89,3 +89,4 @@ va,name,state,source,obj,waivers,notes
 0x000887a0,r6c_EvStopEffects,Structurally compared,src/game/r6c_12.c,build/obj_r6c/r6c_12.obj,,stop effect channel 2 and wait for stream 15 to finish
 0x00088870,r6c_ScnUpdatePlay12,Structurally compared,src/game/r6c_12.c,build/obj_r6c/r6c_12.obj,,scene update: play effect 12 once and finish at state 20
 0x00087f70,r6c_EvTimerTick,Structurally compared,src/game/r6c_5.c,build/obj_r6c/r6c_5.obj,,advance the event timer and reset the event scene when it runs out
+0x00079cb0,r6c_ObjRefreshView,Structurally compared,src/game/r6c_13.c,build/obj_r6c/r6c_13.obj,,"Turn the object matrix z and y axes into look direction and up, take its translation as the eye, build the view (0x1AE210) and hand view and eye to the model list (0x84890, 0x848D0). ESI input written as an ordinary parameter."

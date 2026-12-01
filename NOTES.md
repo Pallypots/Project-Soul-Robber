@@ -1579,3 +1579,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_417 PASS: 0x170C70 (stepper tick; M1Stepper flags4C/kind50/timeLeft70, M1Rig motion8C/playSpeedD0, M1Actor baseSpeed90; _mm_comige_ss(a,b) directly in an if gives comiss a,b + jb with no setcc).
 - 0x3B000 and 0xA0230 are fragments (no prologue; loop bodies of larger functions using the caller frame), not functions.
 - r6c_13 PASS: 0x79CB0 (sprite view refresh; ESI input as an ordinary parameter). Callees named only in another area need a sub_ func row in this area symbols CSV.
+- m1_418 PASS: 0x3B350 (signed flat angle; ESI/EAX inputs as ordinary parameters).
+- 0x2EBC0 skip (debug print with ebx/ecx/esi/edi inputs, jump table and shared varargs tail).
+- 0x1A5210 skip (callees 0x1A3FB0/0x1A40A0 take the quad in EAX plus floats in XMM1/XMM3 and two immediate-pushed floats; cl cannot reproduce the mixed convention).
