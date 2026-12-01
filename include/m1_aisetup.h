@@ -9,7 +9,10 @@ typedef struct M1AiBody {
     int32_t  sub08;                   /* +0x008 */
     uint32_t flags0C;                 /* +0x00C */
     uint32_t flags10;                 /* +0x010 */
-    uint8_t  unk014[0x60 - 0x14];
+    uint8_t  unk014[0x20 - 0x14];
+    float   *mat20;                   /* +0x020 world matrix */
+    uint8_t  unk024[0x50 - 0x24];
+    float    rot50[4];                /* +0x050 ([1] is the yaw) */
     float    pos60[4];                /* +0x060 */
     float    scale70[3];              /* +0x070 */
     float    alpha7C;                 /* +0x07C */
@@ -108,5 +111,76 @@ typedef struct M1AiHostB {
     M1AiFn   step298;                 /* +0x298 */
     M1AiFn   end29C;                  /* +0x29C */
 } M1AiHostB;
+
+/* Rig block of the enemy set up by 0x00177500. */
+typedef struct M1AiRigC {
+    uint32_t flags00;                 /* +0x00 */
+    float    yaw04;                   /* +0x04 */
+    uint8_t  unk08[0x14 - 0x08];
+    int32_t  link14;                  /* +0x14 */
+    float    range18;                 /* +0x18 */
+    uint8_t  unk1C[0x2C - 0x1C];
+    void    *buddy2C;                 /* +0x2C */
+    int32_t  mode30;                  /* +0x30 */
+} M1AiRigC;
+
+/* AI block of the same enemy (same layout as M1AiHost with a different rig). */
+typedef struct M1AiHostC {
+    uint8_t  unk000[0x24];
+    int32_t  mode24;                  /* +0x024 */
+    float    near28;                  /* +0x028 */
+    float    far2C;                   /* +0x02C */
+    uint8_t  unk030[0x4C - 0x30];
+    uint32_t flags4C;                 /* +0x04C */
+    uint8_t  unk050[0x6C - 0x50];
+    int32_t  voice6C;                 /* +0x06C */
+    uint8_t  unk070[0x270 - 0x70];
+    float    height270;               /* +0x270 */
+    float    height274;               /* +0x274 */
+    M1AiRigC *rig278;                 /* +0x278 */
+    M1AiFn   tick27C;                 /* +0x27C */
+    M1AiFn   act280;                  /* +0x280 */
+    M1AiFn   move284;                 /* +0x284 */
+    M1AiFn   hit288;                  /* +0x288 */
+    const void *tblA28C;              /* +0x28C */
+    const void *tblB290;              /* +0x290 */
+    uint8_t  unk294[0x29C - 0x294];
+    M1AiFn   end29C;                  /* +0x29C */
+} M1AiHostC;
+
+/* Rig block of the enemy set up by 0x00175E00. */
+typedef struct M1AiRigD {
+    uint32_t flags00;                 /* +0x00 */
+    uint8_t  unk04[4];
+    float    yaw08;                   /* +0x08 */
+    uint8_t  unk0C[4];
+    float    range10;                 /* +0x10 */
+} M1AiRigD;
+
+/* AI block of the same enemy (same layout as M1AiHost with a different rig). */
+typedef struct M1AiHostD {
+    uint8_t  unk000[0x24];
+    int32_t  mode24;                  /* +0x024 */
+    float    near28;                  /* +0x028 */
+    float    far2C;                   /* +0x02C */
+    uint8_t  unk030[0x4C - 0x30];
+    uint32_t flags4C;                 /* +0x04C */
+    uint8_t  unk050[0x6C - 0x50];
+    int32_t  voice6C;                 /* +0x06C */
+    uint8_t  unk070[4];
+    float    wait74;                  /* +0x074 */
+    uint8_t  unk078[0x270 - 0x78];
+    float    height270;               /* +0x270 */
+    float    height274;               /* +0x274 */
+    M1AiRigD *rig278;                 /* +0x278 */
+    M1AiFn   tick27C;                 /* +0x27C */
+    M1AiFn   act280;                  /* +0x280 */
+    M1AiFn   move284;                 /* +0x284 */
+    M1AiFn   hit288;                  /* +0x288 */
+    const void *tblA28C;              /* +0x28C */
+    const void *tblB290;              /* +0x290 */
+    uint8_t  unk294[0x29C - 0x294];
+    M1AiFn   end29C;                  /* +0x29C */
+} M1AiHostD;
 
 #endif

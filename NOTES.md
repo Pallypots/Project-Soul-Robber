@@ -1680,3 +1680,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1B2DA0 deferred (display list builder: nested loops, magic-number divides, arg slots reused as counters).
 - m1_466 PASS: 0x177500 (wandering enemy set-up); M1AiRigC/M1AiHostC added, M1AiBody gained mat20/rot50.
 - m1_467 PASS: 0x175E00 (lurking enemy set-up); M1AiRigD/M1AiHostD added.
+- 0x169F30 deferred (long AI step: EAX-input helpers 0x169D10, x87 distance compares, many states).
+- r6j_16 PASS: 0xB7270 (swinging gate room script).
+- 0x12D3D0 later (enemy set-up with EDI/EBX-input helper 0x12D350 and EAX-input 0x11F0C0; long).
