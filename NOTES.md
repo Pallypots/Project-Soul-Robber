@@ -1655,3 +1655,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r1j_22 PASS: 0x2AF80 (combo display fade). x % 5 where orig keeps idiv: divide by a volatile 5.
 - 0x364A0 deferred (model data loader: EAX input, rep movsd struct copies, stack-slot loop counters).
 - r6j_15 PASS: 0x5FFB0 (shop help panel layout).
+- r6j_15 PASS: 0x73A50 (item panel layout).
+- r1i_21 PASS: 0x28CB0 (life gain popup queue).
+- r6j_15 PASS: 0x4AEB0 (menu backdrop).
+- m1_458 PASS*: 0x92F50 (timed switch; -10000.0 push waived). M1Lever gained near48 and a typed model chain.
