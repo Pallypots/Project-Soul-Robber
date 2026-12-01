@@ -190,6 +190,19 @@ typedef struct R2bLoader { uint8_t unk00[8]; int32_t loaded08; } R2bLoader;
 typedef struct R2bTimed { uint32_t pos00; int16_t len04; uint16_t on06; } R2bTimed;
 typedef struct R2bTrack { uint32_t unk00; uint32_t count04; uint32_t stride08; uint8_t *items0C; uint32_t unk10; } R2bTrack;
 typedef struct R2bTracks { uint8_t unk00[0xC]; R2bTrack tr0C[1]; } R2bTracks;
+/* Cue record on track 4 (stride from the track): time, hint, message group, caption. */
+typedef struct R2bCue { uint32_t pos00; int32_t hint04; int32_t group08; int32_t caption0C; } R2bCue;
+/* Cue player: the R2bTracks view plus voice table and caption state (0xE2D60). */
+typedef struct R2bCueSet {
+    int32_t  id00;                  /* +0x000 */
+    uint8_t  unk04[8];
+    R2bTrack tr0C[35];              /* +0x00C */
+    int32_t  voice2C8[18];          /* +0x2C8 */
+    int32_t  busy310;               /* +0x310 */
+    int32_t  voiceIdx314;           /* +0x314 */
+    uint8_t  unk318[4];
+    int32_t  msg31C;                /* +0x31C message handle, -1 = none */
+} R2bCueSet;
 
 extern void   *r2b_g3F1B1C;           /* 0x003F1B1C */
 extern uint8_t aec_413140;             /* 0x00413140 */
