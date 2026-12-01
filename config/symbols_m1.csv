@@ -2871,3 +2871,7 @@ sub_001BBDE0,0x001BBDE0,func,,
 sub_001895A0,0x001895A0,func,,
 sub_0018F690,0x0018F690,func,,
 m1_trioStart278904,0x00278904,data,16,3
+sub_000F3B20,0x000F3B20,func,,
+m1_comboLimit319D68,0x00319D68,data,16,8
+m1_quarterYaw27A89C,0x0027A89C,data,4,4
+m1_frameUnits42C858,0x0042C858,data,,

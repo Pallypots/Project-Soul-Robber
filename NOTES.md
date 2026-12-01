@@ -1618,3 +1618,8 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1AEBF0 hard (animation clip bind: all events match except pointer bias in both node loops; orig keeps node base unbiased in the main loop and biased by 0xD4 in the blend loop, plus rest = base40-0x30).
 - m1_435 PASS: 0x107560 (stage controller mode switch, jump table).
 - m1_436 PASS: 0xF8940 (trio restart). Range check a<=x<=b: read through a volatile pointer to stop the unsigned fold.
+- m1_437 PASS: 0x107940 (boss hit). rand()%2 tested only for zero: store in a volatile local to keep the signed-mod sequence.
+- m1_438 PASS: 0x10CF60 (mini-boss hit). Null hang after a dereference: test a volatile copy.
+- m1_439 PASS: 0x180EF0 (quarter gun aim); M1QuarterState gained body0, gun34, pitch38.
+- m1_440 PASS: 0x167A90 (shot probe + hit effect).
+- r2d_10 PASS: 0xE4C00 (stage ending sequence); R2dStage gained step998/wait99C.
