@@ -62,7 +62,9 @@ typedef struct M1Actor {
     float    colReach;      /* +0xE8 */
     uint8_t  unk0EC[0x128 - 0xEC];
     uint8_t  contact;       /* +0x128 bits 0x02-0x10 = touching something (0x18 = ground) */
-    uint8_t  unk129[0x13C - 0x129];
+    uint8_t  unk129[0x130 - 0x129];
+    void    *motList;       /* +0x130  motion list for effects */
+    uint8_t  unk134[0x13C - 0x134];
     int32_t  loopSnd;       /* +0x13C */
 } M1Actor;
 
@@ -71,7 +73,8 @@ typedef struct M1Hit {
     int32_t  kind;          /* +0x00 */
     uint8_t  unk04[8];
     float    damage;        /* +0x0C */
-    uint8_t  unk10[0x20];
+    float    pos[4];        /* +0x10  where the hit landed */
+    uint8_t  unk20[0x10];
 } M1Hit;
 
 /* Movement/behaviour block of the SECOND enemy type (M1EnemyAi.st). The first enemy type uses a
@@ -83,7 +86,11 @@ typedef struct M1Enemy2State {
     float    turnSpeed;     /* +0x08 */
     float    fall;          /* +0x0C */
     float    f10;           /* +0x10 */
-    uint8_t  unk14[0x24 - 0x14];
+    int16_t  slot;          /* +0x14  index into the 0x3FDAE0 word table */
+    uint8_t  unk16[2];
+    float    coolA;         /* +0x18  hit cool-downs (0x1792D0) */
+    float    coolB;         /* +0x1C */
+    uint8_t  unk20[0x24 - 0x20];
     float    vel[3];        /* +0x24 x, y, z */
     float    velScale;      /* +0x30 */
     uint8_t  unk34[0x38 - 0x34];

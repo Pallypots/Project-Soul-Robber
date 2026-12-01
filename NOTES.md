@@ -1595,3 +1595,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_425 PASS*: 0xC9840 (motion block phase step; new include/m1_motblk.h M1MotBlock, m1_223.c M1Mot223 to merge). Waiver data:fconst:2.0 because the pushed 2.0f bits equal the flag immediate 0x40000000, blocking the push fold.
 - r4d_18 PASS: 0x1A7940 (screen border; new include/r4d_border.h R4dScreenState/R4dFillRect). Check ls before naming a new file: r4d_14..17 already existed.
 - m1_426 PASS: 0x1792D0 (hit reaction; M1Hit pos, M1Enemy2State slot/coolA/coolB, M1Actor motList added; m1_351.c M1Hit351 to merge). Here a plain 0.0f >= field compare matched; the comige intrinsic produced setae.
+- m1_427 PASS: 0xF09E0 (shove player; M1MobState rumble108). x87 "fld K; fcompi st(1); jb" against a call result: write !(x <= K) (the unordered-true form), not K < x.
