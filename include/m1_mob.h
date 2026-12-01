@@ -9,7 +9,8 @@ typedef struct M1Mob {
     int32_t subKind8;         /* +0x08 */
     uint32_t drawFlagsC;      /* +0x0C */
     uint32_t bodyFlags10;     /* +0x10 */
-    uint8_t unk14[0x70 - 0x14];
+    uint8_t unk14[0x60 - 0x14];
+    float pos60[4];           /* +0x60 */
     float scale70[4];         /* +0x70 x, y, z, w */
     uint8_t unk80[0x124 - 0x80];
     int32_t f124;             /* +0x124 */
@@ -31,6 +32,12 @@ typedef struct M1MobState {
     float speed54, speed58;   /* +0x54 */
     uint8_t unk5C[0x74 - 0x5C];
     const void *anim74, *anim78;  /* +0x74 */
+    uint8_t unk7C[0x8C - 0x7C];
+    float time8C;             /* +0x8C time in the boss loop */
+    uint8_t unk90[0xB0 - 0x90];
+    int32_t hitB0;            /* +0xB0 cleared each frame */
+    uint8_t unkB4[0xD8 - 0xB4];
+    float moveD8[4];          /* +0xD8 velocity added to the position */
 } M1MobState;
 
 void *sub_0001D960(M1Mob *o, int link);
@@ -40,5 +47,9 @@ void r2d_MoverSet(M1Mob *o, float a, const float *v, const float *w);
 void sub_000F3B70(M1Mob *o, int n);
 float sub_00171D50(int kind, int subKind, int k);
 void sub_000F3D10(M1Mob *o, M1MobState *s, int st);
+int  sub_000F3B50(M1Mob *o);                 /* boss phase (+0x50) */
+void sub_000F3B00(M1Mob *o, uint32_t flags);
+void sub_000F3CD0(M1Mob *o, M1MobState *s);  /* run the current state */
+void sub_000F3C40(M1Mob *o);
 
 #endif

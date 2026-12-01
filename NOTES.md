@@ -1588,3 +1588,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r2b_10 PASS: 0xE2D60 (cue track step; R2bCue/R2bCueSet added to r2b.h).
 - r4f_22 PASS: 0x1A7A70 (loading screen loop).
 - m1_422 PASS: 0x10A2F0 (boss frame step; M1Mob pos60, M1MobState time8C/hitB0/moveD8 added).
+- 0x373A0 deferred (file load; 0x372B0/0x372D0 take ESI/EDI and EDI is reloaded from the stack between calls).
+- rfl_19 PASS: 0xE9A60 (first caption phase switch, sibling of rfl_18).
+- m1_424 PASS: 0xF1920 (turn to random slot; new include/m1_turnst.h M1TurnState, m1_120.c M1Obj120 to merge). An indexed .rdata float table whose first entry is 0.0 reads as a dropped fconst on the original side; declare it as an array (elem,count columns) so both sides key it the same.
