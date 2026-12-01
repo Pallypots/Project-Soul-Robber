@@ -1649,3 +1649,9 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x15BB20 hard (third reaction picker: cl places the shared 6/0x13 reaction block after the chain; orig keeps it inline; tried ||, goto and two branches).
 - m1_456 PASS: 0x1453B0 (enemy AI set-up); new header m1_aisetup.h.
 - 0x8BFD0 deferred (keyframe range walk: ebp carried uninitialised into a later branch, nested switch on loop index).
+- r1d_19 PASS: 0x3C7E0 (logo sequence step).
+- m1_457 PASS: 0xF13B0 (spinning enemy clip events). x += a * -K: write with SSE intrinsics so cl keeps the negative constant.
+- 0x49250 deferred (four-slot angle easing over a 0x54-stride table with wrap-around maths; long).
+- r1j_22 PASS: 0x2AF80 (combo display fade). x % 5 where orig keeps idiv: divide by a volatile 5.
+- 0x364A0 deferred (model data loader: EAX input, rep movsd struct copies, stack-slot loop counters).
+- r6j_15 PASS: 0x5FFB0 (shop help panel layout).
