@@ -50,19 +50,25 @@ typedef struct AcbGroup {
 } AcbGroup;
 
 /* Global boss manager at 0x003F610C. */
+typedef struct AcbBossBody { uint8_t unk00[0x60]; float pos60[4]; } AcbBossBody;
 typedef struct AcbBossMgr {
     uint8_t  unk00[0x54];
     float    f54;             /* +0x54 */
     uint8_t  unk58[0x8C - 0x58];
-    void    *sub8C;           /* +0x8C */
-    uint8_t  unk90[0xA8 - 0x90];
+    AcbBossBody *sub8C;       /* +0x8C */
+    int32_t  motion90;        /* +0x90 */
+    uint8_t  unk94[0xA8 - 0x94];
     int16_t  wA8;             /* +0xA8 */
     int16_t  wAA;             /* +0xAA */
     uint8_t  unkAC[0xB0 - 0xAC];
     int16_t  wB0;             /* +0xB0 */
-    uint8_t  unkB2[0x100 - 0xB2];
+    uint8_t  unkB2[0xB4 - 0xB2];
+    float    fB4;             /* +0xB4 */
+    uint8_t  unkB8[0x100 - 0xB8];
     int32_t  v100;            /* +0x100 */
     int32_t  v104;            /* +0x104 */
+    int32_t  phase108;        /* +0x108 */
+    float    t10C;            /* +0x10C */
 } AcbBossMgr;
 
 extern AcbBossMgr *g_acb_bossMgr;    /* 0x003F610C */

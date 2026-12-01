@@ -2886,3 +2886,5 @@ m1_minBossCam319D28,0x00319D28,data,20,4
 m1_enemyKinds279338,0x00279338,data,12,18
 m1_EnemyHooks1D960,0x0001D960,func,,
 m1_EnemySlot1D960,0x0001D960,func,,
+m1_blockShake318A18,0x00318A18,data,4,6
+m1_JointB1D0F0,0x0001D0F0,func,,

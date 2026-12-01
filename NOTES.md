@@ -1639,3 +1639,8 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_449 PASS: 0x114460 (pooled enemy spawn). Variable inline memset: __stosd(n>>2) then __stosb(p+(n>>2)*4, n&3).
 - m1_450 PASS: 0x3D360 (two nearest point lights).
 - m1_451 PASS: 0xC77B0 (shatter pieces; double-precision speed math matches).
+- m1_452 PASS: 0xF0750 (guarded boss hit). Two identical calls in if/else that cl merges: call one through an alias symbol.
+- acb_3 PASS*: 0xF4E90 (boss manager messages; -10000.0 push waived). AcbBossMgr gained motion90, fB4, phase108, t10C; sub8C is AcbBossBody*.
+- m1_453 PASS: 0x944E0 (story lever).
+- m1_454 PASS: 0x111110 (stomp clip events).
+- 0x8C770 deferred (scene record parser: byte-packed 24-bit sizes, eax register callee 0x8C6E0, many stack-slot reuses).

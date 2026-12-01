@@ -50,3 +50,4 @@ va,name,state,source,obj,waivers,notes
 0x000e1040,acb_ClearTarget30,Structurally compared,src/game/acb_3.c,build/obj_acb/acb_3.obj,,
 0x000e3370,acb_Get3F0A78,Structurally compared,src/game/acb_3.c,build/obj_acb/acb_3.obj,,
 0x000e3380,acb_Get3F0A7C,Structurally compared,src/game/acb_3.c,build/obj_acb/acb_3.obj,,
+0x000f4e90,acb_BossMsg0F4E90,Structurally compared,src/game/acb_3.c,build/obj_acb/acb_3.obj,data:fconst:-10000.0;imm:0xc61c3c00,"Boss manager message reaction: kind 14 ends the boss or drains the power by phase, kind 15 raises the timer and drops a marker, kinds 26-28 reset the phase, kind 34 starts motion 2, kind 32 runs 0xC75E0. Float argument -10000.0 pushed as an immediate by the original and loaded from .rdata by modern cl."
