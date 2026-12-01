@@ -1591,3 +1591,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x373A0 deferred (file load; 0x372B0/0x372D0 take ESI/EDI and EDI is reloaded from the stack between calls).
 - rfl_19 PASS: 0xE9A60 (first caption phase switch, sibling of rfl_18).
 - m1_424 PASS: 0xF1920 (turn to random slot; new include/m1_turnst.h M1TurnState, m1_120.c M1Obj120 to merge). An indexed .rdata float table whose first entry is 0.0 reads as a dropped fconst on the original side; declare it as an array (elem,count columns) so both sides key it the same.
+- r4f_23 PASS: 0x1B68A0 (emitter D frame). r4f.h: the first copy of the particle block (about lines 19-157) is inside #if 0; edit the live copy near the end. R4fPartD tCC/vD0/src118, R4fEmitterD flagsB8, new R4fEmitOwnerD.
