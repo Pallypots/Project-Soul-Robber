@@ -1572,3 +1572,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_409 PASS: 0x183C40 (angle to player; XMM0 result written as a plain float return). m1_410 PASS: 0x16D5E0, 0x170750 (new include/m1_stepper.h M1Stepper phase +0x54, progress +0x58, timer/vec union +0x5C; matches m1_228.c M1Seq2b228, to merge). m1_411 PASS: 0x16FBC0 (part slot reset; M1PartSlot in m1_stepper.h; the loop variable is the slot byte offset because the original compares offsets, element address formed from it).
 - 0x181650 skip: when the mode is not 1/2 the result variable is never set, and the original reuses the argument slot as its value; not reproducible in plain C.
 - m1_412 PASS: 0x1806E0 (shake tick; new include/m1_shake.h M1ShakeState; m1_295.c M1Sh295 to merge).
+- m1_413 PASS: 0x1C160 (body push; new include/m1_body.h M1Body, m1_286.c M1Bd286 to merge; volatile local zero reproduces a 0.0 loaded from memory and compared first, giving jae).
+- m1_414 PASS: 0x17DAB0 (step past player; ESI input as an ordinary parameter).
+- m1_415 PASS: 0x1061B0 (mob set-up; new include/m1_mob.h M1Mob/M1MobEvt/M1MobState; m1_302.c M1Mo302/M1Me302 to merge; callbacks stored as data need data symbol rows).
+- m1_416 PASS: 0x11FBC0 (group signal; new include/m1_squad.h M1SquadLink/M1SquadAi; 0x11F2B0 EBX move as an ordinary parameter).

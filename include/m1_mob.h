@@ -1,0 +1,44 @@
+/* Area m1: generic mob body as seen by the spawn set-up routines. Names inferred. */
+#ifndef M1_MOB_H
+#define M1_MOB_H
+#include <stdint.h>
+
+typedef struct M1Mob {
+    uint8_t unk00[4];
+    int32_t kind4;            /* +0x04 */
+    int32_t subKind8;         /* +0x08 */
+    uint32_t drawFlagsC;      /* +0x0C */
+    uint32_t bodyFlags10;     /* +0x10 */
+    uint8_t unk14[0x70 - 0x14];
+    float scale70[4];         /* +0x70 x, y, z, w */
+    uint8_t unk80[0x124 - 0x80];
+    int32_t f124;             /* +0x124 */
+} M1Mob;
+
+/* link 0xD from 0x1D960: event offsets and attach callbacks */
+typedef struct M1MobEvt {
+    uint8_t unk00[0x14];
+    int32_t f14;              /* +0x14 */
+    float off18, off1C;       /* +0x18 */
+    uint8_t unk20[4];
+    void *onDetach24;         /* +0x24 */
+    void *onAttach28;         /* +0x28 */
+} M1MobEvt;
+
+/* link 5 from 0x1D960: state block with animation tables */
+typedef struct M1MobState {
+    uint8_t unk00[0x54];
+    float speed54, speed58;   /* +0x54 */
+    uint8_t unk5C[0x74 - 0x5C];
+    const void *anim74, *anim78;  /* +0x74 */
+} M1MobState;
+
+void *sub_0001D960(M1Mob *o, int link);
+void sub_000F5D60(M1Mob *o, float a, float b, float c, const float *v);
+void sub_000F5DD0(M1Mob *o, float a, float b, const float *v);
+void r2d_MoverSet(M1Mob *o, float a, const float *v, const float *w);
+void sub_000F3B70(M1Mob *o, int n);
+float sub_00171D50(int kind, int subKind, int k);
+void sub_000F3D10(M1Mob *o, M1MobState *s, int st);
+
+#endif
