@@ -1603,3 +1603,10 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_429 PASS: 0x1814C0 (quarter enemy step; new include/m1_quarter.h M1QuarterState/M1QuarterAi, m1_270.c M1Q270 to merge).
 - 0x111AD0 deferred (part hit handler with a byte-indexed jump table; 0x10A140 is called with different ESI objects per case; retry with m1_421 notes).
 - 0x120A90 deferred (hit intake: copies the 0x30-byte hit, 0x11E020 called with register inputs, long tail).
+- m1_430 PASS: 0xE83A0 (slide-in panel; new include/m1_slide.h; x != 0.0f gives the ucomiss/lahf/jnp form directly).
+- m1_431 PASS: 0x1069B0 (stun shake; M1Mob model170, M1MobState mode80/stun88/shakeC0/shakeD0/D4, M1MobModel).
+- aa0_3 PASS: 0xAD370 (idle loop; new include/aa0_idle.h).
+- 0x12E190 deferred (waypoint choice over the 8-node table at 0x31C618 with random and nearest-to-player picks; long).
+- m1_432 PASS: 0x115000, 0x12E190 (waypoint picks; new include/m1_path.h; node tables declared as arrays). "fld best; fcompi st(1); jb skip" over a call result: write if (d <= best).
+- 0x11A120 skip (one path returns an uninitialised stack slot; EAX/EDI inputs; two byte-indexed jump tables).
+- m1_433 PASS: 0xC64D0 (pickup/hit events; new include/m1_evself.h). Switch case blocks follow source order: reorder cases to match the original call order.
