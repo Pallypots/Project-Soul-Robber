@@ -1669,3 +1669,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_465 PASS: 0x93870 (timed light sequence); M1Lever gained timer100/fx114.
 - r6j_16 PASS: 0xB9D20 (arena entry room script).
 - r1j_23 PASS*: 0x4B7A0 (figure viewer; +/-0.0785 Y-turn push waived).
+- 0x4B090 hard (sound test menu: orig shares one sound call for both page changes; cl duplicates it into each path; tried goto join, shared tail after the chain).
+- 0x38380 deferred (font glyph quad: reuses argument slots for temporaries, x87 and SSE mixed, packed colour bitfields).
+- r4g_12 PASS: 0x1B8A50 (skinned mesh draw). r4g_11 address fields now use the XBOX32 uintptr_t form.

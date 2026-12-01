@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="908" height="598" viewBox="0 0 908 598" font-family="Segoe UI,Helvetica,Arial,sans-serif">
 <rect width="908" height="598" rx="8" fill="#0d1117" stroke="#30363d"/>
-<text x="24" y="42" font-size="24" font-weight="700" fill="#e6edf3">Decompiled: 55.74% of the game&#8217;s code</text>
-<text x="24" y="66" font-size="13" fill="#8b949e">924,999 of 1,659,637 game code bytes. Each square is 2,048 bytes of the executable&#8217;s code, in address order. Lit: source recovered. Grey: not yet.</text>
+<text x="24" y="42" font-size="24" font-weight="700" fill="#e6edf3">Decompiled: 55.77% of the game&#8217;s code</text>
+<text x="24" y="66" font-size="13" fill="#8b949e">925,559 of 1,659,637 game code bytes. Each square is 2,048 bytes of the executable&#8217;s code, in address order. Lit: source recovered. Grey: not yet.</text>
 <rect x="24" y="96" width="14" height="14" rx="3" fill="#30363d"/>
 <rect x="24" y="96" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="1.00"><title>0x00012000: 1978 of 1978 bytes Structurally compared</title></rect>
 <rect x="42" y="96" width="14" height="14" rx="3" fill="#30363d"/>
@@ -1602,7 +1602,7 @@
 <rect x="528" y="402" width="14" height="14" rx="3" fill="#30363d"/>
 <rect x="528" y="402" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.81"><title>0x001b8000: 1419 of 1990 bytes Structurally compared</title></rect>
 <rect x="546" y="402" width="14" height="14" rx="3" fill="#30363d"/>
-<rect x="546" y="402" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.78"><title>0x001b8800: 1327 of 2023 bytes Structurally compared</title></rect>
+<rect x="546" y="402" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.96"><title>0x001b8800: 1887 of 2023 bytes Structurally compared</title></rect>
 <rect x="564" y="402" width="14" height="14" rx="3" fill="#30363d"/>
 <rect x="564" y="402" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.58"><title>0x001b9000: 670 of 1877 bytes Structurally compared</title></rect>
 <rect x="582" y="402" width="14" height="14" rx="3" fill="#30363d"/>
