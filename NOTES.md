@@ -1613,3 +1613,8 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r4_10 PASS: 0x1B3520 (easing curves). Tail-merged switch cases: express the shared tail with goto labels.
 - 0x72280 skip (GS packet build with 64-bit shld bitfields and _ftol, same class as 0x1B9EC0).
 - 0xCCDD0 deferred (player stance picker, ESI/EAX inputs, long).
+- r4g_11 PASS: 0x1B8900 (vertex packet chain). m1_434 PASS: 0x94200 (effect timer expiry; branch order default, 0xFB, 0x22).
+- r4d_19 PASS*: 0x1AE4A0 (device start-up; 550.0 push waived).
+- 0x1AEBF0 hard (animation clip bind: all events match except pointer bias in both node loops; orig keeps node base unbiased in the main loop and biased by 0xD4 in the blend loop, plus rest = base40-0x30).
+- m1_435 PASS: 0x107560 (stage controller mode switch, jump table).
+- m1_436 PASS: 0xF8940 (trio restart). Range check a<=x<=b: read through a volatile pointer to stop the unsigned fold.
