@@ -1644,3 +1644,8 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_453 PASS: 0x944E0 (story lever).
 - m1_454 PASS: 0x111110 (stomp clip events).
 - 0x8C770 deferred (scene record parser: byte-packed 24-bit sizes, eax register callee 0x8C6E0, many stack-slot reuses).
+- m1_455 PASS: 0x148F50 (reaction pick from condition tables).
+- m1_455 PASS: 0x149300 (second reaction table set).
+- 0x15BB20 hard (third reaction picker: cl places the shared 6/0x13 reaction block after the chain; orig keeps it inline; tried ||, goto and two branches).
+- m1_456 PASS: 0x1453B0 (enemy AI set-up); new header m1_aisetup.h.
+- 0x8BFD0 deferred (keyframe range walk: ebp carried uninitialised into a later branch, nested switch on loop index).

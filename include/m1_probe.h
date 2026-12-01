@@ -35,6 +35,10 @@ typedef struct M1ProbeOwner {
 typedef struct M1ProbeRig {
     uint8_t  unk00[0x18];
     uint32_t flags18;                 /* +0x18 */
+    uint8_t  unk1C[0x50 - 0x1C];
+    int8_t   mode50;                  /* +0x50 bit 7: return to state 4 */
+    uint8_t  unk51[0x68 - 0x51];
+    float    idle68;                  /* +0x68 idle time */
 } M1ProbeRig;
 
 typedef struct M1ProbeCmd {
