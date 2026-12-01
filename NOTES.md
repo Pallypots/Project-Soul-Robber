@@ -1582,3 +1582,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_418 PASS: 0x3B350 (signed flat angle; ESI/EAX inputs as ordinary parameters).
 - 0x2EBC0 skip (debug print with ebx/ecx/esi/edi inputs, jump table and shared varargs tail).
 - 0x1A5210 skip (callees 0x1A3FB0/0x1A40A0 take the quad in EAX plus floats in XMM1/XMM3 and two immediate-pushed floats; cl cannot reproduce the mixed convention).
+- m1_419 PASS: 0x46D90 (title-sequence frame loop, sibling of m1_401).
+- m1_420 PASS: 0x2C4E0 (HUD frame; new include/m1_hud.h M1HudItem at 0x37DA98, same memory as r1d.h R1dSeqC, to merge; 0x27A70/0x28360 are used as returning the display list here though their files declare void).
+- m1_421 PASS: 0x1108F0 (turn to player). Callee XMM0 float result: declare it returning __m128 and take _mm_cvtss_f32, which keeps the caller in SSE instead of x87.
