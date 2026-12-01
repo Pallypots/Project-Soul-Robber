@@ -24,8 +24,12 @@ typedef struct M1Rig {
         float root[4];
         struct { float rootX; float height; };
     };
-    uint8_t  unk080[0xC4 - 0x80];
+    uint8_t  unk080[0x8C - 0x80];
+    int32_t  motion;        /* +0x8C  current motion id (9 = pulsing in 0x170C70) */
+    uint8_t  unk090[0xC4 - 0x90];
     M1Bone  *bones;         /* +0xC4 */
+    uint8_t  unk0C8[0xD0 - 0xC8];
+    float    playSpeed;     /* +0xD0 */
 } M1Rig;
 
 /* World object (the body the AI drives, the player, a target). */
@@ -48,7 +52,9 @@ typedef struct M1Actor {
     float    pos[3];        /* +0x60 */
     float    posW;          /* +0x6C */
     float    scale;         /* +0x70 */
-    uint8_t  unk074[0xA0 - 0x74];
+    uint8_t  unk074[0x90 - 0x74];
+    float    baseSpeed;     /* +0x90  animation speed before pulsing (0x170C70) */
+    uint8_t  unk094[0xA0 - 0x94];
     float    launch[4];     /* +0xA0  launch vector (turned by the yaw in 0x103880) */
     float    colRadius;     /* +0xB0 */
     float    colHeight;     /* +0xB4 */

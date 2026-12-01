@@ -5,14 +5,18 @@
 #include <stdint.h>
 
 typedef struct M1Stepper {
-    uint8_t  unk00[0x54];
+    uint8_t  unk00[0x4C];
+    uint8_t  flags4C;       /* +0x4C bit 0: timed (0x170C70) */
+    uint8_t  unk4D[3];
+    int32_t  kind;          /* +0x50 handler index (table 0x31F540) */
     int32_t  phase;         /* +0x54 */
     float    progress;      /* +0x58  (0x170750 waits for it to pass 1) */
     union {                 /* +0x5C */
         float timer;        /* counts down (0x16D5E0) */
         float vec[4];       /* reset to (0, 0, 0, 1) by 0x170750 */
     };
-    uint8_t  unk6C[0x74 - 0x6C];
+    uint8_t  unk6C[0x70 - 0x6C];
+    float    timeLeft;      /* +0x70 */
     void    *block;         /* +0x74 */
 } M1Stepper;
 

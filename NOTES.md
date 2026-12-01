@@ -1576,3 +1576,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_414 PASS: 0x17DAB0 (step past player; ESI input as an ordinary parameter).
 - m1_415 PASS: 0x1061B0 (mob set-up; new include/m1_mob.h M1Mob/M1MobEvt/M1MobState; m1_302.c M1Mo302/M1Me302 to merge; callbacks stored as data need data symbol rows).
 - m1_416 PASS: 0x11FBC0 (group signal; new include/m1_squad.h M1SquadLink/M1SquadAi; 0x11F2B0 EBX move as an ordinary parameter).
+- m1_417 PASS: 0x170C70 (stepper tick; M1Stepper flags4C/kind50/timeLeft70, M1Rig motion8C/playSpeedD0, M1Actor baseSpeed90; _mm_comige_ss(a,b) directly in an if gives comiss a,b + jb with no setcc).
+- 0x3B000 and 0xA0230 are fragments (no prologue; loop bodies of larger functions using the caller frame), not functions.
+- r6c_13 PASS: 0x79CB0 (sprite view refresh; ESI input as an ordinary parameter). Callees named only in another area need a sub_ func row in this area symbols CSV.
