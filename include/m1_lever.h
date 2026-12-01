@@ -26,9 +26,12 @@ typedef struct M1Lever {
     int32_t  state40;                 /* +0x040 */
     uint8_t  unk044[4];
     int32_t  near48;                  /* +0x048 player near (2 = touching) */
-    uint8_t  unk04C[0x110 - 0x4C];
-    int32_t  wait110;                 /* +0x110 frames */
-    uint8_t  unk114[0x120 - 0x114];
+    uint8_t  unk04C[0x100 - 0x4C];
+    float    timer100;                /* +0x100 frames */
+    uint8_t  unk104[0x110 - 0x104];
+    int32_t  wait110;                 /* +0x110 frames, or step index */
+    int32_t  fx114;                   /* +0x114 effect handle */
+    uint8_t  unk118[0x120 - 0x118];
     M1LeverModel *model120;           /* +0x120 */
 } M1Lever;
 
