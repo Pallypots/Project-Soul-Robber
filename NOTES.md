@@ -1623,3 +1623,9 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_439 PASS: 0x180EF0 (quarter gun aim); M1QuarterState gained body0, gun34, pitch38.
 - m1_440 PASS: 0x167A90 (shot probe + hit effect).
 - r2d_10 PASS: 0xE4C00 (stage ending sequence); R2dStage gained step998/wait99C.
+- m1_441 PASS: 0x1678F0 (circle a target). test ah,ah/jns on bit 15: write (int16_t)flags < 0.
+- 0x150000 fragment (starts mid-function: stores eax/edx into [ebx], pops ebx/edi/esi it never pushed; two tails of a larger function).
+- a8c_4 PASS: 0x865F0 (demo slot pick; nested byte-table switches). A8cPair typedef added to a8c.h.
+- 0x30720 fragment (switch loop body of a larger function: uses ebx/ebp/esi/edi set elsewhere and pops what it never pushed).
+- r2d_10 PASS: 0xE1A60 (fog fade); R2dCtx gained fog1BC[5], R2dStage v79C is float fogTo79C[5]. comiss x,0;jb before the body: write !(x >= 0.0f).
+- m1_442 PASS: 0xF71D0 (trio restart mode); M1TrioModel anim30 is a pointer (clip id at +8).

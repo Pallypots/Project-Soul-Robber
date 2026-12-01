@@ -124,7 +124,7 @@ typedef struct R2dLightSet {
 extern R2dLightSet r2d_lightSet;       /* 0x00418A80 */
 extern const char  r2d_str27724C[];    /* 0x0027724C texture path */
 /* Context at *0x0042C8E4. */
-typedef struct R2dCtx { uint8_t unk00[0x44]; void *v44; uint8_t unk48[0x1E8 - 0x48]; void *list1E8; } R2dCtx;
+typedef struct R2dCtx { uint8_t unk00[0x44]; void *v44; uint8_t unk48[0x1BC - 0x48]; float fog1BC[5]; uint8_t unk1D0[0x1E8 - 0x1D0]; void *list1E8; } R2dCtx;
 extern R2dCtx *r2d_ctx;                /* 0x0042C8E4 */
 
 /* Stage director object (the e0000-e5000 helpers). */
@@ -153,12 +153,15 @@ typedef struct R2dStage {
     uint8_t  unk774[0x794 - 0x774];
     float    f794;             /* +0x794 */
     float    f798;             /* +0x798 */
-    int32_t  v79C[5];          /* +0x79C */
+    float    fogTo79C[5];      /* +0x79C fade target for the context fog values */
     float    f7B0;             /* +0x7B0 */
     uint8_t  unk7B4[0x850 - 0x7B4];
     int32_t  v850[5];          /* +0x850 */
     uint8_t  unk864[0x86C - 0x864];
     R2dSlot  slots86C[6];      /* +0x86C (slot k of the 1-based list is slots86C[k - 1]) */
+    uint8_t  unk95C[0x998 - 0x95C];
+    int32_t  step998;          /* +0x998 ending sequence step */
+    float    wait99C;          /* +0x99C */
 } R2dStage;
 typedef void (*R2dSlotFn)(R2dStage *o, int idx);
 extern R2dSlotFn r2d_slotExit317C30[];  /* 0x00317C30 */

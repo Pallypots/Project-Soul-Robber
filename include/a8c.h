@@ -152,10 +152,11 @@ typedef struct A8cCmd {
 } A8cCmd;
 
 /* Pair table at 0x3ED1F4: count +4, pairs from +8. */
+typedef struct A8cPair { int32_t a, b; } A8cPair;
 typedef struct A8cPairTab {
     uint8_t  unk00[4];
     int32_t  count04;           /* +0x04 */
-    struct { int32_t a, b; } pairs08[1]; /* +0x08 */
+    A8cPair  pairs08[1];        /* +0x08 */
 } A8cPairTab;
 
 /* Packed channel block: count +0, flags +4, data from +0x60. */

@@ -60,3 +60,5 @@ va,name,state,source,obj,waivers,notes
 0x00114400,r2d_HookAttach,Structurally compared,src/game/r2d_7.c,build/obj_r2d/r2d_7.obj,,
 0x001153d0,r2d_PosIsClear,Structurally compared,src/game/r2d_7.c,build/obj_r2d/r2d_7.obj,,regargs: pos=ESI
 0x0012d600,r2d_ApplyToKeys,Structurally compared,src/game/r2d_7.c,build/obj_r2d/r2d_7.obj,,
+0x000e4c00,r2d_StageEndStep,Structurally compared,src/game/r2d_10.c,build/obj_r2d/r2d_10.obj,,"regargs: o=EBX. Ending sequence for stage director 6: fade out, wait, clear finished components, links and slots, reset player and records, broadcast the end, stop the stage sound, fade back in, wait for the fade."
+0x000e1a60,r2d_StageFogFade,Structurally compared,src/game/r2d_10.c,build/obj_r2d/r2d_10.obj,,"regargs: o=EAX. Fade the five context fog values toward the stage targets in proportion to the time left; snap and switch the fade off (-1) when it ends."
