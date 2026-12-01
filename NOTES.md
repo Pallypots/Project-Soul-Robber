@@ -1629,3 +1629,8 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x30720 fragment (switch loop body of a larger function: uses ebx/ebp/esi/edi set elsewhere and pops what it never pushed).
 - r2d_10 PASS: 0xE1A60 (fog fade); R2dCtx gained fog1BC[5], R2dStage v79C is float fogTo79C[5]. comiss x,0;jb before the body: write !(x >= 0.0f).
 - m1_442 PASS: 0xF71D0 (trio restart mode); M1TrioModel anim30 is a pointer (clip id at +8).
+- m1_443 PASS: 0x174FB0 (pooled effect spawn).
+- 0x1B9CF0 skip (GS packet bitfields with 64-bit shld, same class as 0x1B9EC0; also EAX/ESI inputs).
+- m1_444 PASS: 0xCC510 (guard buttons); new shared header m1_act150.h (M1ActIn).
+- m1_445 PASS: 0x185E10 (shot at player and locked target); M1Probe gained flags04C/rig278, M1ProbeCmd/M1ProbeRig added.
+- m1_446 PASS: 0x1784E0 (waiting enemy messages; byte-table switch, random branch first).

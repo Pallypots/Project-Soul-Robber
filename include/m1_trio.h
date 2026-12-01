@@ -5,13 +5,18 @@
 
 typedef struct M1TrioVec { float v[4]; } M1TrioVec;
 
+typedef struct M1TrioAnim {
+    uint8_t  unk00[8];
+    int32_t  id08;                    /* +0x08 current clip */
+} M1TrioAnim;
+
 typedef struct M1TrioModel {
     uint8_t  unk00[8];
     int32_t  kind08;                  /* +0x08 */
     uint8_t  unk0C[4];
     uint32_t flags10;                 /* +0x10 */
     uint8_t  unk14[0x30 - 0x14];
-    int32_t  anim30;                  /* +0x30 */
+    M1TrioAnim *anim30;               /* +0x30 */
     uint8_t  unk34[0x60 - 0x34];
     M1TrioVec pos60;                  /* +0x60 */
 } M1TrioModel;
@@ -28,8 +33,13 @@ typedef struct M1Trio {
     int16_t  visibleA4;               /* +0x0A4 */
     uint8_t  unkA6[0xBC - 0xA6];
     int16_t  modeBC;                  /* +0x0BC */
-    uint8_t  unkBE[0xF8 - 0xBE];
+    uint8_t  unkBE[0xE4 - 0xBE];
+    int32_t  modeE4;                  /* +0x0E4 restart mode */
+    int32_t  readyE8;                 /* +0x0E8 */
+    uint8_t  unkEC[0xF8 - 0xEC];
     int32_t  holdF8;                  /* +0x0F8 */
+    uint8_t  unkFC[0x12C - 0xFC];
+    int32_t  wait12C;                 /* +0x12C */
 } M1Trio;
 
 typedef struct M1TrioFlag {

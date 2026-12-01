@@ -2875,3 +2875,10 @@ sub_000F3B20,0x000F3B20,func,,
 m1_comboLimit319D68,0x00319D68,data,16,8
 m1_quarterYaw27A89C,0x0027A89C,data,4,4
 m1_frameUnits42C858,0x0042C858,data,,
+m1_fxTplCount3FD7C8,0x003FD7C8,data,,
+m1_fxTpls3FD7CC,0x003FD7CC,data,,
+m1_fxPoolCount3FD7D0,0x003FD7D0,data,,
+m1_fxPool3FD7D4,0x003FD7D4,data,,
+m1_fxKinds279F08,0x00279F08,data,12,41
+sub_00113E60,0x00113E60,func,,
+m1_FxSlot1D960,0x0001D960,func,,

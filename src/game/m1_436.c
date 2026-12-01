@@ -16,7 +16,7 @@ void sub_0001D610(void *part);
 void m1_PlFlag0FE540(int on);
 void sub_000F6AA0(M1Trio *o);
 float sub_000F7B80(M1TrioModel *m, const float *at, float limit);
-void sub_000832D0(int anim, int v);
+void sub_000832D0(M1TrioAnim *anim, int v);
 void sub_000F3D10(M1TrioModel *m, M1Trio *o, int v);
 void sub_00033B30(M1TrioModel *m);
 void r2_TrioReleaseEffects(void);
