@@ -1675,3 +1675,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r4g_13 PASS: 0x1A2B70 (skinned colour pass); fastcall/stdcall prototypes for the device calls.
 - r4g_14 PASS*: 0x1A4D70 (screen overlay draw; imul stride waiver).
 - r4g_15 PASS: 0x1A4FB0 (coloured screen fade). 0x1A4190 takes its first colour value in XMM0 (r4g_14 call fixed to pass all four).
+- r4g_16 PASS: 0x1A6620 (texture rectangle copy). (float)(unsigned) matches the fild/fadd 2^32 idiom; sums via a volatile temp keep test+jge.
