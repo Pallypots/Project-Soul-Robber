@@ -66,3 +66,4 @@ va,name,state,source,obj,waivers,notes
 0x000bb7d0,aa0_Desc_BB7D0,Structurally compared,src/game/aa0_2.c,build/obj_aa0/aa0_2.obj,,
 0x000bbb20,aa0_Desc_BBB20,Structurally compared,src/game/aa0_2.c,build/obj_aa0/aa0_2.obj,,
 0x000ae850,aa0_Req_AE850,Structurally compared,src/game/aa0_2.c,build/obj_aa0/aa0_2.obj,,
+0x000ad370,aa0_IdleLoop,Structurally compared,src/game/aa0_3.c,build/obj_aa0/aa0_3.obj,,"Slot 3 idle loop: command 0 resets, 1 starts (step 10, 3 s wait), 3 stops (0); else step: play 2; when done play 3 and wait 3 s; play 0; when done play 1 and wait 3 s; repeat; step 20 stops (0). Returns 1 while active. SSE truncation intrinsic keeps cvttss2si."

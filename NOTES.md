@@ -1610,3 +1610,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_432 PASS: 0x115000, 0x12E190 (waypoint picks; new include/m1_path.h; node tables declared as arrays). "fld best; fcompi st(1); jb skip" over a call result: write if (d <= best).
 - 0x11A120 skip (one path returns an uninitialised stack slot; EAX/EDI inputs; two byte-indexed jump tables).
 - m1_433 PASS: 0xC64D0 (pickup/hit events; new include/m1_evself.h). Switch case blocks follow source order: reorder cases to match the original call order.
+- r4_10 PASS: 0x1B3520 (easing curves). Tail-merged switch cases: express the shared tail with goto labels.
+- 0x72280 skip (GS packet build with 64-bit shld bitfields and _ftol, same class as 0x1B9EC0).
+- 0xCCDD0 deferred (player stance picker, ESI/EAX inputs, long).
