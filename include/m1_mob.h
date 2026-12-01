@@ -38,6 +38,8 @@ typedef struct M1MobState {
     int32_t hitB0;            /* +0xB0 cleared each frame */
     uint8_t unkB4[0xD8 - 0xB4];
     float moveD8[4];          /* +0xD8 velocity added to the position */
+    uint8_t unkE8[0x108 - 0xE8];
+    float rumble108;          /* +0x108 time since the last push rumble */
 } M1MobState;
 
 void *sub_0001D960(M1Mob *o, int link);
