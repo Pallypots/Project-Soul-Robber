@@ -16,7 +16,7 @@ uint32_t *r4g_VertPacketBuild(uint32_t *pk, int a2, int a3, int a4, int a5, int 
     uint32_t *data = pk + 4;
     uint32_t *s;
     int rem;
-    pk[1] = (uint32_t)p & 0xFFFFFFF;
+    pk[1] = (uint32_t)(uintptr_t)p & 0x0FFFFFFF; /* XBOX32: packet physical address (32-bit GPU word) */
     pk[0] = 0x20000000;
     pk[2] = 0;
     pk[3] = 0;
@@ -48,7 +48,7 @@ uint32_t *r4g_VertPacketBuild(uint32_t *pk, int a2, int a3, int a4, int a5, int 
         s[15] = (n << 16) | 0x6c008002;
         old = data;
         data += (n - 2) * 4;
-        s[13] = (uint32_t)old & 0xFFFFFFF;
+        s[13] = (uint32_t)(uintptr_t)old & 0x0FFFFFFF; /* XBOX32: data physical address (32-bit GPU word) */
         s[14] = 0x1000101;
         s[16] = 0x10000000;
         s[17] = 0;

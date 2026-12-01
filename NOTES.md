@@ -1672,3 +1672,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x4B090 hard (sound test menu: orig shares one sound call for both page changes; cl duplicates it into each path; tried goto join, shared tail after the chain).
 - 0x38380 deferred (font glyph quad: reuses argument slots for temporaries, x87 and SSE mixed, packed colour bitfields).
 - r4g_12 PASS: 0x1B8A50 (skinned mesh draw). r4g_11 address fields now use the XBOX32 uintptr_t form.
+- r4g_13 PASS: 0x1A2B70 (skinned colour pass); fastcall/stdcall prototypes for the device calls.
+- r4g_14 PASS*: 0x1A4D70 (screen overlay draw; imul stride waiver).
+- r4g_15 PASS: 0x1A4FB0 (coloured screen fade). 0x1A4190 takes its first colour value in XMM0 (r4g_14 call fixed to pass all four).
