@@ -11,7 +11,8 @@ typedef struct M1MotionRig {
 
 /* 32-byte playback controller; copied whole between objects. */
 typedef struct M1MotionCtl {
-    uint8_t  unk00[0x0C];
+    uint8_t  unk00[0x08];
+    int32_t  kind;          /* +0x08  2 = rig-driven (0x183F10) */
     int32_t  playing;       /* +0x0C */
     uint8_t  unk10[4];
     M1MotionRig *rig;       /* +0x14  belongs to the object, kept across copies */
