@@ -461,8 +461,21 @@ typedef struct R4fEmitterC {
     uint8_t  unkC8[0xD8 - 0xC8];
     int32_t  fD8, fDC;        /* +0xD8 */
 } R4fEmitterC;
-typedef struct R4fPartD { uint8_t unk00[0xB0]; int32_t fB0; uint8_t unkB4[0x118 - 0xB4]; int32_t f118; uint8_t unk11C[0x12C - 0x11C]; } R4fPartD;   /* 0x12C bytes */
-typedef struct R4fEmitterD { uint8_t unk00[0xB0]; uint32_t n0B0; R4fPartD *parts0B4; } R4fEmitterD;
+typedef struct R4fPartSrc { uint8_t unk00[0x18]; float rate18; } R4fPartSrc;   /* particle template */
+typedef struct R4fPartD {     /* 0x12C bytes */
+    uint8_t unk00[0xB0];
+    int32_t fB0;              /* +0xB0 bit 0: alive */
+    uint8_t unkB4[0xCC - 0xB4];
+    float   tCC;              /* +0xCC age */
+    float   vD0;              /* +0xD0 */
+    uint8_t unkD4[0x118 - 0xD4];
+    union { int32_t f118; R4fPartSrc *src118; };   /* +0x118 */
+    uint8_t unk11C[0x12C - 0x11C];
+} R4fPartD;
+typedef struct R4fEmitterD { uint8_t unk00[0xB0]; uint32_t n0B0; R4fPartD *parts0B4;
+    uint32_t flagsB8;          /* +0xB8 0x20 idle, 0x40 active, 0x200 catch-up pending */
+} R4fEmitterD;
+typedef struct R4fEmitOwnerD { uint8_t unk00[0xB0]; R4fEmitterD *emB0; float dtB4; } R4fEmitOwnerD;
 void   sub_001B6270(R4fEmitterD *e);
 void   r4f_EmitCSetPair(R4fEmitterC *e, int a, int b);    /* 0x001BB990 */
 void   r4f_EmitDReset(R4fEmitterD *e);                    /* 0x001B6D70 */
