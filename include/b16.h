@@ -61,12 +61,17 @@ typedef struct B16Model {
     B16Anim *anim;             /* +0x30 */
     uint8_t  unk34[0x3C - 0x34];
     struct B16Model *next;     /* +0x3C (also passed to 0x0001D7F0) */
-    uint8_t  unk40[0x60 - 0x40];
+    uint8_t  unk40[0x54 - 0x40];
+    float    yaw54;            /* +0x54 */
+    uint8_t  unk58[0x60 - 0x58];
     float    pos60[4];         /* +0x60 */
+    uint8_t  unk70[0x88 - 0x70];
+    float    vy88;             /* +0x88 vertical speed */
 } B16Model;
 typedef struct B16Work {
     uint32_t flags;            /* +0x00 */
-    uint8_t  unk04[0x18];
+    float    f04;              /* +0x04 */
+    uint8_t  unk08[0x14];
     int32_t  point;            /* +0x1C index into 0x0031F0E0, <0 = player */
     uint8_t  unk20[0x1C];
     void    *obj3C;            /* +0x3C */

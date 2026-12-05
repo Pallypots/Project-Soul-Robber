@@ -67,3 +67,4 @@ va,name,state,source,obj,waivers,notes
 0x001764e0,b16_EWorkFree,Structurally compared,src/game/b16_3.c,build/obj_b16/b16_3.obj,,
 0x00177fa0,b16_ETick,Structurally compared,src/game/b16_3.c,build/obj_b16/b16_3.obj,,
 0x001789c0,b16_EScale,Structurally compared,src/game/b16_3.c,build/obj_b16/b16_3.obj,,
+0x0016a2a0,b16_StateHop,Structurally compared,src/game/b16_4.c,build/obj_b16/b16_4.obj,,jump table on step (0 falls into 1); typed B16Model yaw54/vy88, B16Work f04; regarg call 169D30(EDI)

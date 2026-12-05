@@ -1512,3 +1512,4 @@ va,name,state,source,obj,waivers,notes
 0x000cd660,m1_PadDispatch0CD660,Structurally compared,src/game/m1_508.c,build/obj_m1/m1_508.obj,,button binding masks 0x41CD00 table; shared tail via goto; regarg call CD300(EAX)
 0x000fd5f0,m1_HelperRangeFD5F0,Structurally compared,src/game/m1_509.c,build/obj_m1/m1_509.obj,,tail calls FC6F0 (EAX=k); '0 >= cool' gives b/ae
 0x00119b20,m1_EnemyTick119B20,Structurally compared,src/game/m1_510.c,build/obj_m1/m1_510.obj,,volatile flag copy keeps the 0x10/0x100 tests apart (m1_Summon1199C0 precedent); regarg calls 114E90(ESI) 115440(EAX)
+0x000ce1c0,m1_SwayStep0CE1C0,Structurally compared,src/game/m1_511.c,build/obj_m1/m1_511.obj,,regarg e=ESI; jump table with fall-through steps; volatile pointer copies stop cl tail-merging identical call sites (batch 15 precedent); case 0x30 double maths in x87
