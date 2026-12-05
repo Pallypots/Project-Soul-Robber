@@ -105,6 +105,18 @@ typedef struct A3cRec30 { uint8_t b[0x20]; uint8_t sub20[0x10]; } A3cRec30;
 
 extern char     *a3b_base283698;     /* 0x00283698 */
 extern A3cRec30 *a3c_ptr3DDCE0[];    /* 0x003DDCE0 */
+/* light list at 0x003DDCC8 (count, head, tail); a non-null head means lights exist */
+typedef struct A3cLightList { int32_t count; void *head; void *tail; } A3cLightList;
+extern A3cLightList a3c_lights3DDCC8;  /* 0x003DDCC8 */
+/* model with lit anchor points (kind 1 uses the one at +0x280, kind 9 the one at +0x370) */
+typedef struct A3cModel { uint8_t u000[0x280]; float anchor280[4]; uint8_t u290[0x370 - 0x290]; float anchor370[4]; } A3cModel;
+typedef struct A3cLitObj { uint8_t u00[0x8C]; int32_t kind8C; uint8_t u90[0xC4 - 0x90]; A3cModel *modelC4; } A3cLitObj;
+typedef struct A3cLitPart { uint8_t u00[0x10]; void *node10; int32_t light14; float mtx18[16]; } A3cLitPart;
+void m1_DirFromAngles03D2A0(A3cRec30 *p, float *out);  /* regarg p=EAX */
+void m1_NearLights3D360(A3cLightList *l, int bit, float *dir1, float *dir2, float *col1, float *col2, const float *pos); /* regargs l=EAX bit=ECX */
+void r4_MatBuildW1(void *m, const float *r0, const float *r1, const float *r2);
+void rtc_MatrixOp40(void *m, void *a, void *b, void *c, void *d);
+void r1b_RecSetPartValue(void *node, void *m);
 
 void a3c_VecCopy(void *dst, const void *src);   /* 0x000F5D40 */
 void sub_001B60C0(void *p);

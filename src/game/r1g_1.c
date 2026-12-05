@@ -170,3 +170,34 @@ int r1g_DrawGradStrip(const R1gStrip *s)
     }
     return s->next;
 }
+
+/* 0x000140A0: draw a textured box from its top-left corner and size; the screen height is
+   halved (field rendering) while the texture uses the full size.
+   regargs: b=ESI. Returns b->next. */
+int r1g_DrawTexBox(const R1gTexBox *b)
+{
+    uint64_t *p = sub_00013590();
+    p[1] = ((((uint64_t)b->b | 0x18000) << 8 | b->g) << 8) | b->r;
+    p[2] = (uint64_t)b->texHi << 32 | b->texLo;
+    p[4] = (((uint64_t)b->z << 16 | b->y) << 16) | b->x;
+    p[3] = (uint64_t)b->v << 16 | b->u;
+    p[6] = (((uint64_t)b->z << 16 | (int64_t)(int)((b->h >> 1) + b->y)) << 16) | (int64_t)(int)(b->x + b->w);
+    p[5] = (uint64_t)(int64_t)(int)(b->v + b->h) << 16 | (int64_t)(int)(b->w + b->u);
+    r1b_PktSubmit();
+    return b->next;
+}
+
+/* 0x00014280: draw a textured rectangle from two corners (one depth, colour with alpha).
+   regargs: r=ESI. Returns r->next. */
+int r1g_DrawTexRect(const R1gTexRect *r)
+{
+    uint64_t *p = sub_00013590();
+    p[1] = (((((uint64_t)r->a | 0x100) << 8 | r->b) << 8 | r->g) << 8) | r->r;
+    p[2] = (uint64_t)r->texHi << 32 | r->texLo;
+    p[4] = (((uint64_t)r->z << 16 | r->c[0].y) << 16) | r->c[0].x;
+    p[3] = (uint64_t)r->c[0].v << 16 | r->c[0].u;
+    p[6] = (((uint64_t)r->z << 16 | r->c[1].y) << 16) | r->c[1].x;
+    p[5] = (uint64_t)r->c[1].v << 16 | r->c[1].u;
+    r1b_PktSubmit();
+    return r->next;
+}

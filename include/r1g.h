@@ -76,6 +76,29 @@ typedef struct R1gTexSpr {
     struct { uint16_t u, v, x, y; } c[4];   /* +0x20 */
 } R1gTexSpr;
 
+/* textured box from one corner and a size (0x000140A0, regarg ESI) */
+typedef struct R1gTexBox {
+    uint8_t  u00;
+    uint8_t  r, g, b;           /* +0x01 */
+    int32_t  next;              /* +0x04 returned */
+    uint32_t texLo, texHi;      /* +0x08 */
+    uint32_t z;                 /* +0x10 */
+    uint16_t u, v, x, y;        /* +0x14 */
+    uint16_t w, h;              /* +0x1C */
+} R1gTexBox;
+
+/* textured rectangle from two corners (0x00014280, regarg ESI) */
+typedef struct R1gTexRect {
+    uint8_t  u00;
+    uint8_t  r, g, b;           /* +0x01 */
+    int32_t  next;              /* +0x04 returned */
+    uint32_t texLo, texHi;      /* +0x08 */
+    uint32_t z;                 /* +0x10 */
+    struct { uint16_t u, v, x, y; } c[2];   /* +0x14 */
+    uint8_t  a;                 /* +0x24 */
+} R1gTexRect;
+uint64_t *sub_00013590(void);                   /* textured rectangle packet head */
+
 /* textured quad with per-vertex colour (0x00013E30, regarg ESI) */
 typedef struct R1gTexQuadV {
     uint8_t  r, g, b, a;        /* +0x00 */

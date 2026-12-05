@@ -144,3 +144,51 @@ void a3c_TaskInit(A3cTask *t, void *arg)
     t->f14 = 0;
     sub_001B26C0(t->sub18);
 }
+
+/* 0x0003D540: light part p of object o from the current slot: take o's anchor point
+   (kind 1 or 9), the light record's direction and position, look up the two nearest
+   lights of record p->light14 (when any exist; otherwise neutral defaults) and build the
+   part's light matrix, then hand it to the part's node. */
+void a3c_PartLight3D540(A3cLitObj *o, A3cLitPart *p)
+{
+    float pos[4];
+    float dir[4];
+    float dir1[4], dir2[4];
+    float at[4];
+    float col1[4], col2[4];
+    A3cRec30 *r;
+    if (a3c_tbl3DDCC0[a3c_g3DDCE8] == 0)
+        return;
+    switch (o->kind8C) {
+    case 1:
+        a3c_VecCopy(pos, o->modelC4->anchor280);
+        break;
+    case 9:
+        a3c_VecCopy(pos, o->modelC4->anchor370);
+        break;
+    }
+    r = &a3c_ptr3DDCE0[a3c_g3DDCE8][p->light14];
+    m1_DirFromAngles03D2A0(r, dir);
+    a3c_VecCopy(at, r);
+    dir1[0] = 0.0f;
+    dir1[1] = 0.0f;
+    dir1[2] = 0.0f;
+    dir1[3] = 1.0f;
+    dir2[0] = 0.0f;
+    dir2[1] = 0.0f;
+    dir2[2] = 0.0f;
+    dir2[3] = 1.0f;
+    col1[0] = 0.0f;
+    col1[1] = 0.0f;
+    col1[2] = 0.0f;
+    col1[3] = 0.0f;
+    col2[0] = 0.0f;
+    col2[1] = 0.0f;
+    col2[2] = 0.0f;
+    col2[3] = 0.0f;
+    if (a3c_lights3DDCC8.head)
+        m1_NearLights3D360(&a3c_lights3DDCC8, p->light14, dir1, dir2, col1, col2, pos);
+    r4_MatBuildW1(p->mtx18, dir, dir1, dir2);
+    rtc_MatrixOp40(p->mtx18, at, col1, col2, r->sub20);
+    r1b_RecSetPartValue(p->node10, p->mtx18);
+}
