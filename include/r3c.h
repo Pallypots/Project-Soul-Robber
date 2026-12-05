@@ -88,7 +88,9 @@ struct R3cObj {
     float    fB0;            /* +0x0B0 radius */
     uint32_t unk0B4;
     int32_t  iB8;            /* +0x0B8 */
-    uint8_t  unk0BC[0xD8 - 0xBC];
+    uint8_t  unk0BC[0xCC - 0xBC];
+    int32_t  iCC;            /* +0x0CC */
+    uint8_t  unk0D0[0xD8 - 0xD0];
     float    fD8, fDC, fE0, fE4; /* +0x0D8..+0x0E4 */
     float    fE8;            /* +0x0E8 */
     uint32_t unk0EC;
@@ -104,7 +106,9 @@ struct R3cObj {
     int32_t  i130;           /* +0x130 */
     int32_t  i134;           /* +0x134 */
     int32_t  i138;           /* +0x138 */
-    uint8_t  unk13C[0x1C4 - 0x13C];
+    uint8_t  unk13C[0x14C - 0x13C];
+    int32_t  i14C;           /* +0x14C model variant */
+    uint8_t  unk150[0x1C4 - 0x150];
     R3cObj  *p1C4;           /* +0x1C4 */
     uint8_t  unk1C8[0x1E8 - 0x1C8];
     float    f1E8;           /* +0x1E8 */

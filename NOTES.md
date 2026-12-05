@@ -1710,3 +1710,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1B7C30: later (GS packet build, 64-bit shrd fields, jumps into shared blocks). 0x19CE60: later (main frame loop, cmove). 0x1A0DB0: later (long dispatcher).
 - 0x810F0 leaf grow: hard (cl folds the 0x50 stride lea;shl 4 into [x*8] scaled addressing, like 0x79910; also 6 running floats spill unless globals read directly).
 - Batch 11 PASS: 0x181650 + 0x181090 (r3c_5; R3cBone added to r3c.h; noinline keeps the helper call), 0xC2420 (m1_499, nearest lock target).
+- Batch 12 PASS: 0xE4E90 (r2_9; R2KeyEnt/R2KeyTab in r2.h; if (e != 0) {...} puts the null path last), 0x1732F0 + 0x173BC0 (r3c_5; R3cObj gained iCC, i14C; a hang that re-zeroes each loop is while (0.0f < t);).

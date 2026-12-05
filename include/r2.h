@@ -105,6 +105,9 @@ typedef struct R2PtRec { float v[3][4]; int32_t key30[2]; } R2PtRec;
 
 /* Doubly linked node found by 0x0003DBC0 (next at +0). */
 typedef struct R2Node { struct R2Node *next; } R2Node;
+/* Keyed entry table searched by 0x000E0C30 (0x000E4E90). */
+typedef struct R2KeyEnt { int32_t start00; int32_t val04; uint8_t unk08[0x20 - 0x08]; int32_t end20; int32_t arg24; } R2KeyEnt;
+typedef struct R2KeyTab { uint8_t unk00[0x4C]; int32_t count4C; int32_t stride50; uint8_t *base54; } R2KeyTab;
 
 /* Small typed record (+4 kind, +8 sub-kind). */
 typedef struct R2Rec { uint32_t unk00; int32_t kind04; int32_t sub08; } R2Rec;

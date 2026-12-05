@@ -162,3 +162,84 @@ __declspec(noinline) int r3c_HeadEase181090(R3cWork *w)
     o->f54 = 0.0f;
     return done;
 }
+
+void sub_000CE590(R3cObj *o, int k);
+void m1_RandHold172D20(R3cObj *o, R3cObj *act);   /* 0x172D20: o=EAX act=ESI */
+
+/* 0x001732F0: enter the idle state: pick the turn mode (1 for kinds 10-14 and alert kind 1, else 2); alert
+   kind 1 plays clip 7, arms its link-8 controller and waits 5 s in state 2; others play clip 0 (7 for alert
+   kind 9), alert kinds 0x15/0x16 also wait 5 s, the rest pick a random hold time. */
+void r3c_IdleEnter1732F0(R3cObj *obj, R3cObj *act)
+{
+    uint32_t f;
+    int clip;
+    obj->flags10 &= ~4u;
+    f = act->flags5C & ~1u;
+    act->flags5C = f;
+    if (obj->i08 == 10 || (obj->i08 >= 11 && obj->i08 <= 14) || (obj->i08 == 1 && (f & 0x1000)))
+        act->iB8 = 1;
+    else
+        act->iB8 = 2;
+    if (obj->i08 == 1 && (f & 0x1000)) {
+        R3cObj *c;
+        sub_00172C90(obj, act, 7);
+        c = (R3cObj *)sub_0001D960(obj, 8);
+        if (c != 0) {
+            c->iCC = 1;
+            sub_000CE590(obj, 1);
+        }
+        goto wait;
+    }
+    clip = 0;
+    if (obj->i08 == 9 && (f & 0x1000))
+        clip = 7;
+    sub_00172C90(obj, act, clip);
+    if ((obj->i08 == 0x15 || obj->i08 == 0x16) && (act->flags5C & 0x1000)) {
+wait:
+        act->state50 = 2;
+        act->f58 = 5.0f;
+        return;
+    }
+    m1_RandHold172D20(obj, act);
+}
+
+extern void *r3c_coll42C8E4;
+void sub_000EE6D0(void *m, float b);
+void sub_0001EB80(void *h);
+void sub_0001E9B0(void *coll, R3cObj *o, int a, int b, int c);
+int  sub_00173030b(float *pos, R3cObj *o);   /* 0x173030: pos=EAX o=ECX */
+
+/* 0x00173BC0: grow in over two seconds (state 0: scale = (2 - t) * 0.5, then rebuild the model at full size),
+   walk to the target spot, and when there enter state 1 (hangs if the timer is still positive); otherwise turn
+   toward the spot. */
+void r3c_GrowWalk173BC0(R3cObj *obj, R3cObj *act)
+{
+    if (act->state50 == 0) {
+        if (act->f58 >= 0.0f) {
+            float s = (2.0f - act->f58) * 0.5f;
+            sub_000EE6D0(obj, s);
+            obj->fB0 = obj->fE8 * s;
+        } else {
+            sub_0001EB80(obj);
+            sub_0001E9B0(r3c_coll42C8E4, obj, obj->i14C, 5, 0x11);
+            sub_000EE6D0(obj, 1.0f);
+            obj->fB0 = obj->fE8;
+            act->state50++;
+        }
+    }
+    if (sub_00173030b(&act->f74, obj)) {
+        obj->flags0C |= 0x20;
+        obj->flags10 &= ~0x100u;
+        {
+            float t = act->f58;
+            while (0.0f < t)
+                ;
+        }
+        act->flags4C = 1;
+        act->state50 = 0;
+        act->f54 = 0.0f;
+        r3_fsmEnter32B1B0[1](obj, act);
+        return;
+    }
+    obj->f54 += sub_00113200(obj, &act->f74);
+}
