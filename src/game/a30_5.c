@@ -38,3 +38,16 @@ void a30_ClearCurSlot(void) { a30_curSlot = 0; }
 void a30_SetFlag3E0DD0(uint8_t v) { a30_g3E0DD0 = v != 0; }
 /* 0x0004F740: clear stream state. */
 void a30_ClearStreamState(void) { a50_streamState = 0; }
+
+/* 0x0004EE60: remap a stick byte (centre 0x7F) through a dead zone dz:
+ * inside +-dz gives 0x7F, otherwise the remaining travel is rescaled to
+ * the full 0..0xFF range. regargs: v=AL dz=BL. */
+uint8_t a30_StickDeadZone(uint8_t v, uint8_t dz)
+{
+    int16_t d = (int16_t)(v - 0x7F);
+    if (d < dz && d > -dz)
+        return 0x7F;
+    if (d > 0)
+        return (uint8_t)(int)(__int64)((float)(int16_t)(d - dz) / (float)(0x80 - dz) * 127.0f + 128.0f);
+    return (uint8_t)(int)(__int64)((float)(int16_t)(d + 0x7F) / (float)(0x7F - dz) * 127.0f);
+}

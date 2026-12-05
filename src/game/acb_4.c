@@ -102,3 +102,64 @@ void acb_BossStepF2A60(AcbBoss *o)
         break;
     }
 }
+
+/* 0x000F8C50: apply the boss body's pending damage to the manager's health
+ * (reporting it to 0x253D0); at zero health switch the trio mode (1 unless
+ * hit flag 2); below half health clear the +0xAA word on all three actors. */
+void acb_DamageTick0F8C50(void)
+{
+    AcbBossMgr *m = (AcbBossMgr *)sub_000FE3D0();
+    int flags, dmg;
+
+    if (sub_0019BE60(0x10000))
+        return;
+    flags = sub_000F3CB0(m->sub8C);
+    dmg = (int)(__int64)sub_000F3C70(m->sub8C);
+    sub_000F3C40(m->sub8C);
+    m->f54 -= (float)dmg;
+    if (dmg > 0)
+        sub_000253D0(2, dmg);
+    if (((AcbBossMgr *)sub_000FE3D0())->f54 <= 0.0f)
+        m1_TrioMode0F71D0((flags & 2) ? 0 : 1);
+    if (((AcbBossMgr *)sub_000FE3D0())->wAA == 0)
+        return;
+    if (m->f58 * 0.5f > ((AcbBossMgr *)sub_000FE3D0())->f54) {
+        m->wAA = 0;
+        ((AcbBossMgr *)sub_00100110())->wAA = 0;
+        ((AcbBossMgr *)sub_000FBAF0())->wAA = 0;
+    }
+}
+
+/* 0x0018F7B0: probe 120 units ahead of the 0x3F6128 actor's body (facing
+ * -yaw - pi/2, wrapped above -pi); on a hit copy the hit point to out and
+ * return 1, else 0. */
+int acb_AimProbe18F7B0(float *out)
+{
+    float a;
+    float end[4];
+    float v[4];
+    float pos[4];
+    AcbBossMgr *m = (AcbBossMgr *)sub_00100110();
+    void *pool;
+    AcbHit *hit;
+
+    sub_000F5D40(pos, m->sub8C->pos60);
+    a = 0.0f - m->sub8C->yaw54 - 1.57079637f;
+    if (-3.14159274f > a)
+        a += 6.28318548f;
+    v[0] = sub_001A3EE0(a);
+    v[2] = sub_001A3ED0(a);
+    v[3] = 0.0f;
+    v[1] = 0.0f;
+    sub_000F5D40(end, v);
+    sub_001ADB60(end, end, 120.0f);
+    sub_001ADAF0(end, end, pos);
+    pool = sub_00080970();
+    sub_000824F0(acb_scene42C8E4->coll54, pool, pos, end, 0, 0);
+    hit = (AcbHit *)sub_00080CB0(pool, pos, end);
+    if (hit) {
+        sub_000F5D40(out, hit->pos40);
+        return 1;
+    }
+    return 0;
+}

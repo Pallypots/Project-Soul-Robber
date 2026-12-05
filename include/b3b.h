@@ -47,7 +47,8 @@ typedef struct B3bEnemy {
         uint32_t *block74;   /* +0x74 six-dword block (second actor type) */
         float     f74;       /* +0x74 timer (enemy state handlers) */
     } u74;
-    uint8_t  unk078[0x278 - 0x78];
+    float    v78[4];         /* +0x78 velocity (y at +0x7C) */
+    uint8_t  unk088[0x278 - 0x88];
     B3bWork *work;           /* +0x278 */
 } B3bEnemy;
 
@@ -57,9 +58,29 @@ typedef struct B3bOwner {
     int32_t  kind08;         /* +0x08 variant (0x10 = alternate table) */
     uint32_t flagsC;         /* +0x0C */
     uint32_t flags10;        /* +0x10 */
-    uint8_t  unk14[0x30 - 0x14];
+    uint8_t  unk14[0x20 - 0x14];
+    void    *rot20;          /* +0x20 rotation source */
+    uint8_t  unk24[0x30 - 0x24];
     void    *handle30;       /* +0x30 */
+    uint8_t  unk34[0x64 - 0x34];
+    float    y64;            /* +0x64 height */
+    uint8_t  unk68[0xE8 - 0x68];
+    float    speedE8;        /* +0xE8 move speed */
 } B3bOwner;
+
+/* Movement header at the start of an enemy's work block (Hypothesis). */
+typedef struct B3bMove {
+    uint8_t  flags;          /* +0x00 1 blend done, 2 no height follow, 0x10 copy velocity */
+    uint8_t  unk01[3];
+    float    yOffset04;      /* +0x04 */
+    float    yLimit08;       /* +0x08 */
+    uint8_t  unk0C[0x14 - 0x0C];
+    float    v14[4];         /* +0x14 local velocity */
+    float    v24[4];         /* +0x24 target velocity */
+} B3bMove;
+extern B3bOwner *b3b_player;  /* 0x00420E98 */
+void sub_00145CD0(float *d, const float *s, float k);
+void r3d_Blend156100(B3bMove *m);   /* 0x00156100 */
 
 /* Predicate parameter record, third argument. */
 typedef struct B3bCond {
@@ -80,7 +101,7 @@ extern float b10_f3F7504;                    /* 0x003F7504 */
 
 int  sub_001C7EE1(void);                     /* CRT rand */
 unsigned sub_0018B6B0(void);                 /* count of active slots */
-void sub_0015A3D0(B3bOwner *o, B3bEnemy *e, B3bWork *w);
+void b3b_Move15A3D0(B3bOwner *o, B3bEnemy *e, B3bWork *w);
 void sub_00185540(B3bOwner *o);
 void sub_00167200(B3bOwner *o, B3bEnemy *e, int anim);
 void sub_00113370(B3bEnemy *e, B3bCond *n);

@@ -302,11 +302,18 @@ typedef struct M1Rig106L {
     void   *fx38;              /* +0x38 */
     uint8_t unk3C[4];
     uint32_t flags40;          /* +0x40 */
+    uint32_t count44;          /* +0x44 hit count */
+    uint8_t unk48[0x54 - 0x48];
+    float   gauge54;           /* +0x54 0..200 */
 } M1Rig106L;
 typedef struct M1Step106L {
-    uint8_t unk000[0x4C];
+    uint8_t unk000[0x20];
+    uint8_t flags20;           /* +0x20 bit 0 */
+    uint8_t unk021[0x4C - 0x21];
     uint32_t flags4C;          /* +0x4C */
-    uint8_t unk050[0x74 - 0x50];
+    uint8_t unk050[0x58 - 0x50];
+    int32_t state58;           /* +0x58 */
+    uint8_t unk05C[0x74 - 0x5C];
     float   wait74;            /* +0x74 */
     uint8_t unk078[0x278 - 0x78];
     M1Rig106L *rig278;         /* +0x278 */
@@ -314,6 +321,7 @@ typedef struct M1Step106L {
 typedef struct M1Obj106L { uint8_t unk00[0x10]; uint32_t flags10; } M1Obj106L;
 int  sub_00036750(void *o, int v);
 void sub_00147FD0(void *fx, int v);
+void sub_000414A0(int n);
 
 /* 0x00157BC0: lunge setup: state 0x15, rig motion (-10, 10 * frameRate, 0.005 * frameTime),
  * flags, wait 4, pose 7, then a +-10 degree sway at 4 degrees/frame; a pending flag 0x1000
@@ -394,4 +402,52 @@ void m1_RigTurn1866A0(M1Obj106W *o, M1Step106W *h)
     else
         o->flags10 |= 1;
     r->flags18 &= ~0x200u;
+}
+
+/* 0x001584E0: hit reaction: state 0x13, stop the rig motion, drop the gauge
+ * by 20 (kept within 0..200) and count the hit; when flag 0x20.0 is set,
+ * pose 1 with a +-5 degree sway and a second sway node, state 0x28,
+ * otherwise state 0x1E. */
+void m1_HitReact1584E0(M1Obj106L *o, M1Step106L *h)
+{
+    M1Rig106L *r = h->rig278;
+    M1Rig106L *q;
+    M1Cmd106 *c;
+    float t, g;
+    sub_001456E0(o, h, 0x13, 0);
+    r->f2C = 0.0f;
+    r->f28 = 0.0f;
+    r->f24 = 0.0f;
+    r->f30 = 1.0f;
+    r->f10 = 0.0f;
+    r->f0C = m1_frameTime42C858 * 0.00499999989f;
+    h->flags4C &= ~0x70u;
+    sub_000414A0(1);
+    q = h->rig278;
+    g = q->gauge54 - 20.0f;
+    q->gauge54 = g;
+    if (0.0f > g)
+        q->gauge54 = 0.0f;
+    else if (g > 200.0f)
+        q->gauge54 = 200.0f;
+    r->count44 = (unsigned int)((float)r->count44 + 1.0f);
+    if (h->flags20 & 1) {
+        h->flags4C |= 0x70;
+        sub_00036750(o, 1);
+        t = m1_frameTime42C858 * 0.0349065848f;
+        c = sub_00113400(h, 1);
+        c->f10 = 0.0872664675f;
+        c->f14 = -0.0872664675f;
+        if (t != -1.0f)
+            c->f18 = t;
+        c->f1C = 0.0f;
+        c = sub_00113400(h, 4);
+        c->f10 = 0.1f;
+        c->f14 = 0.1f;
+        c->f18 = 2.0f;
+        c->f1C = 0.0f;
+        h->state58 = 0x28;
+    } else {
+        h->state58 = 0x1E;
+    }
 }

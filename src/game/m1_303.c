@@ -256,3 +256,61 @@ void m1_EnterKnock12A7C0(M1Ao303 *o, M1Aa303 *a)
     f = o->f10 & 8;
     if (f && (g & 0x20)) for (;;) ;
 }
+
+/* 0x001255C0: enter move 0x18: reset the move blend over 1/30 s, start the
+   pose blend (0.008 * frame time) and set o flag 0x20. */
+void m1_Enter18_1255C0(M1Ao303 *o, M1Aa303 *a)
+{
+    M1As303 *s;
+    float x, y;
+
+    m1_AiSetState1456E0(o, a, 0x18, 0);
+    s = a->s278;
+    x = m1_frameTime42C858 * (1.0f / 30.0f);
+    sub_000F5D40(s->v40, s->v30);
+    s->f58 = 0.0f; s->f54 = 0.0f; s->f50 = 0.0f;
+    s->f5c = 1.0f;
+    s->f60 = (x != 1.0f) ? 0.0f : 1.0f;
+    s->f64 = x;
+    s = a->s278;
+    y = m1_frameTime42C858 * 0.00800000038f;
+    s->f4 |= 4;
+    sub_001ADA40(s->mf8, s->mb8);
+    sub_0011F640(1, s->b138);
+    s->f17c = 0.0f;
+    s->f178 = 1;
+    s->f180 = y;
+    o->f10 |= 0x20;
+}
+
+/* 0x00124280: enter move 0x22: reset the move blend over 1/30 s, rise at
+   10/s with gravity -15, start the pose blend (0.008 * frame time),
+   then swap state bits 0x00C00000 for 0x00200800. */
+void m1_Enter22_124280(M1Ao303 *o, M1Aa303 *a)
+{
+    M1As303 *r = a->s278;
+    M1As303 *s;
+    float x, y;
+
+    m1_AiSetState1456E0(o, a, 0x22, 0);
+    s = a->s278;
+    x = m1_frameTime42C858 * (1.0f / 30.0f);
+    sub_000F5D40(s->v40, s->v30);
+    s->f58 = 0.0f; s->f54 = 0.0f; s->f50 = 0.0f;
+    s->f5c = 1.0f;
+    s->f60 = (x != 1.0f) ? 0.0f : 1.0f;
+    s->f64 = x;
+    s = a->s278;
+    s->f6c = m1_frameRate42C85C * 10.0f;
+    s->f68 = -15.0f;
+    s->f4 |= 1;
+    s = a->s278;
+    y = m1_frameTime42C858 * 0.00800000038f;
+    s->f4 |= 4;
+    sub_001ADA40(s->mf8, s->mb8);
+    sub_0011F640(1, s->b138);
+    s->f17c = 0.0f;
+    s->f178 = 1;
+    s->f180 = y;
+    r->f4 = (r->f4 & 0xFF3FFFFFu) | 0x200800u;
+}

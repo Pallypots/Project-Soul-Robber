@@ -1,8 +1,8 @@
 /* Area m1, file 100: rig setups. Names inferred. */
 #include <stdint.h>
 
-typedef struct M1Rig100 { uint8_t unk000[0x50]; uint32_t flags50; uint8_t unk054[0x5C - 0x54]; float f5C; uint8_t unk060[0x68 - 0x60]; float f68; uint8_t unk06C[0x1C0 - 0x6C]; int32_t kind1C0; } M1Rig100;
-typedef struct M1Step100 { uint8_t unk000[0x4C]; uint32_t flags4C; uint8_t unk050[0x58 - 0x50]; int32_t phase58; uint8_t unk05C[0x278 - 0x5C]; M1Rig100 *rig278; } M1Step100;
+typedef struct M1Rig100 { uint8_t unk000[0x50]; uint32_t flags50; uint8_t unk054[0x58 - 0x54]; uint32_t count58; float f5C; uint8_t unk060[0x68 - 0x60]; float f68; uint8_t unk06C[0x1C0 - 0x6C]; int32_t kind1C0; } M1Rig100;
+typedef struct M1Step100 { uint8_t unk000[0x20]; uint8_t flags20; uint8_t unk021[0x4C - 0x21]; uint32_t flags4C; uint8_t unk050[0x58 - 0x50]; int32_t phase58; uint8_t unk05C[0x278 - 0x5C]; M1Rig100 *rig278; } M1Step100;
 typedef struct M1Obj100 { uint8_t unk00[0x10]; uint32_t flags10; } M1Obj100;
 extern float m1_frameTime42C858;
 int  sub_001456E0(void *o, void *h, int a, int b);
@@ -186,3 +186,48 @@ void m1_FaceAway146AA0(M1Obj100F *o, M1Step100F *h)
     sub_001ADA60(n, n + 4, n + 8);
 }
 
+int  sub_00036750(void *o, int v);
+
+/* 0x0014F710: hit reaction: state 0x13, rig spin (frameTime * 0.003), gauge
+ * +0x68 down 20 within 0..200, hit count +1; with flag 0x20.0 set, o flags 6,
+ * pose 1, +-5 degree sway and node 5, state 0x28, otherwise state 0x1E. */
+void m1_HitReact14F710(M1Obj100 *o, M1Step100 *h)
+{
+    M1Rig100 *r = h->rig278;
+    M1Rig100 *p;
+    M1Cmd100 *c;
+    float t, g;
+    sub_001456E0(o, h, 0x13, 0);
+    sub_00156180(r, 0, 0, 0, m1_frameTime42C858 * 0.003f);
+    o->flags10 |= 0x20;
+    h->flags4C &= ~0x70u;
+    sub_000414A0(1);
+    p = h->rig278;
+    g = p->f68 - 20.0f;
+    p->f68 = g;
+    if (0.0f > g)
+        p->f68 = 0.0f;
+    else if (g > 200.0f)
+        p->f68 = 200.0f;
+    r->count58 = (unsigned int)((float)r->count58 + 1.0f);
+    if (h->flags20 & 1) {
+        h->flags4C |= 0x70;
+        o->flags10 |= 6;
+        sub_00036750(o, 1);
+        t = m1_frameTime42C858 * 0.0349065848f;
+        c = sub_00113400(h, 1);
+        c->f10 = 0.0872664675f;
+        c->f14 = -0.0872664675f;
+        if (t != -1.0f)
+            c->f18 = t;
+        c->f1C = 0.0f;
+        c = sub_00113400(h, 5);
+        c->f10 = 0.1f;
+        c->f14 = 0.1f;
+        c->f18 = 0.0333333351f;
+        c->f1C = 0.0f;
+        h->phase58 = 0x28;
+    } else {
+        h->phase58 = 0x1E;
+    }
+}

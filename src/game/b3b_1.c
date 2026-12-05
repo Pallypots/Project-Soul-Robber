@@ -8,7 +8,7 @@ int b3b_Size146090(void) { return 0x1EC; }
 void b3b_Update146750(B3bOwner *o, B3bEnemy *e)
 {
     B3bWork *w = e->work;
-    sub_0015A3D0(o, e, w);
+    b3b_Move15A3D0(o, e, w);
     w->flags50 &= ~0x80000u;
 }
 

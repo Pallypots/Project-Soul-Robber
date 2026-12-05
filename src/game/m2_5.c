@@ -41,8 +41,10 @@ void m2_NodeShow1D610(M2Node5 *n) {
     } while (n != 0);
 }
 
-typedef struct M2Blk5 { uint32_t used0; struct M2Heap5 *heap4; struct M2Blk5 *next8, *prevC; uint8_t link10[0x10]; uint32_t size20, avail24; uint8_t unk28[0x14]; uint32_t flags3C; } M2Blk5;
-typedef struct M2Heap5 { uint8_t unk00[4]; M2Blk5 *first4; M2Blk5 *last8; uint8_t freeC[0x24]; int32_t sem30; } M2Heap5;
+typedef struct M2LNode5 { void *unk0; struct M2LNode5 *next4; void *unk8; struct M2Blk5 *ownerC; } M2LNode5;
+typedef struct M2Blk5 { uint32_t used0; struct M2Heap5 *heap4; struct M2Blk5 *next8, *prevC; M2LNode5 link10; uint32_t size20, avail24; uint8_t unk28[0x14]; uint32_t flags3C; } M2Blk5;
+typedef struct M2List5 { int32_t count0; void *unk4; M2LNode5 *head8; void *unkC; } M2List5;
+typedef struct M2Heap5 { uint32_t topDown00; M2Blk5 *first4; M2Blk5 *last8; M2List5 freeC; int32_t limit1C; uint8_t unk20[0x30 - 0x20]; int32_t sem30; } M2Heap5;
 void r4d_SemWait(int s);
 int  sub_001AA520(int s);
 void a4c_ListRemove(void *node);
@@ -56,14 +58,14 @@ void m2_HeapFree47640(uint8_t *ptr) {
     h = b->heap4;
     if (h->sem30 != -1) r4d_SemWait(h->sem30);
     b->used0 = 0; b->flags3C = 0;
-    a4c_ListRemove(b->link10);
-    a4c_ListAppend(h->freeC, b->link10);
+    a4c_ListRemove(&b->link10);
+    a4c_ListAppend(&h->freeC, &b->link10);
     for (n = b->next8; n != 0; n = n->next8) {
         if (n->used0 & 1) break;
         b->next8 = n->next8;
         if (n->next8 != 0) n->next8->prevC = b;
         b->size20 += n->size20;
-        a4c_ListRemove(n->link10);
+        a4c_ListRemove(&n->link10);
     }
     if (h->first4 != b) {
         n = b->prevC;
@@ -71,7 +73,7 @@ void m2_HeapFree47640(uint8_t *ptr) {
             n->next8 = b->next8;
             if (b->next8 != 0) b->next8->prevC = n;
             n->size20 += b->size20;
-            a4c_ListRemove(b->link10);
+            a4c_ListRemove(&b->link10);
             b = n;
         }
     }

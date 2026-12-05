@@ -48,3 +48,4 @@ va,name,state,source,obj,waivers,notes
 0x001457c0,b3b_AnimInRange1457C0,Structurally compared,src/game/b3b_6.c,build/obj_b3b/b3b_6.obj,,
 0x001460a0,b3b_IsFlagged1460A0,Structurally compared,src/game/b3b_6.c,build/obj_b3b/b3b_6.obj,,
 0x00146820,b3b_Start146820,Structurally compared,src/game/b3b_6.c,build/obj_b3b/b3b_6.obj,,
+0x0015a3d0,b3b_Move15A3D0,Structurally compared,src/game/b3b_3.c,build/obj_b3b/b3b_3.obj,,enemy per-frame movement: blend/copy local velocity, rotate to world, follow player height within limit, rescale to 0.95*speed

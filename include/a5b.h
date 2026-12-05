@@ -93,7 +93,7 @@ typedef struct A5bRange {      /* 0x14 bytes */
     int32_t unk10;
 } A5bRange;
 typedef struct A5bCell { int8_t a; int8_t n; } A5bCell;
-typedef struct A5bChanSub { int32_t a; int32_t b; uint8_t c; uint8_t pad; uint16_t d; } A5bChanSub;
+typedef struct A5bChanSub { int32_t a; uint8_t *b; uint8_t c; uint8_t pad; uint16_t d; } A5bChanSub;  /* a: script set, b: cursor, c: ticks left */
 typedef struct A5bChan {       /* 0x1C bytes */
     A5bChanSub sub[2];
     int32_t    unk18;
@@ -101,6 +101,8 @@ typedef struct A5bChan {       /* 0x1C bytes */
 extern A5bCell ***a5b_cellTables;          /* 0x003E6050 */
 extern A5bChan   a5b_chans[2];             /* 0x003E6054 */
 extern int32_t   a5b_g3E608C;              /* 0x003E608C */
+int  a30_SetBytePair(int i, uint8_t a, uint8_t b);
+void a5b_ChansTick(void);                 /* 0x0005E9B0 */
 extern int32_t   a60_mode3E64C0;           /* 0x003E64C0 */
 extern const char a5b_strShock0[];         /* 0x0026CDE4 */
 extern const char a5b_strShock[];          /* 0x0026CDC8 */

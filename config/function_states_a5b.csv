@@ -53,3 +53,4 @@ va,name,state,source,obj,waivers,notes
 0x0005ecf0,a5b_ShockFileName,Structurally compared,src/game/a5b_6.c,build/obj_a5b/a5b_6.obj,,
 0x0005eda0,a5b_CellDelete,Structurally compared,src/game/a5b_6.c,build/obj_a5b/a5b_6.obj,imm:0x3;imm:0xfffffffe,loop strength reduction: modern cl advances the pointer before the store so displacements are -2/+1 instead of +2/+3
 0x0005ffa0,a5b_ClearMode3E64C0,Structurally compared,src/game/a5b_6.c,build/obj_a5b/a5b_6.obj,,
+0x0005e9b0,a5b_ChansTick,Structurally compared,src/game/a5b_7.c,build/obj_a5b/a5b_7.obj,,tick both sound channels' 2-byte duration scripts and send current bytes to 0x4ED60

@@ -67,11 +67,12 @@ typedef struct AcbGroup {
 } AcbGroup;
 
 /* Global boss manager at 0x003F610C. */
-typedef struct AcbBossBody { uint8_t unk00[0x60]; float pos60[4]; } AcbBossBody;
+typedef struct AcbBossBody { uint8_t unk00[0x54]; float yaw54; uint8_t unk58[0x60 - 0x58]; float pos60[4]; } AcbBossBody;
 typedef struct AcbBossMgr {
     uint8_t  unk00[0x54];
     float    f54;             /* +0x54 */
-    uint8_t  unk58[0x8C - 0x58];
+    float    f58;             /* +0x58 full health */
+    uint8_t  unk5C[0x8C - 0x5C];
     AcbBossBody *sub8C;       /* +0x8C */
     int32_t  motion90;        /* +0x90 */
     uint8_t  unk94[0xA8 - 0x94];
@@ -93,6 +94,20 @@ extern void       *g_acb_bossAux;    /* 0x003F6110 */
 extern float       a50_frameSeconds; /* 0x0042C85C */
 
 int   sub_0019BE60(int k);
+int   sub_000F3CB0(AcbBossBody *b);    /* pending hit flags */
+float sub_000F3C70(AcbBossBody *b);    /* pending damage */
+void  sub_000F3C40(AcbBossBody *b);    /* clear pending damage */
+void  sub_000253D0(int kind, int amount);
+void  m1_TrioMode0F71D0(int mode);
+void  acb_DamageTick0F8C50(void);       /* 0x000F8C50 */
+typedef struct AcbScene { uint8_t unk00[0x54]; void *coll54; } AcbScene;
+typedef struct AcbHit { uint8_t unk00[0x40]; float pos40[4]; } AcbHit;
+extern AcbScene *acb_scene42C8E4;        /* 0x0042C8E4 */
+float sub_001A3EE0(float x);
+float sub_001A3ED0(float x);
+void *sub_00080970(void);
+void  sub_000824F0(void *ctx, void *pool, const float *from, const float *to, void *list, void *out);
+int   acb_AimProbe18F7B0(float *out);     /* 0x0018F7B0 */
 int   sub_000F3140(int kind);
 void  sub_000F3D10(void *a, void *b, int c);
 

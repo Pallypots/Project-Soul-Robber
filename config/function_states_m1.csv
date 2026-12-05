@@ -1481,3 +1481,7 @@ va,name,state,source,obj,waivers,notes
 0x000c2420,m1_LockNearest0C2420,Structurally compared,src/game/m1_499.c,build/obj_m1/m1_499.obj,,regargs: p=EDI; lock onto the nearest actor
 0x0008fcb0,m1_ObjModelLoad08FCB0,Structurally compared,src/game/m1_gs13.c,build/obj_m1/m1_gs13.obj,,/GS single return; scene-object model load
 0x000e9830,m1_GaugeDrop0E9830,Structurally compared,src/game/m1_495.c,build/obj_m1/m1_495.obj,,gauge queue drop animation: 6-tick curve offset then shift queue
+0x001584e0,m1_HitReact1584E0,Structurally compared,src/game/m1_106.c,build/obj_m1/m1_106.obj,,hit reaction: state 0x13, gauge -20 clamp 0..200, hit count via unsigned float cast (_ftol2; count is unsigned so >= 0), sway nodes
+0x0014f710,m1_HitReact14F710,Structurally compared,src/game/m1_100.c,build/obj_m1/m1_100.obj,,hit reaction twin of 0x1584E0: rig spin, gauge +0x68 clamp, hit count (unsigned cast _ftol2), sway nodes 1 and 5
+0x001255c0,m1_Enter18_1255C0,Structurally compared,src/game/m1_303.c,build/obj_m1/m1_303.obj,,enter move 0x18; calls 0x11F640 with k=EAX p=ESI as plain C
+0x00124280,m1_Enter22_124280,Structurally compared,src/game/m1_303.c,build/obj_m1/m1_303.obj,,enter move 0x22: blend reset, rise 10 gravity -15, pose blend, state bits; 0x11F640 regargs as plain C

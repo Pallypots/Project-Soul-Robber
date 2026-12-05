@@ -37,3 +37,4 @@ va,name,state,source,obj,waivers,notes
 0x0004f720,a30_ClearCurSlot,Structurally compared,src/game/a30_5.c,build/obj_a30/a30_5.obj,,
 0x0004f730,a30_SetFlag3E0DD0,Structurally compared,src/game/a30_5.c,build/obj_a30/a30_5.obj,,
 0x0004f740,a30_ClearStreamState,Structurally compared,src/game/a30_5.c,build/obj_a30/a30_5.obj,,
+0x0004ee60,a30_StickDeadZone,Structurally compared,src/game/a30_5.c,build/obj_a30/a30_5.obj,,regargs: v=AL dz=BL; stick dead-zone remap; tail jmp to _ftol2 via (int)(__int64) idiom
