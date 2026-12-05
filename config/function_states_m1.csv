@@ -1452,3 +1452,5 @@ va,name,state,source,obj,waivers,notes
 0x000c0c90,m1_FinishMoveC0C90,Structurally compared,src/game/m1_477.c,build/obj_m1/m1_477.obj,,M1Player phase/phaseTime/ctlFlags/animReq/f1C0/comboStep/f204; BC670/CD830 aliases keep the five tails apart; volatile flag keeps setle/dec/and (no cmov)
 0x001416a0,m1_Recover1416A0,Structurally compared,src/game/m1_478.c,build/obj_m1/m1_478.obj,,volatile flag keeps setge/dec/and (no cmov); player action via M1Player
 0x000e8690,m1_LoadBarE8690,Structurally compared,src/game/m1_479.c,build/obj_m1/m1_479.obj,jcc:s/ns,unsigned-to-double conversion: modern cl tests the sign after fild (js/jns) where the original tests before it (jge); same result; fractions computed in double like the original (no float rounding between steps)
+0x000450f0,m1_PickMenu0450F0,Structurally compared,src/game/m1_480.c,build/obj_m1/m1_480.obj,,sibling of 0x459E0 (m1_340.c); fade via (uint8_t)(int32_t) gives _ftol
+0x00073c80,m1_PageView073C80,Structurally compared,src/game/m1_481.c,build/obj_m1/m1_481.obj,,r6d viewer globals kept separate; fall-through setup cases; (uint8_t)(int32_t) fades give _ftol
