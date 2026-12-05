@@ -17,7 +17,7 @@ void a50_RecsClear(void)
 {
     int i;
     for (i = 0; i < 16; i++) {
-        a50_recs[i].used = 0;
+        a50_recs[i].name[0] = 0;
         a50_recs[i].value = 0;
     }
     a50_recCount = 0;

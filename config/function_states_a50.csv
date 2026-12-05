@@ -27,3 +27,4 @@ va,name,state,source,obj,waivers,notes
 0x00057ef0,a50_ObjIdIs,Structurally compared,src/game/a50_4.c,build/obj_a50/a50_4.obj,,
 0x00057f10,a50_ObjKindIs,Structurally compared,src/game/a50_4.c,build/obj_a50/a50_4.obj,,
 0x00058170,a50_KickLoader,Structurally compared,src/game/a50_4.c,build/obj_a50/a50_4.obj,,
+0x00053e20,a50_RecAdd,Structurally compared,src/game/a50_6.c,build/obj_a50/a50_6.obj,imm:0x44;imm:0x4,add name/value pair to record table unless present; waiver: stride 0x44 imul built as shl/add (documented idiom, element size 0x44 in A50Rec44)

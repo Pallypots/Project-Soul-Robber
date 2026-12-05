@@ -46,3 +46,4 @@ va,name,state,source,obj,waivers,notes
 0x00037550,a3b_Fwd373A0,Structurally compared,src/game/a3b_4.c,build/obj_a3b/a3b_4.obj,,
 0x00037570,a3b_Fwd373A0Z,Structurally compared,src/game/a3b_4.c,build/obj_a3b/a3b_4.obj,,
 0x00037780,a3b_GetObj42CB20,Structurally compared,src/game/a3b_4.c,build/obj_a3b/a3b_4.obj,,
+0x00034390,a3b_EmitNew,Structurally compared,src/game/a3b_5.c,build/obj_a3b/a3b_5.obj,,emitter create; random start via _mm_cvtt_ss2si (cvttss2si)

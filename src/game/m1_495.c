@@ -1,5 +1,6 @@
 /* Area m1, file 495: banner sprite row draw at 0x6DC00. Names inferred. */
 #include <stdint.h>
+#include <xmmintrin.h>
 
 typedef struct M1Spr495 { float x0, y4; uint8_t unk08[0x14]; float sx1C, sy20; uint8_t unk24[0x68]; uint32_t col8C; uint8_t unk90[0xC]; } M1Spr495;   /* 0x9C */
 extern uint8_t r6i_alpha42AC84;
@@ -28,7 +29,10 @@ void *m1_BannerDraw06DC00(void *dl, float x, float y)
 
 typedef struct M1Gauge495 {
     uint8_t  flags00;                 /* 0x3F4B18: bit 0 = shown */
-    uint8_t  unk01[0x1C - 0x01];
+    uint8_t  unk01[3];
+    int32_t  queue04[4];              /* 0x3F4B1C: pending gauge events */
+    int32_t  state14;                 /* 0x3F4B2C */
+    float    t18;                     /* 0x3F4B30 drop timer */
     uint8_t  alpha1C;                 /* 0x3F4B34 */
     uint8_t  unk1D[0x20 - 0x1D];
     float    spread20;                /* 0x3F4B38 */
@@ -115,3 +119,33 @@ __declspec(noinline) void *m1_CaptionDraw0E7EB0(void *dl)
     return dl;
 }
 
+
+extern float m1_dropCurve317E70[];
+void sub_000720A0(float *t, int k);
+
+/* 0xE9830: gauge drop animation: state 0 starts the timer at 6; state 1 counts it down, sets the centre
+   sprite height from the curve, and at zero resets the height, pops the event queue and goes back to 0. */
+void m1_GaugeDrop0E9830(void)
+{
+    M1Gauge495 *g = &m1_gauge3F4B18;
+    float t;
+    switch (g->state14) {
+    case 0:
+        g->t18 = 6.0f;
+        g->state14 = 1;
+        return;
+    case 1:
+        sub_000720A0(&g->t18, 0);
+        t = g->t18;
+        g->spr24[0].y4 = 0.0f - m1_dropCurve317E70[_mm_cvtt_ss2si(_mm_set_ss(t))];
+        if (t <= 0.0f) {
+            g->spr24[0].y4 = 0.0f;
+            g->queue04[0] = g->queue04[1];
+            g->queue04[1] = g->queue04[2];
+            g->queue04[2] = g->queue04[3];
+            g->queue04[3] = 0;
+            g->state14 = 0;
+        }
+        return;
+    }
+}

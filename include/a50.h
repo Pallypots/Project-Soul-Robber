@@ -72,12 +72,13 @@ void  a50_FreeSlotHeaps(void);
 
 /* ---- 0x003E2808 records */
 typedef struct A50Rec44 {
-    uint8_t used;                /* +0x00 */
-    uint8_t unk01[0x3F];
+    char    name[0x40];          /* +0x00 */
     int32_t value;               /* +0x40 */
 } A50Rec44;
 extern A50Rec44 a50_recs[16];             /* 0x003E2808 */
 extern int32_t  a50_recCount;             /* 0x003E3908 */
+extern int32_t  a50_recDirty;             /* 0x003E390C */
+void a50_RecAdd(const char *name, int value);   /* 0x00053E20 */
 void sub_0004F580(int a, int b);
 void sub_0004F6F0(void);
 
