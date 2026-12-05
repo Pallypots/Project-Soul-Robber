@@ -219,4 +219,116 @@ typedef struct M1AiHostE {
     M1AiFn   end29C;                  /* +0x29C */
 } M1AiHostE;
 
+/* Rig block of the enemy set up by 0x0011DD70 (regargs). */
+typedef struct M1AiRigF {
+    uint8_t  unk00[4];
+    uint32_t flags04;                 /* +0x04 bit 3: buddy found */
+    int32_t  joint08;                 /* +0x08 */
+    int32_t  joint0C;                 /* +0x0C */
+    float    lift10;                  /* +0x10 */
+    float    range14;                 /* +0x14 */
+    float    time18;                  /* +0x18 */
+    uint8_t  unk1C[4];
+    void    *rec20;                   /* +0x20 */
+    int32_t  count24;                 /* +0x24 */
+    int32_t  count28;                 /* +0x28 */
+    float    buddy2C;                 /* +0x2C */
+    float    time30;                  /* +0x30 */
+} M1AiRigF;
+
+/* AI block of the same enemy (same layout as M1AiHost with a different rig). */
+typedef struct M1AiHostF {
+    uint8_t  unk000[0x24];
+    int32_t  mode24;                  /* +0x024 */
+    float    near28;                  /* +0x028 */
+    float    far2C;                   /* +0x02C */
+    const void *moves30;              /* +0x030 */
+    uint8_t  unk034[0x40 - 0x34];
+    M1AiFn   hook40;                  /* +0x040 */
+    uint8_t  unk044[0x4C - 0x44];
+    uint32_t flags4C;                 /* +0x04C */
+    uint8_t  unk050[0x270 - 0x50];
+    float    height270;               /* +0x270 */
+    float    height274;               /* +0x274 */
+    M1AiRigF *rig278;                 /* +0x278 */
+    M1AiFn   tick27C;                 /* +0x27C */
+    uint8_t  unk280[0x288 - 0x280];
+    M1AiFn   hit288;                  /* +0x288 */
+    const void *tblA28C;              /* +0x28C */
+    const void *tblB290;              /* +0x290 */
+    const void *tblC294;              /* +0x294 */
+    M1AiFn   step298;                 /* +0x298 */
+    M1AiFn   end29C;                  /* +0x29C */
+} M1AiHostF;
+
+/* AI block of the flyer set up by 0x0012D3D0 (rig: M1FlyerState in m1_flyer.h). */
+struct M1FlyerState;
+typedef struct M1AiHostG {
+    uint8_t  unk000[0x24];
+    int32_t  mode24;                  /* +0x024 */
+    float    near28;                  /* +0x028 */
+    float    far2C;                   /* +0x02C */
+    const void *moves30;              /* +0x030 */
+    uint8_t  unk034[0x4C - 0x34];
+    uint32_t flags4C;                 /* +0x04C */
+    int32_t  turn50;                  /* +0x050 */
+    int32_t  turn54;                  /* +0x054 */
+    uint8_t  unk058[0x270 - 0x58];
+    float    height270;               /* +0x270 */
+    float    height274;               /* +0x274 */
+    struct M1FlyerState *rig278;      /* +0x278 */
+    M1AiFn   tick27C;                 /* +0x27C */
+    M1AiFn   act280;                  /* +0x280 */
+    M1AiFn   move284;                 /* +0x284 */
+    M1AiFn   hit288;                  /* +0x288 */
+    const void *tblA28C;              /* +0x28C */
+    const void *tblB290;              /* +0x290 */
+    const void *tblC294;              /* +0x294 */
+    M1AiFn   step298;                 /* +0x298 */
+    M1AiFn   end29C;                  /* +0x29C */
+} M1AiHostG;
+
+/* Rig block of the enemy set up by 0x00165CC0. */
+typedef struct M1AiRigH {
+    uint8_t  unk00[4];
+    float    rise04;                  /* +0x04 */
+    float    step08;                  /* +0x08 per-second step */
+    float    step0C;                  /* +0x0C per-frame step */
+    float    t10;                     /* +0x10 */
+    uint8_t  unk14[0x24 - 0x14];
+    float    v24[3];                  /* +0x24 */
+    float    weight30;                /* +0x30 */
+    M1AiBody *body34;                 /* +0x34 */
+    int32_t  i38;                     /* +0x38 */
+    void    *slot3C;                  /* +0x3C */
+    uint8_t  unk40[0x54 - 0x40];
+    float    range54;                 /* +0x54 */
+} M1AiRigH;
+
+/* AI block of the same enemy (same layout as M1AiHostG with a different rig). */
+typedef struct M1AiHostH {
+    uint8_t  unk000[0x24];
+    int32_t  mode24;                  /* +0x024 */
+    float    near28;                  /* +0x028 */
+    float    far2C;                   /* +0x02C */
+    const void *moves30;              /* +0x030 */
+    uint8_t  unk034[0x4C - 0x34];
+    uint32_t flags4C;                 /* +0x04C */
+    int32_t  turn50;                  /* +0x050 */
+    int32_t  turn54;                  /* +0x054 */
+    uint8_t  unk058[0x270 - 0x58];
+    float    height270;               /* +0x270 */
+    float    height274;               /* +0x274 */
+    M1AiRigH *rig278;                 /* +0x278 */
+    M1AiFn   tick27C;                 /* +0x27C */
+    M1AiFn   act280;                  /* +0x280 */
+    M1AiFn   move284;                 /* +0x284 */
+    M1AiFn   hit288;                  /* +0x288 */
+    const void *tblA28C;              /* +0x28C */
+    const void *tblB290;              /* +0x290 */
+    const void *tblC294;              /* +0x294 */
+    M1AiFn   step298;                 /* +0x298 */
+    M1AiFn   end29C;                  /* +0x29C */
+} M1AiHostH;
+
 #endif

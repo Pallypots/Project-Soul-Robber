@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 typedef struct M1FlyerState {
-    uint8_t  unk00[4];
+    void    *owner00;       /* +0x00  body (set by 0x0012D3D0) */
     uint32_t hoverFlags;    /* +0x04  bit 0 hold height, 1 bob, 2 turn toward look target, 3 snap to point,
                                bit 29 cleared every frame */
     uint8_t  unk08[0x30 - 0x08];
@@ -19,9 +19,11 @@ typedef struct M1FlyerState {
     float    bobPhase;      /* +0x70  radians, 0..2pi */
     float    bobAmp;        /* +0x74 */
     float    bobRate;       /* +0x78 */
-    uint8_t  unk7C[0x90 - 0x7C];
+    float    range7C;       /* +0x7C */
+    uint8_t  unk80[0x90 - 0x80];
     float    hurry;         /* +0x90  > 0 doubles the bob rate and the flight speed */
-    uint8_t  unk94[0xB8 - 0x94];
+    int32_t  variant94;     /* +0x94  start mode - 2 for modes 2..4 */
+    uint8_t  unk98[0xB8 - 0x98];
     float    look[4];       /* +0xB8 */
     uint8_t  unkC8[0xF8 - 0xC8];
     float    lookFrom[4];   /* +0xF8 */

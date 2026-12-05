@@ -154,6 +154,22 @@ typedef struct RblSlot44 {
     float    v38[3];           /* +0x38 */
 } RblSlot44;
 extern RblSlot44 r3c_slots3FE1C8[4];    /* 0x003FE1C8 */
+/* 0x003FDC70: 6 records of 0x54 bytes (free while obj00 is 0). */
+typedef struct RblRec54 {
+    void    *obj00;            /* +0x00 */
+    void    *act04;            /* +0x04 */
+    int32_t  i08;              /* +0x08 */
+    uint8_t  unk0C[0x18 - 0x0C];
+    int32_t  i18;              /* +0x18 */
+    int32_t  slot1C;           /* +0x1C */
+    float    size20;           /* +0x20 */
+    int16_t  w24;              /* +0x24 */
+    int16_t  w26;              /* +0x26 */
+    uint8_t  unk28[0x50 - 0x28];
+    int16_t  w50;              /* +0x50 */
+    uint8_t  unk52[2];
+} RblRec54;
+extern RblRec54 rbl_recs3FDC70[6];      /* 0x003FDC70 */
 void  rbl_SlotsReset181870(void);
 
 /* ------------------------------------------------------------ boss of the 0x00179E40 family */
