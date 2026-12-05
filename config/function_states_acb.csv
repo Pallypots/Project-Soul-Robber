@@ -51,3 +51,4 @@ va,name,state,source,obj,waivers,notes
 0x000e3370,acb_Get3F0A78,Structurally compared,src/game/acb_3.c,build/obj_acb/acb_3.obj,,
 0x000e3380,acb_Get3F0A7C,Structurally compared,src/game/acb_3.c,build/obj_acb/acb_3.obj,,
 0x000f4e90,acb_BossMsg0F4E90,Structurally compared,src/game/acb_3.c,build/obj_acb/acb_3.obj,data:fconst:-10000.0;imm:0xc61c3c00,"Boss manager message reaction: kind 14 ends the boss or drains the power by phase, kind 15 raises the timer and drops a marker, kinds 26-28 reset the phase, kind 34 starts motion 2, kind 32 runs 0xC75E0. Float argument -10000.0 pushed as an immediate by the original and loaded from .rdata by modern cl."
+0x000f2a60,acb_BossStepF2A60,Structurally compared,src/game/acb_4.c,build/obj_acb/acb_4.obj,,Boss step by phase: 0 places boss and Jack, shows it; 2 runs the fight (state, hits, shake, flag by player check); 3 lerps the tint over the intro clip and ends on clip 0x1A; 4/5 back to 0.

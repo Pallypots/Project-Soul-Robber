@@ -99,15 +99,30 @@ typedef struct AbcPlayer {
     uint8_t  unk154[0x1B8 - 0x154];
     int32_t  busy1B8;       /* +0x1B8 */
     int32_t  mode1BC;       /* +0x1BC */
-    uint8_t  unk1C0[0xD64 - 0x1C0];
+    uint8_t  unk1C0[0x5F0 - 0x1C0];
+    int32_t  sfx5F0;        /* +0x5F0 looping sound handle, -1 none */
+    uint8_t  unk5F4[0x60C - 0x5F4];
+    void    *fx60C;         /* +0x60C attached effect */
+    uint8_t  unk610[0xD48 - 0x610];
+    float    waitD48;       /* +0xD48 countdown */
+    uint8_t  unkD4C[0xD64 - 0xD4C];
     int32_t  maxHealth;     /* +0xD64 */
     int32_t  health;        /* +0xD68 */
+    uint8_t  unkD6C[0xFD8 - 0xD6C];
+    struct AbcModel *modelFD8; /* +0xFD8 Jack's model */
 } AbcPlayer;
 
 /* Jack's model object (g_playerObj, 0x00420E98) as used here. */
+typedef struct AbcAnimClip { uint8_t unk00[0x10]; float len10; } AbcAnimClip; /* +0x10 length */
+typedef struct AbcAnim {
+    uint8_t  unk00[8];
+    int32_t  cur08;         /* +0x08 current clip id */
+    uint8_t  unk0C[0x14 - 0x0C];
+    void    *inst14;        /* +0x14 playback instance */
+} AbcAnim;
 typedef struct AbcModel {
     uint8_t  unk00[0x30];
-    void    *anim30;        /* +0x30 */
+    AbcAnim *anim30;        /* +0x30 */
     uint8_t  unk34[0x60 - 0x34];
     uint8_t  sub60[0x30];   /* +0x60 */
     float    pos90[4];      /* +0x90 */

@@ -1461,3 +1461,5 @@ va,name,state,source,obj,waivers,notes
 0x0009ea70,m1_LiftStep09EA70,Structurally compared,src/game/m1_486.c,build/obj_m1/m1_486.obj,,lift/platform movement step
 0x000f66e0,m1_FallerStep0F66E0,Structurally compared,src/game/m1_487.c,build/obj_m1/m1_487.obj,,falling object step with collision probe
 0x001b6310,m1_NodesTint1B6310,Structurally compared,src/game/m1_488.c,build/obj_m1/m1_488.obj,,node manager colour tint
+0x001781f0,m1_SpinSetup1781F0,Structurally compared,src/game/m1_489.c,build/obj_m1/m1_489.obj,,Set up the spinning enemy in start mode 0-11: rig, hooks and tables, size, reach and look offsets, ranges, table height, yaw and range 30 into the rig, flags; modes 2-5 placed (state 0), others wait a second (state 5); default sound 0xE3 unless bit 0x10. Returns 1 (0 without a rig or unknown mode).
+0x00056e10,m1_SaveMenuStep056E10,Structurally compared,src/game/m1_490.c,build/obj_m1/m1_490.obj,,Title continue/save menu frame: read pad, advance step (toggle cursor, continue, pick slot, confirm, wait and check save), show the step's message when it changes. Returns 1 when done.

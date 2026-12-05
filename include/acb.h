@@ -14,14 +14,31 @@ typedef struct AcbFlagObj {
 typedef struct AcbBossComp {
     uint8_t  unk00[0x50];
     int32_t  v50;             /* +0x50 */
-    uint8_t  unk54[0x5C - 0x54];
+    float    height54;        /* +0x54 */
+    float    height58;        /* +0x58 */
     float    f5C;             /* +0x5C */
     int32_t  v60;             /* +0x60 */
     uint8_t  unk64[0x80 - 0x64];
     int32_t  v80;             /* +0x80 */
     float    f84;             /* +0x84 */
     float    f88;             /* +0x88 */
+    uint8_t  unk8C[0xDC - 0x8C];
+    int32_t  modeDC;          /* +0xDC */
+    float    timeE0;          /* +0xE0 */
 } AcbBossComp;
+
+/* Boss body the component belongs to (0x000F2A60). */
+typedef struct AcbAnim { uint8_t unk00[8]; int32_t cur08; uint8_t unk0C[8]; void *inst14; } AcbAnim;
+typedef struct AcbBoss {
+    uint8_t  unk00[4];
+    int32_t  kind04;          /* +0x04 */
+    int32_t  sub08;           /* +0x08 */
+    uint8_t  unk0C[0x30 - 0x0C];
+    AcbAnim *anim30;          /* +0x30 */
+    uint8_t  unk34[0x50 - 0x34];
+    float    rot50[4];        /* +0x50 */
+    float    pos60[4];        /* +0x60 */
+} AcbBoss;
 
 /* State machine object: handler table indexed by state, timer. */
 typedef void (*AcbStateFn)(void *ctx, struct AcbStateObj *o);
