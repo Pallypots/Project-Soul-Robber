@@ -51,14 +51,3 @@ void sub_00117580(M1Actor *o, int k, M1EnemyAi *e) {
 go:
     m1_AiGoto113040(o, e, k);
 }
-
-M1Actor *sub_000EDC20(int kind, int id);          /* first object of kind (-1, -1: next) */
-void     sub_0013DF90(M1Actor *o, int k);
-
-/* 0x1154A0: tell every kind-2 object of group 1 about a stance change k (1 enter state 13,
-   2 leave it, 3/4 stance flag set/cleared). Input k in ESI; written as an ordinary parameter. */
-void sub_001154A0(int k) {
-    M1Actor *o;
-    for (o = sub_000EDC20(2, 1); o; o = sub_000EDC20(-1, -1))
-        sub_0013DF90(o, k);
-}

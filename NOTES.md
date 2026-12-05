@@ -1685,8 +1685,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x12D3D0 later (enemy set-up with EDI/EBX-input helper 0x12D350 and EAX-input 0x11F0C0; long).
 - m1_468 PASS: 0xF0C80 (face object; new include/m1_mover.h M1Mover; caller 0xF206C passes it in EBP).
 - m1_gs12 PASS: 0x5EF10 (two-string record file writer; M1TextRec/M1TextHdr local to the file until another user appears).
-- m1_469 PASS: 0x117580 (first-type state change; M1EnemyAi.state +0x50). Reopens 0x1154A0 (esi input).
-- m1_469 PASS: 0x1154A0 (stance notice to group-1 kind-2 objects).
+- m1_469 PASS: 0x117580 (first-type state change; M1EnemyAi.state +0x50). 0x1154A0 already lives in r2c_7.c.
 - 0xE4E90 later: null test on a member address (lea eax,[esi+0x20]; test eax) that cl folds away, plus cross-jumped ED1B0 tails.
 - 0x1BAD0 later: segment vs collision mesh test; register-input helpers 0x1B8D0 (eax/edx/edi) and 0x1B840 (edx/ebx), argument slots reused as locals.
 - 0x8F430 later: /GS file-name builder from a packed id word (shifts/masks of +0x1C, +0x21, +0x25), long loop; needs a bitfield view of the id.
