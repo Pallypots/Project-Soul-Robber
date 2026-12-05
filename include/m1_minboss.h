@@ -22,13 +22,18 @@ typedef struct M1MinBossComp {
     uint8_t  unk0D8[0x16C - 0xD8];
     float    comboTime16C;            /* +0x16C */
     int32_t  combo170;                /* +0x170 */
+    uint8_t  unk174[0x17C - 0x174];
+    int32_t  ready17C;                /* +0x17C set with ready180 when the fight starts */
+    int32_t  ready180;                /* +0x180 */
+    float    rate184;                 /* +0x184 */
 } M1MinBossComp;
 
 typedef struct M1MinBoss {
     uint8_t  unk000[4];
     int32_t  model04;                 /* +0x004 */
     int32_t  part08;                  /* +0x008 */
-    uint8_t  unk00C[0x50 - 0x0C];
+    uint32_t flags0C;                 /* +0x00C */
+    uint8_t  unk010[0x50 - 0x10];
     float    rot50[3];                /* +0x050 */
     uint8_t  unk05C[4];
     float    pos60[3];                /* +0x060 */

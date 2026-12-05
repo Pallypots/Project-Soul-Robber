@@ -7,11 +7,24 @@ typedef struct M1Player {
     uint8_t  unk000[0xD4];
     int32_t  mode;          /* +0xD4  4/5 = special moves handled by 0xBD770 */
     int32_t  action;        /* +0xD8  index into the mode's handler table */
-    uint8_t  unk0DC[0x150 - 0xDC];
+    uint8_t  unk0DC[0xE0 - 0xDC];
+    int32_t  phase;         /* +0xE0  step inside the current action */
+    uint8_t  unkE4[4];
+    float    phaseTime;     /* +0xE8  frames in the current phase */
+    uint32_t ctlFlags;      /* +0xEC */
+    uint8_t  unkF0[0x12C - 0xF0];
+    int32_t  animReq;       /* +0x12C requested animation id */
+    uint8_t  unk130[0x150 - 0x130];
     uint32_t stateFlags;    /* +0x150  bit 0x800 = locked (no slot actions) */
     uint8_t  unk154[0x1B8 - 0x154];
     int32_t  costumeSet;    /* +0x1B8  which handler table set (0..2) */
-    uint8_t  unk1BC[0x318 - 0x1BC];
+    uint8_t  unk1BC[0x1C0 - 0x1BC];
+    int32_t  f1C0;          /* +0x1C0 */
+    uint8_t  unk1C4[0x1D8 - 0x1C4];
+    int32_t  comboStep;     /* +0x1D8 (Hypothesis: added to state 0x13) */
+    uint8_t  unk1DC[0x204 - 0x1DC];
+    int32_t  f204;          /* +0x204 */
+    uint8_t  unk208[0x318 - 0x208];
     int32_t  lockCount;     /* +0x318  lock-on targets in the list */
     int32_t  lockSel;       /* +0x31C  selected entry of lockOrder */
     uint8_t  unk320[0x3A8 - 0x320];

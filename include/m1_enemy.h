@@ -127,7 +127,7 @@ typedef struct M1EnemyAi {
     uint8_t  unk024[0x4C - 0x24];
     uint32_t ctlFlags;      /* +0x4C */
     int32_t  state;         /* +0x50  current state number */
-    uint8_t  unk054[0x58 - 0x54];
+    int32_t  prevState;     /* +0x54  (Hypothesis: state before the current one; compared with 12 in 0x11CE20) */
     int32_t  phase;         /* +0x58 */
     float    stateTime;     /* +0x5C  time in the current state (inferred) */
     uint8_t  unk060[0x64 - 0x60];
@@ -139,7 +139,8 @@ typedef struct M1EnemyAi {
     float    move[4];       /* +0x78  move requested this frame (move[1] = climb) */
     uint8_t  unk088[0xF8 - 0x88];
     int32_t  targetKind;    /* +0xF8 */
-    uint8_t  unk0FC[0x104 - 0xFC];
+    float    targetSide;    /* +0xFC  sign picks the turn direction (Hypothesis) */
+    float    targetDist;    /* +0x100 (Hypothesis: distance to the target; < 40 = close) */
     M1Actor *target;        /* +0x104 */
     uint8_t  unk108[0x270 - 0x108];
     float    hpMax;         /* +0x270 */

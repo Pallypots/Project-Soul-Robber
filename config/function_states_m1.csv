@@ -1442,3 +1442,13 @@ va,name,state,source,obj,waivers,notes
 0x000f0c80,m1_FaceObject0F0C80,Structurally compared,src/game/m1_468.c,build/obj_m1/m1_468.obj,,new include/m1_mover.h (M1Mover); zero-times-rate stores via SSE intrinsics
 0x0005ef10,m1_TextRecSave05EF10,Structurally compared,src/game/m1_gs12.c,build/obj_m1/m1_gs12.obj,,/GS; regargs id=ECX; stub aliases name the folded file calls; count-down do-while loops
 0x00117580,sub_00117580,Structurally compared,src/game/m1_469.c,build/obj_m1/m1_469.obj,,regargs e=EDI; M1EnemyAi.state (+0x50)
+0x000ae0a0,m1_SwingStep0AE0A0,Structurally compared,src/game/m1_470.c,build/obj_m1/m1_470.obj,,new include/m1_curve.h (M1Curve, M1Path); size override 0x4CF (inventory cut at first case)
+0x00111c60,m1_MinBossMode111C60,Structurally compared,src/game/m1_471.c,build/obj_m1/m1_471.obj,,M1MinBoss.flags0C, M1MinBossComp ready17C/ready180/rate184; regargs callees
+0x000e9380,m1_CountdownE9380,Structurally compared,src/game/m1_472.c,build/obj_m1/m1_472.obj,,caption globals kept separate (split symbols); volatile divisor keeps idiv; unsigned cast gives _ftol2
+0x0003c420,m1_TitleLoad03C420,Structurally compared,src/game/m1_473.c,build/obj_m1/m1_473.obj,,new include/m1_sprite.h (M1Sprite); index loop over the placement table; shared keep tail
+0x001991f0,m1_OrbBurst1991F0,Structurally compared,src/game/m1_474.c,build/obj_m1/m1_474.obj,,new include/m1_fxctl.h (M1FxCtl, M1OrbWork, M1Joint); M1Volume boxes; r4c_CamPointM regargs alias; sub_00189DA0b alias
+0x0003fce0,sub_0003FCE0,Structurally compared,src/game/m1_475.c,build/obj_m1/m1_475.obj,,new include/m1_msgwin.h (M1MsgWin, M1Text); pad globals kept separate (split symbols); unsigned count compare gives fild/fadd 2^32
+0x0011ce20,m1_TurnWait11CE20,Structurally compared,src/game/m1_476.c,build/obj_m1/m1_476.obj,,M1EnemyAi prevState/targetSide/targetDist; regargs callees; SSE 0 - x
+0x000c0c90,m1_FinishMoveC0C90,Structurally compared,src/game/m1_477.c,build/obj_m1/m1_477.obj,,M1Player phase/phaseTime/ctlFlags/animReq/f1C0/comboStep/f204; BC670/CD830 aliases keep the five tails apart; volatile flag keeps setle/dec/and (no cmov)
+0x001416a0,m1_Recover1416A0,Structurally compared,src/game/m1_478.c,build/obj_m1/m1_478.obj,,volatile flag keeps setge/dec/and (no cmov); player action via M1Player
+0x000e8690,m1_LoadBarE8690,Structurally compared,src/game/m1_479.c,build/obj_m1/m1_479.obj,jcc:s/ns,unsigned-to-double conversion: modern cl tests the sign after fild (js/jns) where the original tests before it (jge); same result; fractions computed in double like the original (no float rounding between steps)
