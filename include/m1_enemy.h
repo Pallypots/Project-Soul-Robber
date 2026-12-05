@@ -126,7 +126,8 @@ typedef struct M1EnemyAi {
     };
     uint8_t  unk024[0x4C - 0x24];
     uint32_t ctlFlags;      /* +0x4C */
-    uint8_t  unk050[0x58 - 0x50];
+    int32_t  state;         /* +0x50  current state number */
+    uint8_t  unk054[0x58 - 0x54];
     int32_t  phase;         /* +0x58 */
     float    stateTime;     /* +0x5C  time in the current state (inferred) */
     uint8_t  unk060[0x64 - 0x60];
