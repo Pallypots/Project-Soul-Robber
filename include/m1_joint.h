@@ -15,3 +15,16 @@ typedef struct M1JO249 {
     M1JP249  joints58[4];             /* +0x58, 0x24 each */
     M1JH249 *hostE8;                  /* +0xE8 */
 } M1JO249;
+
+/* Joint root driving an actor's basis (0xC7DC0). */
+typedef struct M1JR249 {
+    uint8_t  unk00[0x18];
+    float    pos18[3];                /* +0x18 */
+    float    posW24;                  /* +0x24 */
+    uint8_t  unk28[0x2C - 0x28];
+    float    yaw2C;                   /* +0x2C */
+    uint8_t  unk30[0x38 - 0x30];
+    float    scale38[3];              /* +0x38 */
+    uint8_t  unk44[0x58 - 0x44];
+    struct M1Actor *actor58;          /* +0x58 */
+} M1JR249;

@@ -80,3 +80,4 @@ va,name,state,source,obj,waivers,notes
 0x000580d0,r1c_JobYield,Structurally compared,src/game/r1c_8.c,build/obj_r1c/r1c_8.obj,,
 0x0005cc70,r1c_IdListGet,Structurally compared,src/game/r1c_8.c,build/obj_r1c/r1c_8.obj,,
 0x0005d1f0,r1c_ObjEventEx,Structurally compared,src/game/r1c_8.c,build/obj_r1c/r1c_8.obj,,
+0x00031430,r1c_Unpack,Structurally compared,src/game/r1c_9.c,build/obj_r1c/r1c_9.obj,,stored or LZ-packed data unpack; __movsd/__movsb copy
