@@ -6,7 +6,7 @@ typedef struct {
     uint8_t _0[4]; uint32_t f4; uint8_t _8[4]; uint32_t fc; uint8_t _10[0x20 - 0x10]; float v20[4]; float v30[4]; float v40[4];
     float f50, f54, f58, f5c, f60, f64, f68, f6c; uint8_t _70[4]; float f74, f78;
     float f7c; uint8_t _80[4]; float f84; uint8_t _88[0xB8 - 0x88]; float mb8[16]; float mf8[16];
-    union { uint8_t b138[0x40]; struct { uint8_t _p138[0x2C]; float f164, f168, f16c, f170; }; };
+    union { uint8_t b138[0x40]; struct { uint8_t _p138[0x2C]; float f164, f168, f16c, f170; int32_t i174; }; };
     int32_t f178; float f17c, f180; uint8_t _184[0x348 - 0x184]; int32_t f348;
 } M1As303;
 typedef struct { uint8_t _0[0x20]; uint8_t b20; uint8_t _21[0x4C - 0x21]; uint32_t f4c; uint8_t _50[8]; int32_t st58; uint8_t _5c[0x88 - 0x5C]; float v88[4]; uint8_t _98[0xF8 - 0x98]; int32_t ff8; uint8_t _fc[0x104 - 0xFC]; float v104[4]; uint8_t _114[0x278 - 0x114]; union { M1As303 *s278; struct M1At303 *t278; }; } M1Aa303;
@@ -598,6 +598,96 @@ void m1_EnterLungeB136270(M1Ao303 *o, M1Aa303 *a)
     sub_000F5D40(a->v104, pt);
     a->ff8 = 2;
     t->f8 |= 2;
+    c = sub_00113400(a, 1);
+    c->f10 = 0.00174532935f;
+    c->f14 = -0.00174532935f;
+    c->f18 = 0.52359879f;
+    c->f1C = 0.0f;
+}
+
+/* 0x001367D0: enter lunge 0x10 (second enemy type, aim index +0x174): apply
+   the clip node mask on a fresh entry, reset the turn blend, set o flags,
+   aim 70% from the table point toward o lowered by 30, store it at +0x104
+   with mode 2, then a +-0.1 degree sway at 30 degrees/frame. */
+void m1_EnterLungeC1367D0(M1Ao303 *o, M1Aa303 *a)
+{
+    M1At303 *t = a->t278;
+    M1At303 *s;
+    M1Cmd303 *c;
+    float pos[4], pt[4], mid[4];
+    float y;
+
+    if (m1_AiSetState1456E0(o, a, 0x10, 0) == 1)
+        m2_NodeMask1D4E0(o);
+    s = a->t278;
+    s->f168 = 0.0f;
+    s->f164 = 0.0f;
+    s->f160 = 0.0f;
+    s->f16c = 1.0f;
+    o->fc &= ~0xE0u;
+    o->f10 |= 0x105;
+    t->f8 |= 4;
+    sub_000F5D40(pos, (const float *)o->pos60);
+    sub_000F5D40(pt, m1_pts31C878[t->f174].v[0]);
+    sub_001ADC60(mid, pt, pos, 0.699999988f);
+    mid[1] = mid[1] - 30.0f;
+    rbi_Curves135C60(a, pt, pos, mid);
+    sub_000F5D40(a->v104, pt);
+    a->ff8 = 2;
+    t->f8 |= 2;
+    y = m1_frameTime42C858 * 0.52359879f;
+    c = sub_00113400(a, 1);
+    c->f10 = 0.00174532935f;
+    c->f14 = -0.00174532935f;
+    if (y != -1.0f)
+        c->f18 = y;
+    c->f1C = 0.0f;
+}
+
+void sub_0012E040(M1Aa303 *a, M1Ao303 *o);   /* regargs: a=EAX */
+
+/* 0x0012E7B0: enter lunge 0x10 with a keyed aim: prepare via 0x12E040,
+   apply the clip node mask on a fresh entry, reset the turn blend, set o
+   flags, take the table point (index +0x174)'s second or third vector by
+   key +0x178 (hangs if neither matches), aim 70% toward o lowered by 30,
+   store it at +0x104 with mode 2, then a +-0.1 degree sway at 30 degrees. */
+void m1_EnterLungeK12E7B0(M1Ao303 *o, M1Aa303 *a)
+{
+    M1As303 *t = a->s278;
+    M1As303 *s;
+    M1Pt303 *volatile e;   /* keeps the record pointer, as the original does */
+    M1Cmd303 *c;
+    float pos[4], pt[4], mid[4];
+    int32_t key;
+
+    sub_0012E040(a, o);
+    if (m1_AiSetState1456E0(o, a, 0x10, 0) == 1)
+        m2_NodeMask1D4E0(o);
+    s = a->s278;
+    s->f16c = 0.0f;
+    s->f168 = 0.0f;
+    s->f164 = 0.0f;
+    s->f170 = 1.0f;
+    o->f10 |= 0x105;
+    o->fc &= ~0xE0u;
+    a->f4c |= 0x70;
+    e = &m1_pts31C538[t->i174];
+    t->fc |= 4;
+    sub_000F5D40(pos, (const float *)o->pos60);
+    key = t->f178;
+    if (e->key30[0] == key) {
+        sub_000F5D40(pt, e->v[1]);
+    } else {
+        if (e->key30[1] != key)
+            for (;;) ;
+        sub_000F5D40(pt, e->v[2]);
+    }
+    sub_001ADC60(mid, pt, pos, 0.699999988f);
+    mid[1] = mid[1] - 30.0f;
+    rbi_Curves12E390(a, pt, pos, mid);
+    sub_000F5D40(a->v104, pt);
+    a->ff8 = 2;
+    t->fc |= 2;
     c = sub_00113400(a, 1);
     c->f10 = 0.00174532935f;
     c->f14 = -0.00174532935f;
