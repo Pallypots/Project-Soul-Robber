@@ -175,7 +175,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 0xA3810 entry reset: hard (cl fully unrolls the 4-step loop the original keeps rolled); checker gained: float literal stored as bit pattern = fconst
 0xB6300 m1_SeqStepB6300 PASS (regargs)
 0xCCD60 m1_PadKeyCCD60 PASS
-0xB4010 sequencer variant: hard (two 0xA4410 calls with 1/0; cl merges them)
+0xB4010 sequencer variant: PASS (m1_497; register-call tolerance)
 0x39660 m1_FadeColour39660 PASS (quad table declared as 2 x 0x1450 array)
 0x79910 record copy by id: hard (merge fixed with alias symbol, but cl folds `lea;shl 2` into scaled [eax*4+tbl] addressing; draft in scratchpad)
 0xA4B80 m1_ResetAllA4B80 PASS
@@ -1700,3 +1700,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - Batch 5: m1 spin enemy setup (0x1781F0, lurk-setup shape with a duplicated tail check), acb boss phase step (0xF2A60), m1 continue/save menu (0x56E10), rbl boss helper init (0x181A40, imul 0x44 waiver; uninitialised part for mode>3 matches). Skipped 0xBED10 (cl tail-merges the 3 anim-speed calls), 0x494D0 (x87/SSE mix), 0x1B9950 (GS 64-bit regargs).
 - Batch 6: rbl small-enemy init (0x17D3F0, unsigned range waiver), m1 enemy setups 0x11DD70 (regargs o=ESI h=EDI; 9.1 constant is 0x41119999), 0x12D3D0 flyer (anim before flag stops lea 1+0x33), 0x165CC0 (fenv_access keeps 0-k at run time). New M1AiRigF/H, M1AiHostF/G/H in m1_aisetup.h; M1FlyerState gains owner00/range7C/variant94. 0x1887E0 likely hard (8 near-identical cases).
 - Batch 7: r6g room bgo loader (0xA49F0, regargs ECX, /GS single exit), r1e seq C fade (0x32F90: (int32_t)((double)t * 128.0f) gives fld/fmul dword/_ftol2), rbl helper tick (0x180BC0, two _ftol2 via double casts), a8c slot colours (0x84910, byte casts via double), m1 enemy voice (0x170470, regargs EAX). Hard: 0x1A3D60 file open (cl folds (n+0x7FF)>>11<<11 to an and-mask; struct fields kept in r4f.h), 0x14F710/0x1584E0 (ucomiss+lahf), 0x102E30 (XMM return). RblSlot44 gets mark14/joint34, A8cSlot gets flags00/tint/fade/rgba.
+- Batch 8: register-input callees compare fine as plain C calls. PASS 0x1B1D40 (r4_11), 0x6DC00 (m1_495), 0x38AD0 (a3c_5), 0x7D7B0 (r6d_13, CopyN inlined with literal length 1), 0xC9280 (m1_496, joint structs moved to include/m1_joint.h), 0xB4010 (m1_497), 0xA3AE0 (m1_498). Hard: 0x79910 (scaled-address fold).

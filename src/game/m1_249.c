@@ -1,5 +1,6 @@
 /* Area m1, file 249: effect message handlers. Names inferred. */
 #include <stdint.h>
+#include "m1_joint.h"
 
 typedef struct M1E249 { uint8_t unk00[0x44]; float v44[3]; float f50; uint8_t unk54[0x1C]; float v70[4]; uint16_t w80, w82; } M1E249;
 typedef struct M1A249 { uint8_t unk00[0x60]; int32_t st60; uint8_t unk64[0x10]; M1E249 *e74; } M1A249;
@@ -213,8 +214,6 @@ reset:
         aab_Effect494D0(0x70, o->pos60, 0);
 }
 
-typedef struct M1JP249 { uint8_t unk00[0x10]; float v10[2]; float f18; uint8_t unk1C[4]; float f20; } M1JP249;
-typedef struct M1JM249 { uint8_t unk00[0x30]; float v30[4]; } M1JM249;
 void sub_00082A30(float *out, const float *dir, M1JP249 *p);
 void sub_001ADB60(float *dst, const float *src, float k);
 void sub_001ADBA0(float *out, const float *in, float k);

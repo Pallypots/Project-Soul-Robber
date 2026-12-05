@@ -67,3 +67,4 @@ va,name,state,source,obj,waivers,notes
 0x0008ada0,r6d_LinkCompare,Structurally compared,src/game/r6d_21.c,build/obj_r6d/r6d_21.obj,,order two links by 0x0008B320 then by word +0x10 then by word +0x14
 0x0008adf0,r6d_LinkAttachA,Structurally compared,src/game/r6d_21.c,build/obj_r6d/r6d_21.obj,,attach a type-7 node for a source to a link creating it when missing (0 / -2 / attach error)
 0x0008aed0,r6d_LinkAttachB,Structurally compared,src/game/r6d_21.c,build/obj_r6d/r6d_21.obj,,attach a type-7 node for a source to a link (variant returning early)
+0x0007d7b0,r6d_FmtSigned,Structurally compared,src/game/r6d_13.c,build/obj_r6d/r6d_13.obj,,regargs: mode=EAX dst=EDX max=ECX; sign prefix then number format

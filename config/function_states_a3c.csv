@@ -58,3 +58,4 @@ va,name,state,source,obj,waivers,notes
 0x000362b0,a3c_VisitChain,Structurally compared,src/game/a3c_4.c,build/obj_a3c/a3c_4.obj,,
 0x000367b0,a3c_WalkAndFree,Structurally compared,src/game/a3c_4.c,build/obj_a3c/a3c_4.obj,,
 0x00036a90,a3c_PoolInit,Structurally compared,src/game/a3c_4.c,build/obj_a3c/a3c_4.obj,,
+0x00038ad0,a3c_PktEmit,Structurally compared,src/game/a3c_5.c,build/obj_a3c/a3c_5.obj,,regargs: p=ECX s=ESI; header+tag quads then queued quads

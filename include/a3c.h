@@ -13,6 +13,14 @@ typedef struct A3cPaged {
 
 typedef struct A3cFlags24 { uint8_t unk00[0x24]; uint32_t flags; } A3cFlags24;
 typedef struct A3cQuad { int32_t f00, f04, f08, f0C; } A3cQuad;
+typedef struct A3cPktSrc {      /* packet source: a tag word then count quadwords */
+    uint8_t unk00[0x10];
+    int32_t tag10;              /* +0x10 */
+    uint8_t unk14[0x70 - 0x14];
+    int32_t count70;            /* +0x70 */
+    uint8_t unk74[0x78 - 0x74];
+    A3cQuad q78[1];             /* +0x78, count70 entries */
+} A3cPktSrc;
 typedef struct A3cTriple { int32_t f00, f04, f08; } A3cTriple;
 typedef struct A3cKey14 { uint8_t unk00[0x14]; int32_t key; } A3cKey14;
 typedef struct A3cLink0C { uint8_t unk00[0x0C]; struct A3cLink0C *next; } A3cLink0C;
