@@ -1707,3 +1707,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - Batch 9 PASS: 0xC0BF0 (m1_499; (uint8_t) casts stop cl merging bit tests into one mask), 0xC7DC0 (m1_500), 0x5C000 (m1_501; goto shares the default printf), 0x173FE0 (r3c_4), 0x31430 (r1c_9; LZ branch last), 0xE8110/0xE99A0/0xE7EB0 (m1_495; noinline keeps the gauge call). 0xE8080 was already r2_ApplyFades: always grep function_states before starting.
 - 0xB18D0: skip (default case reads uninitialised locals; hang loops). 
 - Batch 10 PASS: 0xA51C0 (m1_502; index loop stops cl biasing the actor pointer; M1Actor260 gained v70/v80/obj120/box15C/box1DC/i25C, new include/m1_pool150.h), 0x1730A0 (r3c_5; wake-spot yaw is data at 0x32B278, not a constant).
+- 0x1B7C30: later (GS packet build, 64-bit shrd fields, jumps into shared blocks). 0x19CE60: later (main frame loop, cmove). 0x1A0DB0: later (long dispatcher).
+- 0x810F0 leaf grow: hard (cl folds the 0x50 stride lea;shl 4 into [x*8] scaled addressing, like 0x79910; also 6 running floats spill unless globals read directly).
+- Batch 11 PASS: 0x181650 + 0x181090 (r3c_5; R3cBone added to r3c.h; noinline keeps the helper call), 0xC2420 (m1_499, nearest lock target).

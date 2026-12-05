@@ -83,3 +83,82 @@ rate:
     sub_001AEDD0(obj->pa30->inst14, ((R3cClip *)sub_00083120(obj->anim30, act->i60))->len10 * k);
     return 0;
 }
+
+int r3c_HeadEase181090(R3cWork *w);           /* w=EAX */
+void sub_001AD8B0(float *out, const float *in, float a);
+
+/* 0x00181650: three-stage react: stage 0 waits half a second then plays animation 4; stage 1 waits for it
+   (then animation 0, timer reset); stage 2 waits half a second and, when the 0x181090 step reports done,
+   clears flag 0x40 on the target and runs state 0. Stages 1 and 2 run 0x181090 first. */
+void r3c_React181650(R3cObj *obj, R3cObj *act)
+{
+    R3cWork *w = act->work278;
+    void *ok;
+    if (w->u0C.s == 1 || w->u0C.s == 2)
+        ok = (void *)r3c_HeadEase181090(w);
+    else
+        ok = act;
+    switch ((uint16_t)w->u0C.s) {
+    case 0:
+        if (w->f10 > 0.5f) {
+            sub_000832D0(obj->anim30, 4);
+            w->u0C.s++;
+            return;
+        }
+        break;
+    case 1:
+        if (sub_000F5D00(obj)) {
+            sub_000832D0(obj->anim30, 0);
+            w->u0C.s++;
+            w->f10 = 0.0f;
+        }
+        return;
+    case 2:
+        if (w->f10 > 0.5f && ok != 0) {
+            w->p34->flags90 &= ~0x40;
+            sub_00113040(obj, act, 0);
+            return;
+        }
+        break;
+    default:
+        return;
+    }
+    w->f10 += r3c_frameSeconds;
+}
+
+/* 0x00181090: ease the head tilt (w->f38) and the yaw toward 0 by a frame step each, re-pose the target bone
+   from bone 2 tilted by the angle, and return 1 once both have reached 0.  regargs: w=EAX */
+__declspec(noinline) int r3c_HeadEase181090(R3cWork *w)
+{
+    R3cObj *o = w->obj00;
+    R3cBone *b = (R3cBone *)w->p34;
+    R3cBone *src;
+    float step, m[16];
+    int done = 1;
+    src = (R3cBone *)sub_0001D0F0(o, 2);
+    step = r3c_frameUnits * 0.0031415930f;
+    if (w->f38 > step) {
+        w->f38 -= step;
+        done = 0;
+    } else if (0.0f - step > w->f38) {
+        w->f38 = step + w->f38;
+        done = 0;
+    } else {
+        w->f38 = 0.0f;
+    }
+    sub_001AD940(m);
+    sub_001AD8B0(m, m, w->f38);
+    sub_001AD7C0(b->pose40, src->pose40, b->base00);
+    sub_001AD7C0(b->pose40, b->pose40, m);
+    step = r3c_frameUnits * 0.0064577186f;
+    if (o->f54 > step) {
+        o->f54 -= step;
+        return 0;
+    }
+    if (0.0f - step > o->f54) {
+        o->f54 += step;
+        return 0;
+    }
+    o->f54 = 0.0f;
+    return done;
+}

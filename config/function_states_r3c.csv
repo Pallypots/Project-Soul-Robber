@@ -101,3 +101,5 @@ va,name,state,source,obj,waivers,notes
 0x0018f760,r3c_Update18F760,Structurally compared,src/game/r3c_3.c,build/obj_r3c/r3c_3.obj,,Stack-argument
 0x00173fe0,r3c_Approach173FE0,Structurally compared,src/game/r3c_4.c,build/obj_r3c/r3c_4.obj,,approach/wake state step; register-input callees called as C
 0x001730a0,r3c_Wake1730A0,Structurally compared,src/game/r3c_5.c,build/obj_r3c/r3c_5.obj,data:fconst:2.0,regargs: obj=EAX act=EBX; wake-up walk sequence; k*2.0f emitted as add
+0x00181650,r3c_React181650,Structurally compared,src/game/r3c_5.c,build/obj_r3c/r3c_5.obj,,three-stage react; register-input callee called as C
+0x00181090,r3c_HeadEase181090,Structurally compared,src/game/r3c_5.c,build/obj_r3c/r3c_5.obj,,regargs: w=EAX; ease head tilt and yaw to zero, re-pose the bone

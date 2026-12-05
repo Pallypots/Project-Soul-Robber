@@ -162,6 +162,8 @@ extern R3cFsmFn r3_fsmEnter32B1B0[11];               /* 0x0032B1B0 (named in are
 
 /* Node returned by 0x001133E0 (timer at +0x10). */
 typedef struct R3cNode { uint8_t unk00[0x10]; float f10; } R3cNode;
+/* Bone with its base matrix and its posed matrix (0x00181090). */
+typedef struct R3cBone { float base00[16]; float pose40[16]; } R3cBone;
 /* Component with a scale value at +0x2C. */
 typedef struct R3cComp2C { uint8_t unk00[0x2C]; float f2C; } R3cComp2C;
 /* Object returned by 0x000A4290 (state word at +0x40). */
