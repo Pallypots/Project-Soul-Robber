@@ -105,7 +105,7 @@ void ac0_Xforms_Reset(void)
         x->f1C = 0.0f; x->f18 = 0.0f; x->f14 = 0.0f;
         x->f2C = 0.0f; x->f28 = 0.0f; x->f24 = 0.0f;
         x->f30 = 1.0f; x->f20 = 1.0f;
-        x->iE8 = 0;
+        x->nodeE8 = 0;
     }
 }
 /* 0x000C9FB0: in mode 0, copy colour v (alpha forced to 128) into the model. */
@@ -120,4 +120,30 @@ void ac0_SetColour(Ac0Actor *a, float *v)
     ((int32_t *)(m + 0xD0))[1] = ((int32_t *)v)[1];
     ((int32_t *)(m + 0xD0))[2] = ((int32_t *)v)[2];
     ((int32_t *)(m + 0xD0))[3] = ((int32_t *)v)[3];
+}
+
+/* 0x000C9A70: arm spawners, then step every active transform record. A
+   record without bit 30 rebuilds its matrix and steps its motion; one with
+   bit 30 detaches its node and is cleared. */
+void ac0_Xforms_Step(void)
+{
+    int i;
+    sub_000C7460();
+    for (i = 0; i < 20; i++) {
+        Ac0Xform *x = &g_ac0_xforms[i];
+        if (!(x->i00 & 1)) continue;
+        if (!(x->i00 & 0x40000000)) {
+            sub_000C7700(x);
+            sub_000C9840(x);
+            continue;
+        }
+        x->nodeE8->flags0C &= ~1u;
+        sub_0001EB80(x->nodeE8);
+        x->i00 = 0; x->f04 = 0.0f; x->f08 = 1.0f; x->f0C = 0.0f;
+        x->i10 = 0;
+        x->f1C = 0.0f; x->f18 = 0.0f; x->f14 = 0.0f;
+        x->f2C = 0.0f; x->f28 = 0.0f; x->f24 = 0.0f;
+        x->f30 = 1.0f; x->f20 = 1.0f;
+        x->nodeE8 = 0;
+    }
 }

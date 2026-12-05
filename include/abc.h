@@ -93,8 +93,9 @@ typedef struct AbcPlayer {
     int32_t  anim12C;       /* +0x12C requested animation */
     float    timer130;      /* +0x130 */
     float    f134;          /* +0x134 */
-    int32_t  i138;          /* +0x138 */
-    uint8_t  unk13C[0x150 - 0x13C];
+    int32_t  i138;          /* +0x138 current area */
+    int32_t  i13C;          /* +0x13C area last entered */
+    uint8_t  unk140[0x150 - 0x140];
     uint32_t flags150;      /* +0x150 */
     uint8_t  unk154[0x1B8 - 0x154];
     int32_t  busy1B8;       /* +0x1B8 */
@@ -124,7 +125,7 @@ typedef struct AbcModel {
     uint8_t  unk00[0x30];
     AbcAnim *anim30;        /* +0x30 */
     uint8_t  unk34[0x60 - 0x34];
-    uint8_t  sub60[0x30];   /* +0x60 */
+    union { uint8_t sub60[0x30]; float pos60[3]; }; /* +0x60 (pos60 = world position) */
     float    pos90[4];      /* +0x90 */
 } AbcModel;
 
@@ -133,9 +134,34 @@ typedef struct AbcObjD4 {
     int32_t modeD4;  /* +0xD4 */
 } AbcObjD4;
 
+/* collision hit list (the a80 pool at 0x003E9410, A80Pool layout) and its 0x60-byte hits */
+typedef struct AbcHitSurf { uint8_t unk00[0x20]; float zone20; } AbcHitSurf;   /* zone id x 2.55 */
+typedef struct AbcHit { uint8_t unk00[0x50]; AbcHitSurf *surf50; uint8_t unk54[0x60 - 0x54]; } AbcHit;
+typedef struct AbcHitPool { int32_t capacity; uint32_t used; int32_t head; AbcHit *items; } AbcHitPool;
+typedef struct AbcZoneSet { uint32_t count; uint8_t unk04[8]; } AbcZoneSet;   /* 12 bytes */
+typedef struct AbcZoneObj {
+    uint8_t    unk000[0x248];
+    AbcZoneSet sets248[4];     /* +0x248 */
+    int32_t    set278;         /* +0x278 */
+    uint32_t   zone27C;        /* +0x27C */
+} AbcZoneObj;
+typedef struct AbcRes { uint8_t unk00[0x58]; void *coll58; } AbcRes;
+extern AbcRes *m1_jackRes420E90;   /* 0x00420E90 */
+AbcHitPool *a80_PoolReset(void);
+void  a80_OrFlags08(AbcHitPool *o, uint32_t bits);
+void  m2_CollGatherSeg824F0(void *coll, AbcHitPool *pool, const float *p0, const float *p1, int a, int b);
+AbcHit *r6c_PickNearest(AbcHitPool *pool, const float *p0, const float *p1);
+void  sub_0001AB00(AbcZoneObj *o, int a, int area, uint32_t zone, int b);
+
 extern AbcPlayer abc_player;     /* 0x0041FEC0 */
 extern AbcModel *abc_model;      /* 0x00420E98 */
 extern uint32_t  abc_flags420010;/* 0x00420010 */
+typedef struct AbcZoneEnt { uint8_t unk00[0x84]; int32_t *idx84; } AbcZoneEnt; /* 0x88 bytes, ends at idx84 == 0 */
+typedef struct AbcScene { uint8_t unk00[0x54]; void *coll54; } AbcScene;
+extern AbcZoneEnt abc_zones2E6668[];  /* 0x002E6668 */
+extern AbcScene  *abc_scene42C8E4;    /* 0x0042C8E4 */
+void sub_00082200(void *root, const float *from, const float *to, void *list);
+void sub_000BC2A0(AbcZoneEnt *z, void *list);
 extern uint32_t  abc_flags418B40;/* 0x00418B40 */
 extern uint8_t   abc_d418A80[];  /* 0x00418A80 */
 extern void     *abc_p42C8E0;    /* 0x0042C8E0 */

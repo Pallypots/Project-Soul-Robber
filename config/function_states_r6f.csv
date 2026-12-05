@@ -55,3 +55,4 @@ va,name,state,source,obj,waivers,notes
 0x0008fb80,r6f_ModelListFree,Structurally compared,src/game/r6f_5.c,build/obj_r6f/r6f_5.obj,,free every model record of a list (handles; model; record)
 0x0008fe10,r6f_ModelListGet,Structurally compared,src/game/r6f_6.c,build/obj_r6f/r6f_6.obj,,find the model record with keys a and b in a list; create and add it when missing; NULL when it cannot be loaded
 0x00090020,r6f_KeyArraysInit,Structurally compared,src/game/r6f_5.c,build/obj_r6f/r6f_5.obj,imm:0x8;imm:0xc;imm:0xfffffff4;imm:0xfffffff8,set up four growable key arrays (16-byte records; 4-byte keys); same fields addressed from a different base: the original walks a pointer to +0x04 of each record and modern cl one to +0x10
+0x00088ee0,r6f_PickFarPos,Structurally compared,src/game/r6f_7.c,build/obj_r6f/r6f_7.obj,,regargs: pos=EAX; stack args (count from dst); the original inlines 0x88FB0 (r6f_PendingPopEarliest) at the end - written as the call and inlined by cl as well

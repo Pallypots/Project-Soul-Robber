@@ -121,7 +121,8 @@ typedef struct RbgComp {
     RbgFn    fnB0, fnB4, fnB8, fnBC, fnC0, fnC4; /* +0xB0 callbacks */
     int32_t  iC8, iCC;           /* +0xC8 */
     RbgFn    fnD0;               /* +0xD0 */
-    uint8_t  unkD4[0x278 - 0xD4];
+    uint8_t  unkD4[0x274 - 0xD4];
+    float    hp274;              /* +0x274 health */
     struct RbgWork *work278;     /* +0x278 actor work block */
 } RbgComp;
 /* Actor work block (act+0x278), only the touched fields. */
@@ -133,14 +134,21 @@ typedef struct RbgWork {
     uint8_t  unk40[0x50 - 0x40];
     uint32_t flags50;            /* +0x50 */
     int32_t  anim54;             /* +0x54 pending reaction */
-    uint8_t  unk58[0xDC - 0x58];
+    int32_t  i58;                /* +0x58 */
+    uint8_t  unk5C[0xDC - 0x5C];
     float    fDC;                /* +0xDC */
     uint8_t  unkE0[0x1BC - 0xE0];
-    int32_t  hit1BC;             /* +0x1BC hit kind */
-    uint8_t  unk1C0[4];
-    int32_t  i1C4;               /* +0x1C4 */
-    uint8_t  unk1C8[0x1DC - 0x1C8];
-    float    v1DC[4];            /* +0x1DC */
+    union {
+        struct {
+            int32_t hit1BC;      /* +0x1BC hit kind */
+            uint8_t unk1C0[4];
+            int32_t i1C4;        /* +0x1C4 */
+            float   dmg1C8;      /* +0x1C8 damage */
+            uint8_t unk1CC[0x1DC - 0x1CC];
+            float   v1DC[4];     /* +0x1DC */
+        };
+        struct RbgHitRec { int32_t w[12]; } hitRec; /* +0x1BC the whole 0x30-byte hit record */
+    };
 } RbgWork;
 typedef struct RbgNode { uint8_t unk00[0x10]; int32_t i10, i14; } RbgNode;
 /* Jack's character object (g_stats, 0x0041FEC0); a separate view with the fields used here. */

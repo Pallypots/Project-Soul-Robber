@@ -48,7 +48,7 @@ void sub_0019AC70(int32_t t, int32_t p, int32_t id, int32_t b, int32_t a);
 
 /* 0x00049180: set part p of track t: id, volume, source and parameters (the source's two values, or 0x5A /
    0x80 without a source); start it right away unless the volume is above one frame step. */
-void m1_TrackSetPart49180(int32_t t, int32_t p, int32_t id, float vol, void *src, int32_t w, float f)
+__declspec(noinline) void m1_TrackSetPart49180(int32_t t, int32_t p, int32_t id, float vol, void *src, int32_t w, float f)
 {
     int32_t a, b;
     M1Tp287 *e;
@@ -70,4 +70,47 @@ void m1_TrackSetPart49180(int32_t t, int32_t p, int32_t id, float vol, void *src
     e->srcC = src;
     if (m1_frameRate42C85C >= vol)
         sub_0019AC70(t, p, id, b, a);
+}
+
+/* 0x000497E0: play part p of track t: with `now` set it is stored and started through
+   0x49180 at volume 0; otherwise the source's two values are worked out and the part is
+   started directly without being stored (the now argument's slot holds the second value). */
+void m1_TrackPlay497E0(int32_t t, int32_t p, int32_t id, void *src, int32_t w, float f, int32_t now)
+{
+    int32_t b;
+    if (now) {
+        m1_TrackSetPart49180(t, p, id, 0.0f, src, w, f);
+        return;
+    }
+    sub_00048B70(src, &now, &b, w, f, 0, 0);
+    sub_0019AC70(t, p, id, b, now);
+}
+
+int32_t sub_0019A590(void *snd);
+int32_t sub_0019A580(void *snd);
+int32_t sub_0019B690(void *snd, int32_t id, int32_t pan, int32_t vol, int32_t c3, int32_t c4);
+int32_t sub_0019A480(void *snd);
+void    sub_00048F10(int32_t ch, int32_t id, void *pos, int32_t mode, float range, int32_t keep);
+
+/* 0x00049700: start sound snd (id 0x80 = its current id) positioned at pos: work out the
+   volume and pan from the position (volume 0xFF means out of range: -1); with `keep` the
+   voice starts at pan 90 / volume 0x80 and is recorded through 0x48F10, otherwise it starts
+   with the worked-out values. Returns the voice handle or -1 (also -1 for a null sound). */
+int32_t m1_SndPlayAt49700(void *snd, int32_t id, int32_t c3, int32_t c4, void *pos, int32_t mode, float range, int32_t keep)
+{
+    int32_t vol, pan, h;
+    if (!snd)
+        return -1;
+    sub_00048B70(pos, &vol, &pan, mode, range, sub_0019A580(snd), sub_0019A590(snd));
+    if (vol == 0xFF)
+        return -1;
+    if (keep) {
+        h = sub_0019B690(snd, 0, 0x5A, 0x80, c3, c4);
+        if (h >= 0)
+            sub_00048F10(h, id, pos, mode, range, keep);
+        return h;
+    }
+    if (id == 0x80)
+        sub_0019A480(snd);
+    return sub_0019B690(snd, id, pan, vol, c3, c4);
 }

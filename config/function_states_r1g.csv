@@ -23,3 +23,4 @@ va,name,state,source,obj,waivers,notes
 0x000d0480,r1g_CharUnitSetPos,Structurally compared,src/game/r1g_12.c,build/obj_r1g/r1g_12.obj,,"For a unit and each flagged child, store v * k (w copied) as the model position; the model test reads the first unit each time as in the original. Inputs ESI/EDX/XMM0 written as ordinary parameters."
 0x00014280,r1g_DrawTexRect,Structurally compared,src/game/r1g_1.c,build/obj_r1g/r1g_1.obj,,regargs: r=ESI; packet head 0x00013590 (GIF tag 2)
 0x000140a0,r1g_DrawTexBox,Structurally compared,src/game/r1g_1.c,build/obj_r1g/r1g_1.obj,,regargs: b=ESI; packet head 0x00013590 (GIF tag 2); the far corner's screen y adds half the height
+0x00014be0,r1g_RunCmds,Structurally compared,src/game/r1g_7.c,build/obj_r1g/r1g_7.obj,,jump table over 10 command kinds; handlers regarg ESI

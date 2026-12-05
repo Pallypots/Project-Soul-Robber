@@ -29,6 +29,25 @@ void m1_PlStop0F2300(void *o, M1P235 *p)
     p->f108 = 0.0f;
 }
 
+/* 0x000F2500: as 0xF2300 without the sound: zero the motion, clear +0x110, set effect 3 unless
+   kind is 0x1B-0x1D or 0x1F, and set +0x100 (hangs on a null record; calls 0xF0B10 with o=EDI). */
+void m1_PlHalt0F2500(void *o, M1P235 *p)
+{
+    int k;
+    if (!p)
+        for (;;) ;
+    p->vF0[0] = a50_frameSeconds * 0.0f;
+    p->vF0[1] = a50_frameSeconds * 0.0f;
+    p->vF0[2] = a50_frameSeconds * 0.0f;
+    p->vF0[3] = a50_frameSeconds * 0.0f;
+    p->q110[0] = 0;
+    p->q110[1] = 0;
+    k = p->kind70;
+    if (k < 0x1B || (k > 0x1D && k != 0x1F))
+        m1_PlPose0F0B10(o, 3);
+    p->n100 = 1;
+}
+
 typedef struct M1Clip235 { uint8_t unk00[8]; int32_t len8; uint16_t wC, wE; uint8_t data10[1]; } M1Clip235;
 typedef struct M1Slot235 { int32_t id, len, fmt; uint8_t *data; uint8_t unk10[4]; } M1Slot235;
 typedef struct M1Bank235 { uint8_t unk00[0xC]; M1Slot235 slots0C[8];

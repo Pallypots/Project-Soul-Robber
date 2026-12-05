@@ -175,7 +175,7 @@ extern int32_t g_acb_3F0A7C;           /* 0x003F0A7C */
 extern int32_t r2d_g3F0A80;            /* 0x003F0A80 */
 
 /* Effect records at 0x003F1B5C (0x144 bytes, 32 of them). */
-typedef struct R2dFx { uint32_t flags; int32_t state04; uint8_t unk08[8]; float t10; uint8_t unk14[0x144 - 0x14]; } R2dFx;
+typedef struct R2dFx { uint32_t flags; int32_t state04; uint8_t unk08[8]; float t10; uint8_t unk14[8]; float w1C; uint8_t unk20[0x144 - 0x20]; } R2dFx;
 extern R2dFx r2c_fx3F1B5C[32];         /* 0x003F1B5C */
 
 /* Generic part record (0x150 bytes) with a model at +0x30. */

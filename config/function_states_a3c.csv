@@ -60,3 +60,4 @@ va,name,state,source,obj,waivers,notes
 0x00036a90,a3c_PoolInit,Structurally compared,src/game/a3c_4.c,build/obj_a3c/a3c_4.obj,,
 0x00038ad0,a3c_PktEmit,Structurally compared,src/game/a3c_5.c,build/obj_a3c/a3c_5.obj,,regargs: p=ECX s=ESI; header+tag quads then queued quads
 0x0003d540,a3c_PartLight3D540,Structurally compared,src/game/a3c_3.c,build/obj_a3c/a3c_3.obj,,stack args (o p); 0x0003D2A0 (p=EAX) and 0x0003D360 (l=EAX bit=ECX) written as plain calls; the anchor point stays unset for kinds other than 1 and 9 like the original
+0x00038c50,a3c_PktBegin,Structurally compared,src/game/a3c_5.c,build/obj_a3c/a3c_5.obj,,typed A3cPktSrc a3c_pkt3DA320 (cur00/end04/chunk178/i17C)

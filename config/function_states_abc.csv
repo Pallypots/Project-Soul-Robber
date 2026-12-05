@@ -60,3 +60,6 @@ va,name,state,source,obj,waivers,notes
 0x000bdd20,abc_StateStill10,Structurally compared,src/game/abc_4.c,build/obj_abc/abc_4.obj,,
 0x000bdda0,abc_StateStill9,Structurally compared,src/game/abc_4.c,build/obj_abc/abc_4.obj,,
 0x000bde20,abc_StateStill10To2,Structurally compared,src/game/abc_4.c,build/obj_abc/abc_4.obj,,
+0x000bc840,abc_ZoneUpdate,Structurally compared,src/game/abc_4.c,build/obj_abc/abc_4.obj,jcc:be/a,stack arg (o); unsigned count zero guard emitted as jbe by the original and folded into the loop test by modern cl; 0x0041FFF8/FFFC/FFD8/FFE0 are abc_player fields +0x138/+0x13C/+0x118/+0x120; float to int through _ftol2; abc_UpdateNonzeroFlag marked noinline
+0x000bd770,abc_StateLand,Structurally compared,src/game/abc_4.c,build/obj_abc/abc_4.obj,,regarg p=ESI; jump table steps 0,1,8,9
+0x000bcfc0,abc_ZoneGather,Structurally compared,src/game/abc_4.c,build/obj_abc/abc_4.obj,,typed AbcZoneEnt/AbcScene; AbcModel.pos60 union

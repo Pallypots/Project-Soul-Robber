@@ -64,3 +64,25 @@ M1Pl266 *m1_NearestPlaneFlip80A60(M1Pls266 *l, const float *p, const float *a)
     }
     return found;
 }
+
+/* 0x000809C0: find the plane in l nearest to p among those facing the segment p->a
+   (normal against the direction). Returns the plane or 0. regargs: l=EBX a=ECX; stack arg (p). */
+M1Pl266 *m1_NearestFacing809C0(M1Pls266 *l, const float *p, const float *a)
+{
+    M1Pl266 *it, *found = 0;
+    float best = 10000000.0f, d;
+    float v[4];
+    uint32_t i;
+    sub_001AD9F0(v, a, p);
+    it = l->items0C;
+    for (i = 0; i < l->n4; i++, it++) {
+        if (0.0f > sub_001AD9D0(v, it->normal30)) {
+            d = sub_001B2730(p, it->pos40);
+            if (best > d) {
+                best = d;
+                found = it;
+            }
+        }
+    }
+    return found;
+}

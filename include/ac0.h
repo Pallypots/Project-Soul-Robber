@@ -136,6 +136,7 @@ void  sub_000CB390(Ac0Actor *a, void *e);
 void  sub_000CCA40(Ac0Actor *a, int b);
 int   sub_000CD180(Ac0Actor *a, int i);
 
+typedef struct Ac0XNode { uint8_t unk00[0xC]; uint32_t flags0C; } Ac0XNode;
 /* 0x0041D020: 20 0xEC-byte transform records. */
 typedef struct Ac0Xform {
     int32_t  i00;             /* +0x00 */
@@ -146,7 +147,7 @@ typedef struct Ac0Xform {
     float    f24, f28, f2C;   /* +0x24 */
     float    f30;             /* +0x30 */
     uint8_t  unk34[0xE8 - 0x34];
-    int32_t  iE8;             /* +0xE8 */
+    Ac0XNode *nodeE8;         /* +0xE8 attached node */
 } Ac0Xform;
 extern Ac0Xform g_ac0_xforms[20];       /* 0x0041D020 */
 
@@ -171,5 +172,9 @@ void  ac0_Slots_Promote(Ac0Actor *a);
 void  ac0_SetTarget(Ac0Actor *a, int v, const float *p, const float *q);
 void  ac0_Handle_Start(int a, void *b);
 void  ac0_Xforms_Reset(void);
+void  sub_000C7460(void);
+void  sub_000C7700(Ac0Xform *x);        /* regarg ESI */
+void  sub_000C9840(Ac0Xform *x);        /* regarg EAX */
+void  sub_0001EB80(Ac0XNode *n);
 
 #endif

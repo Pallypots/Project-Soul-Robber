@@ -233,6 +233,13 @@ typedef struct R6fPending {
 } R6fPending;
 extern R6fPending *r6f_pendingList3ED27C;  /* 0x003ED27C */
 extern uint8_t    *r6f_posTable3ED518;     /* 0x003ED518 */
+/* the pending list header (head is r6f_pendingList3ED27C) and its node pool */
+typedef struct R6fPendList { int32_t count; R6fPending *head; R6fPending *tail; int32_t pad0C; } R6fPendList;
+extern R6fPendList r6f_pend3ED278;          /* 0x003ED278 */
+extern R6fPending  r6f_pendNodes3ED288[];   /* 0x003ED288 */
+void  a3c_Clear16(void *p);                  /* 0x0003D860 */
+void  a4c_ListAppend(void *list, void *node); /* 0x0003D880 */
+float r4_Distance(const float *a, const float *b); /* 0x001B2730 */
 typedef struct R6fBox {
     uint32_t flags;           /* +0x00 bit 2: max computed */
     uint8_t  unk04[4];

@@ -122,3 +122,32 @@ int r2d_PosIsClear(const float *pos)
             return 0;
     return 1;
 }
+
+/* 0x000E8BC0: phase of effect idx: 0 idle, 1 starting (state 1/2), and in
+   state 3 by where t10 + 60 sits against the window 110 +- w1C:
+   2 well before, 3 before, 4/5 inside (5 within 0.3 w1C of 110), 6 past. */
+int r2d_FxPhase(unsigned idx)
+{
+    R2dFx *f;
+    float t, r, m;
+    if (idx > 0x20)
+        for (;;) ;
+    f = &r2c_fx3F1B5C[idx];
+    if (!(f->flags & 1)) return 0;
+    switch (f->state04) {
+    case 1: case 2:
+        return 1;
+    case 3:
+        t = f->t10 + 60.0f;
+        r = 110.0f - f->w1C;
+        if (r - 12.0f > t) return 2;
+        if (r > t) return 3;
+        if (t > f->w1C + 110.0f) return 6;
+        m = f->w1C * 0.3f;
+        if (t >= 110.0f - m && m + 110.0f >= t) return 5;
+        return 4;
+    case 0: case 4: case 5:
+        return 0;
+    }
+    return 0;
+}

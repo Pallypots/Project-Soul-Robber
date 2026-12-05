@@ -28,3 +28,23 @@ void rfl_Caption4Kick(void)
         break;
     }
 }
+
+/* 0x00172F40: turn yaw54 toward the angle target (wrapped to -pi..pi) by at
+   most maxStep; returns 1 when it got there.
+   regargs: target=XMM0 (written as a pointer so cl keeps it in memory) o=EDI */
+int rfl_TurnToAngle(const float *target, RflActor *o, float maxStep)
+{
+    float a = *target - o->yaw54;
+    int done;
+    if (a > 3.14159274f) a = a - 6.28318548f;
+    if (-3.14159274f > a) a = a + 6.28318548f;
+    done = 0;
+    if (maxStep >= sub_001A3F30(a))
+        done = 1;
+    if (a > maxStep)
+        a = maxStep;
+    if (0.0f - maxStep > a)
+        a = 0.0f - maxStep;
+    o->yaw54 = a + o->yaw54;
+    return done;
+}

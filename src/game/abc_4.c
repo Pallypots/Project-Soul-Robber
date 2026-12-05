@@ -27,7 +27,7 @@ void abc_SetHeading(const float *m)
 }
 
 /* 0x000BC010: flag whether the vertical velocity is nonzero. */
-void abc_UpdateNonzeroFlag(void)
+__declspec(noinline) void abc_UpdateNonzeroFlag(void)
 {
     abc_player.nonzero120 = 0;
     if (abc_player.vel110[2] != 0.0f) abc_player.nonzero120 = 1;
@@ -123,6 +123,71 @@ void abc_UpdateControl(void)
     }
     abc_flags418B40 |= 1;
     if (!abc_player.busy1B8) sub_000D0530(&abc_player, 1, 1);
+}
+
+/* 0x000BC840: find the zone Jack is standing in: cast a segment from 30 units above to
+   15 below his position, prefer a hit in the current zone (while the area is unchanged),
+   else the nearest hit; the zone id is the surface's value / 2.55.  A new valid zone is
+   entered (and the moving flag refreshed); the same zone in a new area is re-entered. */
+void abc_ZoneUpdate(AbcZoneObj *o)
+{
+    uint32_t zone;
+    uint32_t cur;
+    float top[4];
+    float bottom[4];
+    AbcHitPool *pool;
+    AbcHit *h;
+    uint32_t n, i;
+    top[0] = 0.0f;
+    top[1] = 0.0f;
+    top[2] = 0.0f;
+    top[3] = 1.0f;
+    bottom[0] = 0.0f;
+    bottom[1] = 0.0f;
+    bottom[2] = 0.0f;
+    bottom[3] = 1.0f;
+    zone = 0;
+    if (o == 0)
+        return;
+    abc_Vec3Copy(bottom, abc_model->sub60);
+    bottom[1] = abc_model->pos60[1] - 15.0f;
+    abc_Vec3Copy(top, abc_model->sub60);
+    top[1] += 30.0f;
+    pool = a80_PoolReset();
+    a80_OrFlags08(pool, 1);
+    m2_CollGatherSeg824F0(m1_jackRes420E90->coll58, pool, top, bottom, 0, 0);
+    n = pool->used;
+    if (n == 0)
+        return;
+    i = 0;
+    if (n != 0) {
+        cur = o->zone27C;
+        for (h = pool->items; ; h++) {
+            zone = (uint32_t)(int64_t)(h->surf50->zone20 * 0.39215687f + 0.0001f);
+            if (cur == zone && abc_player.i138 == abc_player.i13C)
+                break;
+            i++;
+            if (i >= n)
+                break;
+        }
+    }
+    if (i >= n) {
+        h = r6c_PickNearest(pool, bottom, top);
+        if (h)
+            zone = (uint32_t)(int64_t)(h->surf50->zone20 * 0.39215687f + 0.0001f);
+    }
+    if (zone >= o->sets248[o->set278].count)
+        return;
+    if (o->zone27C != zone) {
+        sub_0001AB00(o, 1, abc_player.i138, zone, 1);
+        abc_player.nonzero120 = abc_player.vel110[2] != 0.0f;
+        return;
+    }
+    if (abc_player.i138 != abc_player.i13C) {
+        sub_0001AB00(o, 1, abc_player.i138, zone, 1);
+        abc_UpdateNonzeroFlag();
+        abc_player.i13C = abc_player.i138;
+    }
 }
 
 /* 0x000BCA50: set +0x138. */
@@ -310,4 +375,57 @@ void abc_StateStill10To2(AbcPlayer *p)
         if (abc_TimerDone(p)) abc_SetState(p, 2);
         break;
     }
+}
+
+void sub_000D1930(AbcPlayer *p);                /* 0x000D1930 stats tick */
+uint32_t sub_001AEF10(void *inst, uint32_t bits); /* 0x001AEF10 parts clear mask */
+
+/* 0x000BD770: regarg ESI = player. Landing step: tick stats, stop, wait 2s,
+   clear model parts mask 3, then wait for the timer and drop the clip. */
+void abc_StateLand(AbcPlayer *p)
+{
+    p->flags150 |= 0x20000000;
+    switch (p->stepE0) {
+    case 0:
+        sub_000D1930(p);
+        p->vel110[2] = 0.0f; p->vel110[1] = 0.0f; p->vel110[0] = 0.0f;
+        p->timeE8 = 0.0f;
+        p->stepE0++;
+        break;
+    case 1:
+        p->vel110[2] = 0.0f; p->vel110[1] = 0.0f; p->vel110[0] = 0.0f;
+        break;
+    case 8:
+        if (p->timeE8 > 2.0f) {
+            sub_001AEF10(p->modelFD8->anim30->inst14, 3);
+            p->stepE0++;
+        }
+        break;
+    case 9:
+        if (abc_TimerDone(p)) {
+            p->modelFD8->anim30->cur08 = -1;
+            p->stepE0++;
+        }
+        break;
+    }
+}
+
+/* 0x000BCFC0: gather collision entries in a 20-unit box around Jack and
+   run every zone-table entry against them. */
+void abc_ZoneGather(void)
+{
+    float lo[4], hi[4];
+    void *list[0x101];
+    AbcZoneEnt *z;
+    if (abc_flags420010 & 8) return;
+    lo[0] = abc_model->pos60[0] + 10.0f;
+    lo[1] = abc_model->pos60[1] + 10.0f;
+    lo[2] = abc_model->pos60[2] + 10.0f;
+    lo[3] = 1.0f;
+    hi[0] = abc_model->pos60[0] - 10.0f;
+    hi[1] = abc_model->pos60[1] - 10.0f;
+    hi[2] = abc_model->pos60[2] - 10.0f;
+    hi[3] = 1.0f;
+    sub_00082200(abc_scene42C8E4->coll54, lo, hi, list);
+    for (z = abc_zones2E6668; z->idx84; z++) sub_000BC2A0(z, list);
 }

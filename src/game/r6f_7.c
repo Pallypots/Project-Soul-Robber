@@ -20,6 +20,26 @@ int r6f_PendingPopEarliest(void *dst)
     return 1;
 }
 
+/* 0x00088EE0: of the count 16-byte positions, queue every one at least 30 units from
+   `from` (remembering the table), then take the nearest queued one into dst (1) or return 0.
+   regargs: pos=EAX. */
+int r6f_PickFarPos(uint8_t *pos, int count, const float *from, void *dst)
+{
+    int i;
+    R6fPending *n;
+    r6f_posTable3ED518 = pos;
+    a3c_Clear16(&r6f_pend3ED278);
+    for (i = 0; i < count; i++) {
+        n = &r6f_pendNodes3ED288[i];
+        n->time = r4_Distance(from, (const float *)pos);
+        n->index = i;
+        if (n->time >= 30.0f)
+            a4c_ListAppend(&r6f_pend3ED278, n);
+        pos += 16;
+    }
+    return r6f_PendingPopEarliest(dst);
+}
+
 /* 0x00089460: compute once (flag 4) the largest value of the type-1 children of o.
    regargs: o=EBX */
 void r6f_BoxCalcMax(R6fBox *o)

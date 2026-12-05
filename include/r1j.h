@@ -161,6 +161,7 @@ int  sub_0019A580(int h);                       /* sound flag byte 0 */
 int  sub_0019A590(int h);                       /* sound flag byte 1 */
 int  sub_00199E70(int ch);                      /* channel playing */
 void sub_0019A390(int ch, int id, int pan, int vol, float range, const double *listener);
+int  sub_0019A480(int h);                       /* current sound id of a handle */
 /* volume (0..255) and pan angle of a sound at pos; regargs pos=EAX vol=EDI pan=EBX */
 void sub_00048B70(const float *pos, int *vol, int *pan, int mode, float range, int a3, int a4);
 void r1j_SndVoicesUpdate(void);                 /* 0x00049000 */

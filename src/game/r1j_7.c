@@ -48,3 +48,27 @@ void r1j_SndVoicesUpdate(void)
         sub_0019A390(i, v->id, v->pan, v->vol, v->range, r1j_sndListener);
     }
 }
+
+/* 0x00048F10: refresh channel ch for sound id (0x80 = the channel's current id) at pos:
+   work out volume and pan, apply them with the listener, and with `keep` record the voice
+   (id, pan, volume, handle, position, mode, range) so 0x49000 keeps it updated. */
+void r1j_SndVoiceSet(int ch, int id, const float *pos, int mode, float range, int keep)
+{
+    int vol, pan;
+    R1jSndVoice *v;
+    if (id == 0x80)
+        id = sub_0019A480(sub_0019A540(ch));
+    sub_00048B70(pos, &vol, &pan, mode, range, sub_0019A580(sub_0019A540(ch)), sub_0019A590(sub_0019A540(ch)));
+    sub_0019A390(ch, id, pan, vol, range, r1j_sndListener);
+    if (keep) {
+        v = &r1j_sndVoices[ch];
+        v->active = 1;
+        v->id = (uint16_t)id;
+        v->pan = (int16_t)pan;
+        v->vol = (int16_t)vol;
+        v->handle = sub_0019A540(ch);
+        v->pos = pos;
+        v->mode = mode;
+        v->range = range;
+    }
+}

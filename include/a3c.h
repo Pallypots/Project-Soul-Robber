@@ -14,12 +14,17 @@ typedef struct A3cPaged {
 typedef struct A3cFlags24 { uint8_t unk00[0x24]; uint32_t flags; } A3cFlags24;
 typedef struct A3cQuad { int32_t f00, f04, f08, f0C; } A3cQuad;
 typedef struct A3cPktSrc {      /* packet source: a tag word then count quadwords */
-    uint8_t unk00[0x10];
-    int32_t tag10;              /* +0x10 */
+    struct A3cQuad *cur00;      /* +0x00 write cursor */
+    struct A3cQuad *end04;      /* +0x04 end after the last tag */
+    int32_t i08;                /* +0x08 */
+    int32_t i0C;                /* +0x0C */
+    int32_t tag10;              /* +0x10 (low 3 bits = primitive kind) */
     uint8_t unk14[0x70 - 0x14];
     int32_t count70;            /* +0x70 */
     uint8_t unk74[0x78 - 0x74];
-    A3cQuad q78[1];             /* +0x78, count70 entries */
+    A3cQuad q78[16];            /* +0x78, count70 entries */
+    int32_t chunk178;           /* +0x178 loop chunk */
+    int32_t i17C;               /* +0x17C */
 } A3cPktSrc;
 typedef struct A3cTriple { int32_t f00, f04, f08; } A3cTriple;
 typedef struct A3cKey14 { uint8_t unk00[0x14]; int32_t key; } A3cKey14;
@@ -41,6 +46,7 @@ extern A3cPaged *a3c_paged3DA314;   /* 0x003DA314 */
 extern char      a3c_obj2C4090[];   /* 0x002C4090 */
 extern int32_t   a3c_g3DA2FC;       /* 0x003DA2FC */
 extern uint32_t  a3c_mask3DA330;    /* 0x003DA330 */
+extern A3cPktSrc a3c_pkt3DA320;     /* 0x003DA320 (its tag10 is a3c_mask3DA330) */
 extern int32_t   a3c_n3DA334;       /* 0x003DA334 */
 extern int32_t   a3c_tbl3DA338[16]; /* 0x003DA338 */
 extern int32_t   a3c_g3DA390;       /* 0x003DA390 */
