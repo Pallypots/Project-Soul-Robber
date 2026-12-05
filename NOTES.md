@@ -1689,3 +1689,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0xE4E90 later: null test on a member address (lea eax,[esi+0x20]; test eax) that cl folds away, plus cross-jumped ED1B0 tails.
 - 0x1BAD0 later: segment vs collision mesh test; register-input helpers 0x1B8D0 (eax/edx/edi) and 0x1B840 (edx/ebx), argument slots reused as locals.
 - 0x8F430 later: /GS file-name builder from a packed id word (shifts/masks of +0x1C, +0x21, +0x25), long loop; needs a bitfield view of the id.
+- 0x72600 later: /GS sprite quad builder, x87 math with _ftol (0x1C7D38) into 16-bit packed vertex fields; long.
