@@ -66,3 +66,35 @@ void r6g_BgoPreload(void)
     }
     sub_001BA0B0((uint16_t)r6g_texGroup42402C);
 }
+
+extern const char r6g_fmtRoomBgo273A60[];   /* "host0:data/world/xroom/bgobj/bgo%s_pk.txt" */
+
+/* 0x000A49F0: load the shared-room background object packs with ids first..0xFC
+   into the model pool (at most 2 entries) under texture group 0x8000; ids already
+   loaded or without a pack name are skipped.  regargs: first=ECX */
+void r6g_RoomBgoLoad(int first)
+{
+    char name[0x100];
+    int i;
+    r6g_texGroup42402C = (uint16_t)sub_001BA0D0();
+    sub_001BA0B0(0x8000);
+    for (i = first; i < 0xFD; i++) {
+        if (r6g_entCount423FE8 >= 2)
+            break;
+        if (r6g_BgoFind(i))
+            continue;
+        if (!r6g_bgoNames2E2958[i])
+            continue;
+        a6b_Printf3(name, 0x100, r6g_fmtRoomBgo273A60, r6g_bgoNames2E2958[i]);
+        if (sub_00022630(&r6g_bgoMdl3ED52C[r6g_entCount423FE8], name) != 1)
+            continue;
+        r6g_bgoMdl3ED52C[r6g_entCount423FE8].state04 = 0xC;
+        r6g_bgoMdl3ED52C[r6g_entCount423FE8].id08 = i;
+        sub_00036A70(&r6g_bgoMdl3ED52C[r6g_entCount423FE8]);
+        sub_00036790(&r6g_bgoMdl3ED52C[r6g_entCount423FE8]);
+        a5b_SeqStartRec(&r6g_bgoMdl3ED52C[r6g_entCount423FE8]);
+        r6g_entIds423FEC[r6g_entCount423FE8] = i;
+        r6g_entCount423FE8++;
+    }
+    sub_001BA0B0((uint16_t)r6g_texGroup42402C);
+}

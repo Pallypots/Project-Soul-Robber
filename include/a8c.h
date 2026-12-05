@@ -92,13 +92,22 @@ typedef struct A8cEntryOwner {
 
 /* Array of 0x370-byte slots at +4 (0x847D0..0x84B10). */
 typedef struct A8cSlot {
-    int32_t  i00;               /* +0x00 */
+    union { int32_t i00; uint8_t flags00; }; /* +0x00 bit 2: hidden */
     uint8_t  unk04[4];
     int32_t  i08;               /* +0x08 */
     int32_t  i0C;               /* +0x0C */
     void    *list10;            /* +0x10 node list head */
     uint8_t  unk14[0x10];
-    uint8_t  sub24[0x370 - 0x24]; /* +0x24 */
+    union {
+        uint8_t sub24[0x370 - 0x24]; /* +0x24 */
+        struct {
+            uint8_t  unk24[0x2B4 - 0x24];
+            float    tint2B4[2];    /* +0x2B4 */
+            float    fade2BC;       /* +0x2BC */
+            float    fade2C0;       /* +0x2C0 */
+            uint8_t  rgba2C4[4];    /* +0x2C4 */
+        };
+    };
 } A8cSlot;
 
 typedef struct A8cSlotOwner {

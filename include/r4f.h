@@ -21,14 +21,16 @@
 /* ------------------------------------------------------------ driver slot reset and stream file close (0x001A3A80, 0x001AD150) */
 typedef struct R4fStrFile {   /* streamed file: a std::string name, a handle and a lock */
     uint8_t  name00[0x1C];    /* +0x00 std::string */
-    uint8_t  unk1C[4];
+    uint32_t mode1C;          /* +0x1C open mode bits (2 read, 4 write, 8 async) */
     void    *h20;             /* +0x20 file handle (-1 when closed) */
-    uint8_t  unk24[0x2C - 0x24];
-    void    *lock2C;          /* +0x2C */
-    int32_t  open30;          /* +0x30 */
-    uint8_t  unk34[4];
-    int32_t  f38;             /* +0x38 */
-    uint8_t  unk3C[0x50 - 0x3C];
+    uint32_t size24;          /* +0x24 file size */
+    uint32_t cap28;           /* +0x28 size rounded up to 0x800 */
+    void    *lock2C;          /* +0x2C read buffer */
+    int32_t  open30;          /* +0x30 read finished */
+    int32_t  err34;           /* +0x34 error code */
+    int32_t  f38;             /* +0x38 bytes read */
+    uint8_t  ov3C[0x10];      /* +0x3C OVERLAPPED */
+    void    *event4C;         /* +0x4C OVERLAPPED.hEvent (the file itself for the completion routine) */
 } R4fStrFile;
 typedef struct R4fSlot {      /* driver slot, 0xB4 bytes (0x0040E604 table) */
     int32_t  id00;            /* +0x00 */
@@ -346,14 +348,16 @@ void   r4f_DrvStartWait(int snd, int i);     /* 0x001AC370 */
 /* ------------------------------------------------------------ driver slot reset and stream file close (0x001A3A80, 0x001AD150) */
 typedef struct R4fStrFile {   /* streamed file: a std::string name, a handle and a lock */
     uint8_t  name00[0x1C];    /* +0x00 std::string */
-    uint8_t  unk1C[4];
+    uint32_t mode1C;          /* +0x1C open mode bits (2 read, 4 write, 8 async) */
     void    *h20;             /* +0x20 file handle (-1 when closed) */
-    uint8_t  unk24[0x2C - 0x24];
-    void    *lock2C;          /* +0x2C */
-    int32_t  open30;          /* +0x30 */
-    uint8_t  unk34[4];
-    int32_t  f38;             /* +0x38 */
-    uint8_t  unk3C[0x50 - 0x3C];
+    uint32_t size24;          /* +0x24 file size */
+    uint32_t cap28;           /* +0x28 size rounded up to 0x800 */
+    void    *lock2C;          /* +0x2C read buffer */
+    int32_t  open30;          /* +0x30 read finished */
+    int32_t  err34;           /* +0x34 error code */
+    int32_t  f38;             /* +0x38 bytes read */
+    uint8_t  ov3C[0x10];      /* +0x3C OVERLAPPED */
+    void    *event4C;         /* +0x4C OVERLAPPED.hEvent (the file itself for the completion routine) */
 } R4fStrFile;
 typedef struct R4fSlot {      /* driver slot, 0xB4 bytes (0x0040E604 table) */
     int32_t  id00;            /* +0x00 */

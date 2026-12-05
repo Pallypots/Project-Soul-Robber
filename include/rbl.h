@@ -147,10 +147,10 @@ typedef struct RblSlot44 {
     int16_t  s0C;              /* +0x0C */
     uint8_t  unk0E[2];
     float    f10;              /* +0x10 */
-    uint8_t  unk14[4];
+    int32_t  mark14;           /* +0x14 non-zero: show the health mark */
     float    v18[3];           /* +0x18 */
     float    v24[4];           /* +0x24 */
-    int32_t  i34;              /* +0x34 */
+    struct RblJoint *joint34;  /* +0x34 part 3 of the body */
     float    v38[3];           /* +0x38 */
 } RblSlot44;
 extern RblSlot44 r3c_slots3FE1C8[4];    /* 0x003FE1C8 */

@@ -71,3 +71,4 @@ va,name,state,source,obj,waivers,notes
 0x0008ac30,a8c_EventRestore,Structurally compared,src/game/a8c_3.c,build/obj_a8c/a8c_3.obj,,
 0x0008afd0,a8c_EventActivate,Structurally compared,src/game/a8c_3.c,build/obj_a8c/a8c_3.obj,,
 0x000865f0,a8c_PickDemoSlots,Structurally compared,src/game/a8c_4.c,build/obj_a8c/a8c_4.obj,,"regargs: t=EDI. Fill the three demo character slots from the pair table: slot 0 is 10 when kind 6, kind 7 or pair (4, 7) is present; each other slot takes the first unused character a kind-2 or kind-4 pair names. Volatile start keeps the compare with 3; pointer loop keeps the unbiased pair access."
+0x00084910,a8c_SlotsColour,Structurally compared,src/game/a8c_5.c,build/obj_a8c/a8c_5.obj,,For every slot: hidden ones get fade 1/0, the others tint vector (0, 255, x, y) and colour bytes r, g, b, a (_ftol2 via double casts).

@@ -11,7 +11,7 @@ void rbl_SlotsReset181870(void)
         RblSlot44 *s = &r3c_slots3FE1C8[i];
         s->obj00 = 0;
         s->act04 = 0;
-        s->i34 = 0;
+        s->joint34 = 0;
         s->i08 = 0;
         s->s0C = 0;
         s->f10 = 0.0f;
