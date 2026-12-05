@@ -737,4 +737,24 @@ void r1d_CamGroupInit(int i, R1dCamGrp *g);
 void *r1d_PageArrowUp(void *a, int b, int c, void *d, void *e, R1dPage *p);
 void *r1d_PageArrowDown(void *a, int b, int c, void *d, void *e, R1dPage *p);
 
+/* ------------------------------------------------------------ effect part loader (0x00035E30) */
+/* Effect part record of an .efp file (0x90 bytes, copied whole into the group). */
+typedef struct R1dFxPart {
+    uint8_t  u00[0x0C];
+    struct R1dFxPart *self0C;   /* +0x0C */
+    uint8_t  u10[0x10];
+    void    *p20;               /* +0x20 points at +0x30 */
+    uint8_t  u24[0x0C];
+    uint8_t  data30[0x34];      /* +0x30 */
+    uint32_t flags64;           /* +0x64 */
+    uint8_t  u68[0x90 - 0x68];
+} R1dFxPart;
+typedef struct R1dFxFile { uint8_t u00[4]; uint32_t kind04; uint32_t count08; uint8_t u0C[4]; R1dFxPart part10[1]; } R1dFxFile;
+/* Effect group header (0x18 bytes): bank, set, entry list. */
+typedef struct R1dFxGroup { int32_t bank00; int32_t set04; uint8_t list08[0x10]; } R1dFxGroup;
+typedef struct R1dFxOwner { uint8_t u000[0x130]; R1dFxGroup *grp130; } R1dFxOwner;
+int   m1_FxPartPath034110(int mode, char *buf, int kind, int sub, int part); /* 0x00034110 */
+R1dFxFile *r1e_FileLoadHigh(const char *path, int a, int b);              /* 0x000536A0 */
+void  a5b_HeapOp47640(void *p);                                             /* 0x00053880 free */
+int   r1d_FxPartLoad(R1dFxOwner *o, int bank, int set, int part);           /* 0x00035E30 */
 #endif

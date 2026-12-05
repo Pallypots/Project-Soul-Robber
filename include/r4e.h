@@ -154,8 +154,14 @@ typedef struct R4eScene {     /* 0x00403950, 0xAC0 bytes, cleared by 0x0019FCF0 
     int32_t  stage20;         /* +0x20 (0x00403970) index into r4e_stageTab337518 */
     int32_t  b24;             /* +0x24 */
     int32_t  mode28;          /* +0x28 (0x00403978) */
-    int32_t  c2C, d30, e34;   /* +0x2C */
-    uint8_t  unk38[0xAC0 - 0x38];
+    int32_t  c2C, d30, e34;   /* +0x2C; e34 (0x00403984) 1 = load the per-video-mode shock table */
+    void    *stage38;         /* +0x38 (0x00403988) stage motion table */
+    void    *shock3C;         /* +0x3C (0x0040398C) shock table */
+    uint8_t  blk40[0x9A8 - 0x40];   /* +0x40 (0x00403990) block set up by 0x75F00 */
+    uint8_t  msgTbl9A8[0x20]; /* +0x9A8 (0x004042F8) message table, also the shake block */
+    void    *msg9C8;          /* +0x9C8 (0x00404318) message bank */
+    uint8_t  unk9CC[0xA00 - 0x9CC];
+    uint8_t  fadeSave[2][0x60];     /* +0xA00 (0x00404350) saved fade configs */
 } R4eScene;
 typedef struct R4eStageEnt { int32_t fx00; uint8_t unk04[0x10]; } R4eStageEnt;   /* 0x00337518, 0x14 bytes */
 extern R4eScene    r4e_scene403950;
@@ -416,4 +422,23 @@ void   sub_000325A0(int a);
 void   r4e_FadeInJob(int *job);          /* 0x0019C6F0 */
 void   r4e_ShakeFadeJob(int *job);       /* 0x001A1280 */
 
+/* ------------------------------------------------------------ movie scene init (0x001A0320) */
+/* Fade config: the first 0x60 bytes of a 0xF0-byte session slot (0x003DE690 x2). */
+typedef struct R4eFadeCfg { uint8_t unk00[0x20]; uint8_t rgba[4]; float level24; uint8_t unk28[0x60 - 0x28]; } R4eFadeCfg;
+typedef struct R4eFadeSlot { R4eFadeCfg cfg; uint8_t unk60[0xF0 - 0x60]; } R4eFadeSlot;
+extern R4eFadeSlot r4e_fadeSlots3DE690[2];        /* 0x003DE690 */
+extern const char *const r4e_langSfx337724[];     /* 0x00337724 "", "", "_u", "_b", "_f", "_g" */
+extern const char r4e_fmtMsg27B3F4[];             /* "host0:data/movie/message/mv%02x%s.bms" */
+extern const char r4e_fmtMvst27B3D4[];            /* "host0:data/movie/mvst%02x%s.mtb" */
+extern const char r4e_fmtMvsh27B3B4[];            /* "host0:data/movie/mvsh%02x%s.mtb" */
+typedef struct R4eMsgReq { int32_t id00; char name04[0xFC]; } R4eMsgReq;
+void  r4_Heap2Init(void);                         /* 0x001BB6E0 */
+void  sub_0003FAB0(void *tbl, void *blk);
+void  r1b_ApplyLayout(void *tbl, int k);          /* 0x00018620 */
+void  m1_ShkLoadAll1A00C0(void);                  /* 0x001A00C0 */
+void  sub_0004F580(R4eMsgReq *r, int k);
+void *sub_0004F6F0(void);
+int   a6b_Printf3(char *buf, int size, const char *fmt, ...);
+void  sub_0003FC10(void *t);
+void  r4e_MovieSceneInit(void);                   /* 0x001A0320 */
 #endif

@@ -299,4 +299,13 @@ R2bTimed *r2b_TrackFind(R2bTracks *o, int idx, uint32_t pos, uint32_t base); /* 
 int  r2b_Wrap10(int v);                                       /* 0x000E0CD0 */
 int  r2b_Wrap25(int v);                                       /* 0x000E0D30 */
 void r2b_PlayHint(int b);                                     /* 0x000E0E40 */
+/* Table file header ("MBTL", version 1, kind at +0x0E) and the table set filled by 0xE0940. */
+typedef struct R2bTblHdr { uint32_t magic00; int32_t ver04; uint8_t unk08[6]; uint16_t kind0E; } R2bTblHdr;
+typedef struct R2bTblSet {
+    uint8_t    unk000[0xAC];
+    R2bTblHdr *k0[4];               /* +0x0AC kinds 0..3 */
+    R2bTblHdr *grid[8][16];         /* +0x0BC kind 4, [a][b] */
+    R2bTblHdr *k5[3];               /* +0x2BC kinds 5..7 */
+} R2bTblSet;
+int  r2b_LoadTable(R2bTblSet *o, int kind, int a, int b, int c); /* 0x000E0940 */
 #endif

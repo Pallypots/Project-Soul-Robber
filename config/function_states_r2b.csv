@@ -86,3 +86,4 @@ va,name,state,source,obj,waivers,notes
 0x000e0e40,r2b_PlayHint,Structurally compared,src/game/r2b_6.c,build/obj_r2b/r2b_6.obj,data:fconst:-1.0;data:fconst:20.0;imm:0x41a00000;imm:0xbf800000,float arguments 20.0 and -1.0 loaded from .rdata by modern cl instead of pushed as immediates
 0x0011ee30,r2b_PickTargetB,Structurally compared,src/game/r2b_9.c,build/obj_r2b/r2b_9.obj,,regargs: c=EAX ctx=ECX; self on stack; size 0x46 per size_overrides
 0x000e2d60,r2b_CueStep,Structurally compared,src/game/r2b_10.c,build/obj_r2b/r2b_10.obj,,"Cue track step: find the cue at pos on track 4; unless busy drop a finished message, on a new cue pick its voice, play its hint and start its message group; with captions show the cue caption, with no cue reopen the box on the current voice; refresh the box; return the cue. ESI set and EAX pos written as ordinary parameters."
+0x000e0940,r2b_LoadTable,Structurally compared,src/game/r2b_gs1.c,build/obj_r2b/r2b_gs1.obj,,MBTL table loader (/GS)

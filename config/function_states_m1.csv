@@ -1454,3 +1454,4 @@ va,name,state,source,obj,waivers,notes
 0x000e8690,m1_LoadBarE8690,Structurally compared,src/game/m1_479.c,build/obj_m1/m1_479.obj,jcc:s/ns,unsigned-to-double conversion: modern cl tests the sign after fild (js/jns) where the original tests before it (jge); same result; fractions computed in double like the original (no float rounding between steps)
 0x000450f0,m1_PickMenu0450F0,Structurally compared,src/game/m1_480.c,build/obj_m1/m1_480.obj,,sibling of 0x459E0 (m1_340.c); fade via (uint8_t)(int32_t) gives _ftol
 0x00073c80,m1_PageView073C80,Structurally compared,src/game/m1_481.c,build/obj_m1/m1_481.obj,,r6d viewer globals kept separate; fall-through setup cases; (uint8_t)(int32_t) fades give _ftol
+0x000aacc0,m1_Actor0SeqAACC0,Structurally compared,src/game/m1_482.c,build/obj_m1/m1_482.obj,,actor 0 entrance sequence (new m1_seq.h)

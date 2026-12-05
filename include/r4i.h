@@ -243,7 +243,21 @@ extern int32_t r4i_rs1E243C;                        /* 0x001E243C render-state s
 int  r4i_DrawWorldModel(R4fDrawObj *o);             /* 0x001A2EB0 */
 
 /* ------------------------------------------------------------ sound driver init (0x001AC680) */
-typedef struct R4iRec3C { int32_t f00; int32_t f04; int32_t f08; uint8_t unk0C[0x3C - 0x0C]; } R4iRec3C;
+/* Music cue record (one per music track): sound id, engine, track id, length, loop
+   and active flags, and up to four (arg, value) parts. */
+typedef struct R4iCuePart { int32_t arg; int32_t val; } R4iCuePart;
+typedef struct R4iRec3C {
+    int32_t  f00;              /* +0x00 sound index within its bank */
+    int32_t  f04;              /* +0x04 engine index */
+    int32_t  f08;              /* +0x08 track id */
+    int32_t  len0C;            /* +0x0C length in seconds */
+    uint8_t  loop10;           /* +0x10 */
+    uint8_t  unk11[3];
+    int32_t  count14;          /* +0x14 parts */
+    uint8_t  active18;         /* +0x18 */
+    uint8_t  unk19[3];
+    R4iCuePart part1C[4];      /* +0x1C */
+} R4iRec3C;
 typedef struct R4iRec18 { int32_t f00; uint8_t unk04[0x18 - 0x04]; } R4iRec18;
 typedef struct R4iDevDesc { int32_t f00, f04, f08, f0C, f10; } R4iDevDesc;       /* 20 bytes */
 typedef struct R4iDrvStat { uint16_t state00; uint16_t w02; int32_t f04; uint8_t unk08[0x28 - 0x08]; } R4iDrvStat;
@@ -275,4 +289,9 @@ void  OOG_STDCALL sub_0020578E(const char *path, R4iBankDesc *d, int a, int b);
 void  r4i_SoundInit(void);                                                  /* 0x001AC680 */
 
 
+/* ------------------------------------------------------------ music cue setup (0x001AC9C0) */
+extern int32_t r4i_drvMode40E348;        /* 0x0040E348 sound bank 0/1/2 */
+int  sub_00199810(void);                 /* returns 0x00402764 (driver busy) */
+void sub_001AC3E0(int snd, int part, int a, int track);
+void r4i_CueSet(int snd, int track, int part, int count, int arg, int time, int loop); /* 0x001AC9C0 */
 #endif
