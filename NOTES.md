@@ -177,7 +177,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 0xCCD60 m1_PadKeyCCD60 PASS
 0xB4010 sequencer variant: hard (two 0xA4410 calls with 1/0; cl merges them)
 0x39660 m1_FadeColour39660 PASS (quad table declared as 2 x 0x1450 array)
-0x79910 record copy by id: hard (cl merges the direct-slot call with the final call)
+0x79910 record copy by id: hard (merge fixed with alias symbol, but cl folds `lea;shl 2` into scaled [eax*4+tbl] addressing; draft in scratchpad)
 0xA4B80 m1_ResetAllA4B80 PASS
 0xA3780 m1_LookupKeyA3780 PASS* (stride waiver)
 0xEB3A0 give/anim: hard (cl merges the two 0xD0200 call sites)
