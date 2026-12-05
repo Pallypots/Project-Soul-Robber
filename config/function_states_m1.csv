@@ -1477,3 +1477,4 @@ va,name,state,source,obj,waivers,notes
 0x000e8110,m1_GaugeDraw0E8110,Structurally compared,src/game/m1_495.c,build/obj_m1/m1_495.obj,,regargs: dl=EAX; three-sprite gauge draw
 0x000e99a0,m1_HudDraw0E99A0,Structurally compared,src/game/m1_495.c,build/obj_m1/m1_495.obj,,HUD draw chain in state 10000
 0x000e7eb0,m1_CaptionDraw0E7EB0,Structurally compared,src/game/m1_495.c,build/obj_m1/m1_495.obj,,regargs: dl=EAX; caption sprite growing as it fades in
+0x000a51c0,m1_ActorsSpawnA51C0,Structurally compared,src/game/m1_502.c,build/obj_m1/m1_502.obj,,spawn pooled objects for active script actors and compute their world boxes

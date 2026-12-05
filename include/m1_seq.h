@@ -28,7 +28,8 @@ typedef struct M1Actor260 {
     float   angle54;           /* +0x054 */
     uint8_t unk058[8];
     float   v60[4];            /* +0x060 */
-    uint8_t unk070[0x90 - 0x70];
+    float   v70[4];            /* +0x070 position */
+    float   v80[4];            /* +0x080 rotation */
     float   spin90;            /* +0x090 */
     uint8_t unk094[4];
     float   t98;               /* +0x098 */
@@ -38,8 +39,11 @@ typedef struct M1Actor260 {
     uint8_t unk0D4[4];
     void   *modelD8;           /* +0x0D8 */
     uint8_t unk0DC[0x120 - 0xDC];
-    int32_t id120;             /* +0x120 */
-    uint8_t unk124[0x260 - 0x124];
+    union { int32_t id120; struct M1Pool150 *obj120; }; /* +0x120 handle, or the spawned pool object */
+    uint8_t unk124[0x15C - 0x124];
+    float   box15C[8][4];      /* +0x15C local box corners */
+    float   box1DC[8][4];      /* +0x1DC world box corners */
+    int32_t i25C;              /* +0x25C */
 } M1Actor260;
 extern M1Actor260 m1_actors4242C0[32];  /* 0x004242C0 */
 

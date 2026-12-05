@@ -1,0 +1,22 @@
+/* 0x150-byte pooled scene objects (pools at 0x3ED52C / 0x3ED530). Names inferred. */
+#pragma once
+#include <stdint.h>
+
+typedef struct M1PoolAnim { uint8_t unk00[8]; int32_t i08; } M1PoolAnim;
+typedef struct M1PoolRig { uint8_t unk00[0xBC]; int32_t *partsBC; } M1PoolRig;
+typedef struct M1Pool150 {
+    uint32_t    flags00;
+    int32_t     kind04;               /* +0x004 */
+    int32_t     sub08;                /* +0x008 */
+    uint32_t    flags0C;              /* +0x00C bit 0 = in use */
+    int32_t     i10;                  /* +0x010 */
+    uint8_t     unk14[0x20 - 0x14];
+    M1PoolRig  *rig20;                /* +0x020 */
+    uint8_t     unk24[0x30 - 0x24];
+    M1PoolAnim *anim30;               /* +0x030 */
+    uint8_t     unk34[0x50 - 0x34];
+    float       rot50[4];             /* +0x050 */
+    float       pos60[4];             /* +0x060 */
+    uint8_t     unk70[0x14C - 0x70];
+    int32_t     i14C;                 /* +0x14C */
+} M1Pool150;

@@ -1705,3 +1705,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1A3EC0 atan2f: hard (inline fpatan; modern cl calls __CIatan2). 0x1ACE80: C++ EH destructor (fs:[0] frame, 0x1C885F delete) - skip. 0x1AB4E0: hard (inline x87 log10 fyl2x).
 - Hard (earlier this session, not yet listed): 0x1B2C80, 0x1B2B20 (GS 64-bit register args), 0x166A00, 0x1720B0 (/GS multi-return), 0x1B9950, 0xBED10, 0x494D0, 0x1A3D60. 0x174D10 (/GS multi-return).
 - Batch 9 PASS: 0xC0BF0 (m1_499; (uint8_t) casts stop cl merging bit tests into one mask), 0xC7DC0 (m1_500), 0x5C000 (m1_501; goto shares the default printf), 0x173FE0 (r3c_4), 0x31430 (r1c_9; LZ branch last), 0xE8110/0xE99A0/0xE7EB0 (m1_495; noinline keeps the gauge call). 0xE8080 was already r2_ApplyFades: always grep function_states before starting.
+- 0xB18D0: skip (default case reads uninitialised locals; hang loops). 
+- Batch 10 PASS: 0xA51C0 (m1_502; index loop stops cl biasing the actor pointer; M1Actor260 gained v70/v80/obj120/box15C/box1DC/i25C, new include/m1_pool150.h), 0x1730A0 (r3c_5; wake-spot yaw is data at 0x32B278, not a constant).
