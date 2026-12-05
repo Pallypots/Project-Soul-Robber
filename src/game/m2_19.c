@@ -63,3 +63,22 @@ int m2_TextHasPage76210(M2Text19 *t) {
     } while (c != 0);
     return 0;
 }
+
+/* 0x760C0: index of the next character after the one at s[i]: control codes
+   1-3, 5, 6 take one byte, 4 two, 7 two (four when its argument is 5), and
+   characters past the font two. regargs: s=ESI i=EAX */
+int m2_TextNext760C0(const uint8_t *s, int i) {
+    uint8_t c = s[i];
+    switch (c) {
+    case 1: case 2: case 3: case 5: case 6:
+        return i + 1;
+    case 4:
+        return i + 2;
+    case 7:
+        i++;
+        if (s[i] == 5) i += 2;
+        return i + 1;
+    }
+    if ((uint16_t)c < r6c_textFont->count8) return i + 1;
+    return i + 2;
+}

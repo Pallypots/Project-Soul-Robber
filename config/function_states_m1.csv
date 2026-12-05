@@ -1510,3 +1510,5 @@ va,name,state,source,obj,waivers,notes
 0x00049700,m1_SndPlayAt49700,Structurally compared,src/game/m1_287.c,build/obj_m1/m1_287.obj,,stack args (snd id c3 c4 pos mode range keep); 0x48B70 takes pos=EAX vol=EDI pan=EBX written as a plain call (the original puts vol in snd's own slot)
 0x000810f0,m1_LeafGrow0810F0,Structurally compared,src/game/m1_379.c,build/obj_m1/m1_379.obj,imm:0x4,regargs: it=EDX written as a parameter; multiply-by-constant: part*0x50 via lea*5/shl 4 in the original vs imul in modern cl; marked noinline so 0x811D0 keeps the call
 0x000cd660,m1_PadDispatch0CD660,Structurally compared,src/game/m1_508.c,build/obj_m1/m1_508.obj,,button binding masks 0x41CD00 table; shared tail via goto; regarg call CD300(EAX)
+0x000fd5f0,m1_HelperRangeFD5F0,Structurally compared,src/game/m1_509.c,build/obj_m1/m1_509.obj,,tail calls FC6F0 (EAX=k); '0 >= cool' gives b/ae
+0x00119b20,m1_EnemyTick119B20,Structurally compared,src/game/m1_510.c,build/obj_m1/m1_510.obj,,volatile flag copy keeps the 0x10/0x100 tests apart (m1_Summon1199C0 precedent); regarg calls 114E90(ESI) 115440(EAX)

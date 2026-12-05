@@ -109,7 +109,11 @@ typedef struct AbcPlayer {
     uint8_t  unkD4C[0xD64 - 0xD4C];
     int32_t  maxHealth;     /* +0xD64 */
     int32_t  health;        /* +0xD68 */
-    uint8_t  unkD6C[0xFD8 - 0xD6C];
+    uint8_t  unkD6C[0xEFC - 0xD6C];
+    void    *actEFC;        /* +0xEFC current action */
+    uint8_t  unkF00[0xFA4 - 0xF00];
+    int32_t  iFA4;          /* +0xFA4 */
+    uint8_t  unkFA8[0xFD8 - 0xFA8];
     struct AbcModel *modelFD8; /* +0xFD8 Jack's model */
 } AbcPlayer;
 

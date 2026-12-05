@@ -63,3 +63,4 @@ va,name,state,source,obj,waivers,notes
 0x000bc840,abc_ZoneUpdate,Structurally compared,src/game/abc_4.c,build/obj_abc/abc_4.obj,jcc:be/a,stack arg (o); unsigned count zero guard emitted as jbe by the original and folded into the loop test by modern cl; 0x0041FFF8/FFFC/FFD8/FFE0 are abc_player fields +0x138/+0x13C/+0x118/+0x120; float to int through _ftol2; abc_UpdateNonzeroFlag marked noinline
 0x000bd770,abc_StateLand,Structurally compared,src/game/abc_4.c,build/obj_abc/abc_4.obj,,regarg p=ESI; jump table steps 0,1,8,9
 0x000bcfc0,abc_ZoneGather,Structurally compared,src/game/abc_4.c,build/obj_abc/abc_4.obj,,typed AbcZoneEnt/AbcScene; AbcModel.pos60 union
+0x000c3ef0,abc_StateScript,Structurally compared,src/game/abc_5.c,build/obj_abc/abc_5.obj,,jump table steps 0,1,2,8,9,16,17,18; volatile r keeps both range tests (0x19A7E0 precedent); regarg calls C2AA0(EAX,ECX) C03E0(ESI)
