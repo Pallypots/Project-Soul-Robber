@@ -12,7 +12,32 @@ typedef struct M1Seq {
 /* 32-entry 0x260 table at 0x004242C0 (actors driven by the scripts). */
 typedef struct M1Actor260 {
     union { int32_t flags00; int8_t flagsB00; }; /* +0x000 bit 7 of byte 0 = active */
-    uint8_t unk004[0x120 - 4];
+    int32_t kind04;            /* +0x004 */
+    float   f08, f0C;          /* +0x008 */
+    float   f10;               /* +0x010 scale/alpha */
+    float   f14;               /* +0x014 */
+    uint8_t unk018[0x20 - 0x18];
+    int32_t state20;           /* +0x020 */
+    uint8_t unk024[8];
+    float   f2C;               /* +0x02C */
+    uint8_t unk030[4];
+    float   f34;               /* +0x034 floor height */
+    uint8_t unk038[8];
+    float   v40[4];            /* +0x040 */
+    uint8_t unk050[4];
+    float   angle54;           /* +0x054 */
+    uint8_t unk058[8];
+    float   v60[4];            /* +0x060 */
+    uint8_t unk070[0x90 - 0x70];
+    float   spin90;            /* +0x090 */
+    uint8_t unk094[4];
+    float   t98;               /* +0x098 */
+    float   f9C;               /* +0x09C */
+    uint8_t unk0A0[0xD0 - 0xA0];
+    int32_t bitD0;             /* +0x0D0 story bit set when collected */
+    uint8_t unk0D4[4];
+    void   *modelD8;           /* +0x0D8 */
+    uint8_t unk0DC[0x120 - 0xDC];
     int32_t id120;             /* +0x120 */
     uint8_t unk124[0x260 - 0x124];
 } M1Actor260;

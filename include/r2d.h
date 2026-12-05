@@ -153,7 +153,7 @@ typedef struct R2dStage {
     uint8_t  unk774[0x794 - 0x774];
     float    f794;             /* +0x794 */
     float    f798;             /* +0x798 */
-    float    fogTo79C[5];      /* +0x79C fade target for the context fog values */
+    union { float fogTo79C[5]; int32_t v79C[5]; }; /* +0x79C fade target for the context fog values (raw words when restored) */
     float    f7B0;             /* +0x7B0 */
     uint8_t  unk7B4[0x850 - 0x7B4];
     int32_t  v850[5];          /* +0x850 */

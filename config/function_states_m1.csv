@@ -1455,3 +1455,9 @@ va,name,state,source,obj,waivers,notes
 0x000450f0,m1_PickMenu0450F0,Structurally compared,src/game/m1_480.c,build/obj_m1/m1_480.obj,,sibling of 0x459E0 (m1_340.c); fade via (uint8_t)(int32_t) gives _ftol
 0x00073c80,m1_PageView073C80,Structurally compared,src/game/m1_481.c,build/obj_m1/m1_481.obj,,r6d viewer globals kept separate; fall-through setup cases; (uint8_t)(int32_t) fades give _ftol
 0x000aacc0,m1_Actor0SeqAACC0,Structurally compared,src/game/m1_482.c,build/obj_m1/m1_482.obj,,actor 0 entrance sequence (new m1_seq.h)
+0x000bcca0,m1_JackInit0BCCA0,Structurally compared,src/game/m1_483.c,build/obj_m1/m1_483.obj,,Jack init: camera limit setup and node scan
+0x000a5d90,m1_PickupStepA5D90,Structurally compared,src/game/m1_484.c,build/obj_m1/m1_484.obj,,pickup object step (spin/bob, collect)
+0x000a5b10,m1_DropStepA5B10,Structurally compared,src/game/m1_485.c,build/obj_m1/m1_485.obj,,dropped item step (fall, settle)
+0x0009ea70,m1_LiftStep09EA70,Structurally compared,src/game/m1_486.c,build/obj_m1/m1_486.obj,,lift/platform movement step
+0x000f66e0,m1_FallerStep0F66E0,Structurally compared,src/game/m1_487.c,build/obj_m1/m1_487.obj,,falling object step with collision probe
+0x001b6310,m1_NodesTint1B6310,Structurally compared,src/game/m1_488.c,build/obj_m1/m1_488.obj,,node manager colour tint

@@ -11,7 +11,10 @@ typedef struct R2Part { uint8_t unk00[8]; int32_t i08; } R2Part;      /* +0x08 a
 struct R2Actor {
     uint8_t  unk000[0x30];
     R2Part  *part30;           /* +0x030 */
-    uint8_t  unk034[0x60 - 0x34];
+    uint8_t  unk034[0x50 - 0x34];
+    float    f50;              /* +0x050 swing angle */
+    float    f54;              /* +0x054 hop angle */
+    uint8_t  unk058[0x60 - 0x58];
     float    pos60[4];         /* +0x060 */
     uint8_t  unk070[0x8C - 0x70];
     R2Actor *link8C;           /* +0x08C */
@@ -20,6 +23,8 @@ struct R2Actor {
     float    fB0;              /* +0x0B0 */
     uint8_t  unk0B4[0xBC - 0xB4];
     uint16_t wBC;              /* +0x0BC */
+    uint8_t  unk0BE[0x128 - 0xBE];
+    uint8_t  flags128;         /* +0x128 */
 };
 
 /* Component of kind 5 (fields used by the wrappers below). */
@@ -422,4 +427,27 @@ void r2_TrioReleaseEffects(void);                             /* 0x000F7100 */
 void r2_TrioReset(void);                                      /* 0x000F8B40 */
 int  r2_PlayerInFrontA(R2Body *obj, R2Actor *self);           /* 0x001154D0 obj=EAX */
 int  r2_PlayerInFrontB(R2Body *obj, R2Actor *self);           /* 0x0012E630 obj=EAX */
+/* ------------------------------------------------------------ swing component (0x00109740) */
+typedef struct R2Swing {
+    uint8_t  unk000[0x54];
+    float    f54;              /* +0x054 */
+    uint8_t  unk058[0x68 - 0x58];
+    float    t68;              /* +0x068 time in the swing */
+    uint8_t  unk06C[0x94 - 0x6C];
+    void    *h94;              /* +0x094 effect chain */
+    int32_t  eff98;            /* +0x098 sound effect */
+    uint8_t  unk09C[0xA8 - 0x9C];
+    int32_t  state0A8;         /* +0x0A8 */
+    uint8_t  unk0AC[0xB4 - 0xAC];
+    float    fB4, fB8, fBC, fC0, fC4; /* +0x0B4 */
+    float    fC8;              /* +0x0C8 */
+    float    rateCC;           /* +0x0CC angular rate */
+    float    fD0;              /* +0x0D0 */
+    uint8_t  unk0D4[0xF8 - 0xD4];
+    union { float periodF8; int32_t countF8; }; /* +0x0F8 swing period, or hit count (0x10BD80) */
+} R2Swing;
+void *r2c_PushEffect(R2Actor *a, int k);                      /* 0x00109050 */
+void  aab_Free33A40(void *h);                                 /* 0x00033A40 */
+void  r2_SwingStep(R2Actor *a, R2Swing *s);                   /* 0x00109740 */
+void  r2_HopStep(R2Actor *a, R2Swing *s);                     /* 0x0010BD80 */
 #endif
