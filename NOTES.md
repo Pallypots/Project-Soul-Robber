@@ -1789,3 +1789,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r2c_9: PASS 0x105D80 boss body set-up (regargs o=ESI).
 - 0xAA0B0 skip: GS packet builder, 64-bit shld colour packing (hard class).
 - m1_565: PASS 0x136950 rise sequence (volatile n keeps 1..4 signed range test).
+- m1_566: PASS 0x131E40 rise sequence variant (clone of m1_565).
