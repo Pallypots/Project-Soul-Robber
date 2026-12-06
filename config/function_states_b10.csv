@@ -65,3 +65,4 @@ va,name,state,source,obj,waivers,notes
 0x0012d2a0,b10_InRangeU,Structurally compared,src/game/b10_4.c,build/obj_b10/b10_4.obj,jcc:be/a,second unsigned bound selected 1/0 with cmp;sbb;inc by modern cl instead of ja branch
 0x0012d660,b10_Size1C8,Structurally compared,src/game/b10_4.c,build/obj_b10/b10_4.obj,,
 0x00105a10,b10_ScrSeq105A10,Structurally compared,src/game/b10_5.c,build/obj_b10/b10_5.obj,,Screen sequence step: place/aim and register the object, wait for the game flag, run the screen helpers, or the timed intro (rumbles, fade colour, finish at 7.7). cvttss2si via _mm_cvtt_ss2si.
+0x00109c00,b10_Spin109C00,Structurally compared,src/game/b10_6.c,build/obj_b10/b10_6.obj,,state 0 starts a random 1.4-2.9 s spin, state 1 rocks the pawn angle toward +-pi then eases in, exits to mode 0x19/0x1A (0x108B80, regargs o=ESI mode=EDI; alias r2e_Part5Event keeps the two calls apart); x*2 via _mm_mul_ss keeps the 2.0 multiply
