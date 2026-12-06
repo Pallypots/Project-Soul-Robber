@@ -1636,3 +1636,4 @@ va,name,state,source,obj,waivers,notes
 0x000727e0,m1_FadeDraw727E0,Structurally compared,src/game/m1_596.c,build/obj_m1/m1_596.obj,jcc:s/ns,"screen wipe step and draw; clamp-below-zero tested with cmp/jge against a zero register by old cl and test/jns by modern cl (precedent m1_ItemRoll298C0, m1_LoadBarE8690)"
 0x00090580,m1_PartnerSpin90580,Structurally compared,src/game/m1_597.c,build/obj_m1/m1_597.obj,,spinning partner on a path
 0x000c7e70,m1_SwirlStepC7E70,Structurally compared,src/game/m1_599.c,build/obj_m1/m1_599.obj,,swirl effect around the player
+0x0007fdc0,sub_0007FDC0,Structurally compared,src/game/m1_600.c,build/obj_m1/m1_600.obj,,sphere against triangle contact

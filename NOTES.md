@@ -1878,3 +1878,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x154600 skip: first swooping enemy states, twin of 0x165660 (same 3-way early exit 0x147270 x3 -> 0x147580 placed inline).
 - 0x98A50 skip: partner sequence with hang loops and cross-jumped compare tails (cmp edi,8; jmp into the 0x14 test).
 - 0x1BA990 skip: shrink-wrap (ebx/ebp pushed after the +0xC0 early-out).
+- 0x253D0 skip: life gauge timing with the old x87 unsigned-to-float fix-up (fild; jge; fadd 2^32) in every case.
+- 0xA6C80 park: hopping actor, all passes but the shared vanish block (0xA9930) which cl sinks to the end; WIP scratchpad m1_600_wip.c. Size override 0x540 added (0xA71F0 is its own function).
