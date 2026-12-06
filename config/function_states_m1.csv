@@ -1696,3 +1696,4 @@ va,name,state,source,obj,waivers,notes
 0x00176a10,m1_FoeTurn176A10,Structurally compared,src/game/m1_646.c,build/obj_m1/m1_646.obj,,enemy turn and lunge decision; goto step/check for shared tails; 0x176970 regargs o=ESI
 0x000f8d40,m1_TrioMove0F8D40,Structurally compared,src/game/m1_647.c,build/obj_m1/m1_647.obj,,trio boss turn toward others; regargs o=EAX
 0x00100120,m1_PlIdleB100120,Structurally compared,src/game/m1_648.c,build/obj_m1/m1_648.obj,,helper idle reaction pick; per-branch 0x100020 aliases; goto mid shared load; volatile five
+0x000f59f0,m1_BossInitF59F0,Structurally compared,src/game/m1_649.c,build/obj_m1/m1_649.obj,,boss body setup; regargs o=ESI
