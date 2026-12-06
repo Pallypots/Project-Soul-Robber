@@ -1824,3 +1824,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x109C00 done (b10_6.c): alias splits the 0x19/0x1A calls; _mm_mul_ss for *2.
 - 0x150000 skip: not a function entry (shared tail chunk starting with mov [ebx],eax; regs set by the caller).
 - 0x11F640 done (m1_581.c): local initialised float[26][4] table reproduces the stack stores.
+- 0x140900 done (m1_582.c): non-flag branch first in step 2; shared leave tail via mode var.
