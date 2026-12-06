@@ -24,3 +24,4 @@ va,name,state,source,obj,waivers,notes
 0x000a49f0,r6g_RoomBgoLoad,Structurally compared,src/game/r6g_gs1.c,build/obj_r6g/r6g_gs1.obj,,regargs: first=ECX. Load shared-room background object packs (ids first..0xFC, at most 2) into the model pool under texture group 0x8000, skipping loaded ids and ids without a pack name.
 0x00063e00,r6g_MenuPage2Step,Structurally compared,src/game/r6g_16.c,build/obj_r6g/r6g_16.obj,,menu page 2 step: cursor over four items (stat 8+i), fades 0x10/0x20, image swap 0x30-0x33; size override 0x49C
 0x000642a0,r6g_MenuPage3Step,Structurally compared,src/game/r6g_16.c,build/obj_r6g/r6g_16.obj,,menu page 3 step: two items with no stat check; mask 0x6000; page 3 images; size override 0x434
+0x000639a0,r6g_MenuPage1Step,Structurally compared,src/game/r6g_16.c,build/obj_r6g/r6g_16.obj,,menu page 1 step: nine items, cursor skips items whose bit in 0x413428 is clear; mask 0x1FF; size override 0x454

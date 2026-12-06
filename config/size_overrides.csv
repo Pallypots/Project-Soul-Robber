@@ -22,3 +22,4 @@ va,size,reason
 0x000AE0A0,0x4CF,code ends at 0xAE56F (nop pad then its jump table at 0xAE570); inventory size 197 cuts at the first case
 0x00063E00,0x49C,ends with its two jump tables (0x64240 dword x10, 0x64268 byte x0x34); inventory size 82 stops at the dispatch
 0x000642A0,0x434,ends with its two jump tables (0x64678 dword x10, 0x646A0 byte x0x34); inventory size 82 stops at the dispatch
+0x000639A0,0x454,ends with its two jump tables (0x63D98 dword x10, 0x63DC0 byte x0x34); inventory size 82 stops at the dispatch
