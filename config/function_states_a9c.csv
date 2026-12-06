@@ -27,3 +27,4 @@ va,name,state,source,obj,waivers,notes
 0x0019E8B0,a9c_CtrlApplyFlag,Structurally compared,src/game/a9c_4.c,build/obj_a9c/a9c_4.obj,,record layouts Hypothesis
 0x00196AE0,a9c_FreeBlocks401828,Structurally compared,src/game/a9c_5.c,build/obj_a9c/a9c_5.obj,,record layouts Hypothesis
 0x0019a040,a9c_GroupBusy19A040,Structurally compared,src/game/a9c_7.c,build/obj_a9c/a9c_7.obj,,voice group busy test; volatile pointer keeps the inlined signed pointer range check, volatile g keeps the hang range test, switch gives dec/sub
+0x0019a6f0,a9c_VoiceUpdate19A6F0,Structurally compared,src/game/a9c_6.c,build/obj_a9c/a9c_6.obj,,voice slot update; volatile pointer keeps the inlined signed range test, volatile (k*3)<<3 link offset

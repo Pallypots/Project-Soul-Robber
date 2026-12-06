@@ -1917,3 +1917,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_612 PASS: 0xC4AB0 (alias sub_001ADBA0b on the else branch; was 'cl merges into a selected source').
 - m1_613 PASS: 0xD2C40, 0xD2CC0 (always-true null test on &p->chargeE04: 'int32_t *volatile c = &p->field; if (c) *c = n;'; alias sub_00171CD0b stops the hoist; volatile k = 10 keeps 'sub esi,10').
 - a9c_7 PASS: 0x19A040 (was 'always-true pointer range checks cl drops'). TRICK: int32_t *volatile sp = &arr[j].field; if ((intptr_t)sp >= (intptr_t)&arr[0].field && (intptr_t)sp < (intptr_t)&arr[N].field ...) keeps the original's inlined pointer bounds test. Retry 0x19A6F0 with it.
+- a9c_6 PASS: 0x19A6F0 (parked voice update; a9c_Slot38 gains linkC/f34 in a9c.h, includers rechecked 28/28).

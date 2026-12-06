@@ -42,7 +42,7 @@ typedef struct a9c_Obj {
 #define A9C_OWNER(w) ((w)->owner0)
 
 typedef struct a9c_Rec18 { int32_t f0, f4; uint8_t p8[0x10]; } a9c_Rec18;          /* 0x00400120 x26 */
-typedef struct a9c_Slot38 { int32_t f0, f4, f8; uint8_t pC[4]; int32_t f10, f14; uint8_t p18[0x20]; } a9c_Slot38; /* 0x00401D70 x45 */
+typedef struct a9c_Slot38 { int32_t f0, f4, f8; int32_t linkC; int32_t f10, f14; uint8_t p18[0x1C]; int32_t f34; } a9c_Slot38; /* 0x00401D70 x45; linkC indexes 0x003316A0 */
 typedef struct a9c_Link24 { int8_t b0; uint8_t p1[0x0F]; int8_t b10, b11; uint8_t p12[6]; } a9c_Link24; /* 0x003316A0 x11 */
 typedef struct a9c_Ent16 { int32_t f0; uint8_t p4[0x0C]; } a9c_Ent16;              /* 0x00330F30 x0x77 */
 
