@@ -1829,3 +1829,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x23020 skip: ucomiss+lahf (hard class).
 - 0x1BC320 skip for now: D3D draw setup with inlined render-state stores, register-arg D3D calls and unsigned->float fixups (long).
 - 0x1A8B60 done (m1_583.c, PASS* with 2 waivers: merged 16-bit zero stores; sub vs lea for the record base). R4ePad in include/r4e.h now has the full pad layout (state, sticks, edges, analog holds, plug flags); all 55 functions in r4e.h includers rechecked PASS.
+- 0x18FB70 park (WIP m1_584_wip.c in scratchpad): all calls/data match with three alias-split mode-2 exits; only blocker: the age/position exit shared by two tests is laid out last by cl (orig: inline after the age test). Tried goto label, if/else nesting, combined ||.
+- 0x40F00 skip: /GS digit drawer, inline variable-size memset plus segment byte stores (long).
+- 0x126EF0 skip: same force-block opening as 0x127470/0x126090 (shared 0x11 exit laid out first by the original).
+- 0xAEFA0 done (m1_584.c).
