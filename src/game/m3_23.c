@@ -1,14 +1,7 @@
 /* Area m3, file 23: float-equality tests and revisits. Names inferred. */
 #include <stdint.h>
 
-typedef struct M3W8_23 { uint32_t w[8]; } M3W8_23;
-typedef struct M3Lt23 {
-    uint32_t f0; uint8_t unk04[8]; int32_t iC; float f10; uint8_t unk14[0x10]; M3W8_23 cur24; uint8_t unk44[0x354];
-    float f398; uint8_t unk39C[0x1C]; float f3B8; uint32_t f3BC; float f3C0, f3C4, f3C8, f3CC; M3W8_23 prev3D0; M3W8_23 src3F0; float f410; float f414;
-} M3Lt23;
-typedef struct M3LtCmd23 {
-    uint8_t unk00[0x10]; M3W8_23 v10; int32_t i30; float f34, f38; M3Lt23 *lt3C; int32_t i40; uint32_t f44; float f48;
-} M3LtCmd23;
+#include "m3_light.h"
 void rbk_RigParams0D56C0(M3Lt23 *l, int a, int b, int c, int d, int e, int f, int g, int h);
 
 /* 0xD5B80: apply a light command: with no blend time set the light directly (0xD56C0), else remember the current and target values and the blend time; then apply the change flags (1/2 reset the main fade, 4 the second), the id and the enable bits. */
