@@ -20,3 +20,4 @@ va,size,reason
 0x00130FF0,0xDD,code ends at 0x1310CC (pad then its jump tables at 0x1310D0); inventory size 484 includes the next function 0x1310EC
 0x001861F0,0x72,code ends at 0x186262 (mov edi,edi pad then its jump table at 0x186264); inventory size 489 includes the next functions
 0x000AE0A0,0x4CF,code ends at 0xAE56F (nop pad then its jump table at 0xAE570); inventory size 197 cuts at the first case
+0x00063E00,0x49C,ends with its two jump tables (0x64240 dword x10, 0x64268 byte x0x34); inventory size 82 stops at the dispatch
