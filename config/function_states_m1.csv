@@ -1700,3 +1700,4 @@ va,name,state,source,obj,waivers,notes
 0x001067e0,m1_OrbitStep1067E0,Structurally compared,src/game/m1_650.c,build/obj_m1/m1_650.obj,,orbiting body step; three stage-mode calls; regargs o=ESI
 0x0010cb60,m1_DriftStep10CB60,Structurally compared,src/game/m1_651.c,build/obj_m1/m1_651.obj,,drifting body step; inlined add3; regargs o=EBX
 0x0011f0c0,m1_CamBox11F0C0,Structurally compared,src/game/m1_652.c,build/obj_m1/m1_652.obj,,camera box from bones 2 and 5; regargs a=EAX o=ESI
+0x0011a120,m1_FrontHit11A120,Structurally compared,src/game/m1_653.c,build/obj_m1/m1_653.obj,,front-hit check; uninitialised return kept; regargs o=EAX x=EDI

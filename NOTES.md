@@ -1981,3 +1981,8 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - skip 0x934B0: fragment (pops esi/frame it never set up; tail of a larger function).
 - 0x8C770 (packed node record loader): deferred; rotated loop with the header parse duplicated before and inside the loop, table call via 0x2E10E8 plus a per-type function pointer.
 - 0xA2630: skipped, ucomiss+lahf
+- 0x122C80: hard (cl moves the 0x11 tail to the end and splits the shared state-7/8 call)
+- 0x875E0: skip (x87 dot-product compare, three register args)
+- 0x1151A0: skip (x87 chain from 0x82D70 and a cross-branch tail jmp)
+- 0x113670: skip (ucomiss+lahf)
+- hard/skip list (so the candidate tool hides them): 0x1A5210 0x118DC0 0x166750 0x30720 0x934B0 0x8C770 0xA2630 0x875E0 0x1151A0 0x113670 0x11C030 0x081100 0x036860
