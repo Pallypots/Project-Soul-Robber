@@ -2009,3 +2009,17 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x8B560: hard (iterator list sort; arg slot reused as end iterator, cross-jumped compare chain)
 - 0x10F730: hard (42-case message handler like 0x10A420; hang loops inside cases, threaded tails)
 - 0x10AD90, 0xB9260: hard (walker step else-branch layout tried, draft m1_557_try.c; B9260 heavy cross-jumps)
+- 0x12B2D0 hard: switch case at 0x12B4E7 cross-jumps into another case's 0x11F480 call setup (jmp 0x12B491); skip.
+- 0xBDEA0 hard: switch case at 0xBE0AB cross-jumps into another case's comiss/jb tail (jmp 0xBE07B); skip.
+- 0xB74A0 hard: 0xB7619 pushes the 0xA2CC0 args then je 0xB75FB into the other branch's call (cross-jumped call); skip.
+- 0x03B000 hard: not a function entry, a loop body chunk of an outer function (uses the caller's frame, ends add esp 0x44); skip.
+- 0x020040 hard: not a function entry, the tail of an outer function (starts mid-call, add esp 0x48, pops 4 registers it never pushed); skip.
+- 0x0CCDD0 hard: inlined fabs via fcompi on an x87 return, and 0xCCED6 jumps into the case-1 inlined copy at 0xCCE92; skip.
+- 0x1B7C30 hard: GS packet builder with 64-bit shrd fields; skip.
+- 0x03A2A0 hard: GS packet builder (64-bit bitfield stores, redundant field writes); skip.
+- 0x1222C0 hard: sibling of 0x120FC0; everything matches except cl moves the shared step-0x11 call block (4 predecessors) to the end, orig keeps it inline after the 0x8000 test; tried goto/label/condition spellings. Rand 3/10 needs (-(int)(r&1) & -7) + 10.
+- 0x08A6D0 hard: list rebuild with loops entered mid-body (0x8A751 jne into 0x8A79B) and arg slots reused as locals; skip.
+- 0x052520 hard: 64-bit frame counter shrd + fild qword conversion, stack-reused vertex structs; skip.
+- 0x0B18D0 hard: uninitialised ebx/ebp for the default selector, wait loops on uninitialised locals, case at 0xB19F8 jumps into the 0xB1A26 case body; skip.
+- 0x1B0E20 hard: ucomiss + lahf/test ah,0x44 float compare (key-time wrap); skip.
+- 0x0BA0F0 hard: two nested switch tables with cross-jumped call tails (push 0x13; jmp 0xBA382); skip.
