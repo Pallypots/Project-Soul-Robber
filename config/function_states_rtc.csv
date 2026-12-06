@@ -105,3 +105,4 @@ va,name,state,source,obj,waivers,notes
 0x001b72c0,rtc_FogEmit290,Structurally compared,src/game/rtc_3.c,build/obj_rtc/rtc_3.obj,,original tail-calls after rewriting its own argument slots
 0x001b72e0,rtc_ADA40At0B0,Structurally compared,src/game/rtc_3.c,build/obj_rtc/rtc_3.obj,,original tail-calls after rewriting its own argument slots
 0x001b7300,rtc_CopyVecTo270,Structurally compared,src/game/rtc_3.c,build/obj_rtc/rtc_3.obj,,original tail-calls after rewriting its own argument slots
+0x000e9e10,rtc_ScreenShow,Structurally compared,src/game/rtc_2.c,build/obj_rtc/rtc_2.obj,,show a screen: bars from max/current; page actor (kind 3 ids 0/1/6/10/7/8/9) component 5 values on gauges 5/6; seven alias names for 0xE23F0 stop cl turning the switch into an id table; size override 0x118

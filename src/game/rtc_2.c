@@ -613,3 +613,50 @@ void rtc_ScreenFinish(RtcScreen *s, RtcTrackPos *pos)
     sub_000A8B80();
     sub_00025D50(2, 1);
 }
+
+/* Component 5 of an actor (0x0001D960): the two values shown on the bars. */
+typedef struct RtcBars5 { uint8_t unk00[0x54]; float f54; float f58; } RtcBars5;
+/* Seven names for 0x000E23F0, one per case: with a shared name cl merges the calls and
+   turns the switch into an id table (alias idiom, docs/verification.md). */
+void *sub_000E23F0b(int a, int b);
+void *sub_000E23F0c(int a, int b);
+void *sub_000E23F0d(int a, int b);
+void *sub_000E23F0e(int a, int b);
+void *sub_000E23F0f(int a, int b);
+void *sub_000E23F0g(int a, int b);
+void *sub_000E23F0h(int a, int b);
+
+/* 0x000E9E10: show screen s: stage mode 1; pages below 5 first set bars 3 and 4
+   to the screen's max and current values and clear bar 1; then read component 5
+   of the page's actor (pages 0..6 map to actor ids 0, 1, 6, 10, 7, 8, 9 of kind 3;
+   other pages use s itself) and show its +0x58 / +0x54 on gauges 5 and 6, then
+   clear gauge 4 (tail call). pos is unused (same handler shape as 0x000E9F30). */
+void rtc_ScreenShow(RtcScreen *s, RtcTrackPos *pos)
+{
+    void *a;
+    RtcBars5 *c;
+
+    (void)pos;
+    if (!s)
+        return;
+    sub_000E63A0(1);
+    if (s->kind0 < 5) {
+        sub_000E8690(3, s->max410);
+        sub_000E8690(4, s->cur40C);
+        sub_000E8690(1, 0);
+    }
+    switch (s->kind0) {
+    case 0: a = sub_000E23F0b(3, 0); break;
+    case 1: a = sub_000E23F0c(3, 1); break;
+    case 2: a = sub_000E23F0d(3, 6); break;
+    case 3: a = sub_000E23F0e(3, 10); break;
+    case 4: a = sub_000E23F0f(3, 7); break;
+    case 5: a = sub_000E23F0g(3, 8); break;
+    case 6: a = sub_000E23F0h(3, 9); break;
+    default: a = s; break;
+    }
+    c = (RtcBars5 *)sub_0001D960(a, 5);
+    sub_000253D0(5, (int)c->f58);
+    sub_000253D0(6, (int)c->f54);
+    sub_000253D0(4, 0);
+}
