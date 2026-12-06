@@ -1667,3 +1667,4 @@ va,name,state,source,obj,waivers,notes
 0x0005ab70,m1_PartApply5AB70,Structurally compared,src/game/m1_617.c,build/obj_m1/m1_617.obj,,apply to part and chain; volatile kind keeps the 12..13 range, volatile chain flag keeps one call
 0x0017ffb0,m1_TurretStage17FFB0,Structurally compared,src/game/m1_618.c,build/obj_m1/m1_618.obj,,turret stage start; volatile k keeps the 0..5 range test
 0x0012f4c0,m1_RigIdle12F4C0,Structurally compared,src/game/m1_619.c,build/obj_m1/m1_619.obj,,random idle state; volatile copy of 0x32 keeps the two pushes
+0x00187b90,m1_Rise187B90,Structurally compared,src/game/m1_620.c,build/obj_m1/m1_620.obj,,rise state with queued reactions; volatile 0x31 keeps the pick
