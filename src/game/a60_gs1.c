@@ -87,7 +87,7 @@ int a60_TitleStart(void)
     bank = sub_00053D70(a60_res2DF0A0[2]);
     sub_00014DA0(bank);
     sub_00014D00(&a60_spr42C27C[0], bank, a60_v428F74);
-    a60_spr42C27C[0].tex44 = a60_v42C5EC;
+    a60_spr42C27C[0].tex[0] = a60_v42C5EC;
     for (i = 0; i < 5; i++) {
         a60_spr42C27C[i] = a60_spr42C27C[0];
         sub_00014E30(&a60_spr42C27C[i], i, 0, 0, 0);
@@ -104,14 +104,14 @@ int a60_TitleStart(void)
     a60_v3E6614 = sub_00084C00(b2, 0);
     sub_00014DA0(bank);
     sub_00014D00(&a60_spr42A02C[0], bank, a60_v3E68A8);
-    a60_spr42A02C[0].tex44 = a60_v3E6614;
+    a60_spr42A02C[0].tex[0] = a60_v3E6614;
     sub_00014E30(&a60_spr42A02C[0], 0, 0, 0, 0);
     a60_spr42A02C[1] = a60_spr42A02C[0];
     a60_spr42A02C[2] = a60_spr42A02C[0];
     bank = sub_00053D70(a60_res2DF0A0[7]);
     sub_00014DA0(bank);
     sub_00014D00(&a60_spr42A200[0], bank, a60_v3E68A8);
-    a60_spr42A200[0].tex44 = a60_v3E6614;
+    a60_spr42A200[0].tex[0] = a60_v3E6614;
     sub_00014E30(&a60_spr42A200[0], 0, 0, 0, 0);
     a60_spr42A200[1] = a60_spr42A200[0];
     a60_spr42A200[2] = a60_spr42A200[0];

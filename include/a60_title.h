@@ -5,8 +5,8 @@
 
 typedef struct A60Sprite {      /* animated sprite, 0x9C bytes (set up by 0x00014D00) */
     uint8_t  u00[0x44];
-    int32_t  tex44;             /* +0x44 second texture */
-    uint8_t  u48[0x9C - 0x48];
+    int32_t  tex[3];            /* +0x44 extra texture layers */
+    uint8_t  u50[0x9C - 0x50];
 } A60Sprite;
 
 typedef struct A60TitleState {  /* 0x00428F80 */
@@ -23,7 +23,7 @@ typedef struct A60TitleState {  /* 0x00428F80 */
     int32_t  swap30;            /* +0x30 */
 } A60TitleState;
 
-typedef struct A60Pair { int32_t a, b; } A60Pair;
+typedef union A60Pair { struct { float x, y; }; struct { int32_t bx, by; }; } A60Pair;   /* position or scale (copied as raw dwords) */
 typedef struct A60LayoutEnt { A60Pair p, q; } A60LayoutEnt;   /* 16 bytes */
 typedef struct A60Layout { A60LayoutEnt e[5]; } A60Layout;    /* 0x50 bytes */
 
