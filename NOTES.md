@@ -1954,3 +1954,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1B7E90 GS setup packet: hard (orig keeps the add esi,0x10 steps with scheduled -0x20..0x1C displacements; cl folds every entry to a fixed offset).
 - acb_5 PASS: 0xF4B40 boss hit (first try).
 - m1_625 PASS: 0xCD180 stick spin gesture (0xCCC90 is the stick quadrant reader, called with the slot in EDX but takes nothing).
+- m1_626 PASS: 0x13DF90 (was skip, cross-jumped). Gotos into a shared reset/go tail plus a volatile copy of the state argument.
