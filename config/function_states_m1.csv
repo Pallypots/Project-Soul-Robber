@@ -1529,3 +1529,4 @@ va,name,state,source,obj,waivers,notes
 0x0001fe70,m1_ChainSetup1FE70,Structurally compared,src/game/m1_521.c,build/obj_m1/m1_521.obj,,stack args (id d a b k); three chained nodes: init, source block, items, cir_shdw bone, pairs, record packet hooks, model flags, parts value 1000
 0x000946f0,m1_BoneSway946F0,Structurally compared,src/game/m1_522.c,build/obj_m1/m1_522.obj,,stack args (o mode); root bone by kind (byte-map switch, default pre-assigned so cl keeps the imul), sway axis by mode; rates unset for other modes as in the original
 0x000bf3d0,m1_PlayerBowBF3D0,Structurally compared,src/game/m1_523.c,build/obj_m1/m1_523.obj,,stack arg (p); byte-map step switch; volatile second read keeps the 8 < step <= 11 test as two compares
+0x000bd0b0,m1_JackBuildBD0B0,Structurally compared,src/game/m1_524.c,build/obj_m1/m1_524.obj,,no args; body set, rubber rig, part links, unit set from part values, head set, lights
