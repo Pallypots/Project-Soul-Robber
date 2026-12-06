@@ -1790,3 +1790,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0xAA0B0 skip: GS packet builder, 64-bit shld colour packing (hard class).
 - m1_565: PASS 0x136950 rise sequence (volatile n keeps 1..4 signed range test).
 - m1_566: PASS 0x131E40 rise sequence variant (clone of m1_565).
+- 0x1AF3F0 skip: quaternion slerp, mixed x87 fdiv/fmul with SSE (heavy float). 0x169F30 still deferred (x87 fcompi distance compares).
+- 0x1726C0, 0x108CF0 still skipped (x87 fcompi; XMM float wrap loops). 0x512D0 parked (long double-buffered /GS stream loader).
+- 0x1A3C0 skip: x87 fcompi compares on x87 returns.
+- r6c_14: PASS* 0x79910 vector lookup by id (imm:0x2 stride waiver; alias 0xF5D40c stops the copy merge).
