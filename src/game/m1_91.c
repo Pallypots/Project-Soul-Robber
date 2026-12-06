@@ -7,15 +7,21 @@ typedef struct M1Rig91 {
     float   f10;               /* +0x10 */
     uint8_t unk14[0x24 - 0x14];
     float   q24[4];            /* +0x24 */
-    uint8_t unk34[0x40 - 0x34];
+    uint8_t unk34[0x38 - 0x34];
+    struct M1Obj91 *tgt38;     /* +0x38 */
+    uint8_t unk3C[0x40 - 0x3C];
     uint32_t flags40;          /* +0x40 */
+    uint8_t unk44[0x50 - 0x44];
+    float   f50;               /* +0x50 */
 } M1Rig91;
-typedef struct M1Step91 { uint8_t unk000[0x4C]; uint32_t flags4C; uint8_t unk050[0x278 - 0x50]; M1Rig91 *rig278; } M1Step91;
-typedef struct M1Obj91 { uint8_t unk00[0x10]; uint32_t flags10; } M1Obj91;
+typedef struct M1Step91 { uint8_t unk000[0x4C]; uint32_t flags4C; uint8_t unk050[0x58 - 0x50]; int32_t near58; uint8_t unk05C[0x278 - 0x5C]; M1Rig91 *rig278; } M1Step91;
+typedef struct M1Obj91 { uint8_t unk00[0x10]; uint32_t flags10; uint8_t unk14[0x60 - 0x14]; float pos60[4]; } M1Obj91;
 typedef struct M1Cmd91 { uint8_t unk00[0x10]; float f10, f14, f18, f1C; } M1Cmd91;
 extern float m1_frameTime42C858;
 extern float m1_frameRate42C85C;
 int  sub_001456E0(void *o, void *h, int a, int b);
+float sub_001B2770(const float *a, const float *b);  /* distance */
+extern uint8_t *g_playerObj;           /* 0x00420E98 Jack's model node (+0x60 position) */
 M1Cmd91 *sub_00113400(void *h, int v);
 
 /* 0x00156C10: enter state 3, rig quaternion z = 30 * frameRate, rig +0xC = frameTime * 0.005,
@@ -44,6 +50,101 @@ void m1_Sway156C10(M1Obj91 *o, M1Step91 *h)
     c->f1C = 0.0f;
 }
 
+
+/* 0x00156B10: enter state 2, rig quaternion z = 70 * frameRate, rig +0x50 =
+ * 300, rig +0xC = frameTime * 0.005, o flag 0x20, h +0x4C |= 0x70, rig flag
+ * 0x200, +-10 degree sway at 4 degrees/frame. */
+void m1_Sway156B10(M1Obj91 *o, M1Step91 *h)
+{
+    M1Rig91 *r = h->rig278;
+    M1Cmd91 *c;
+    float t;
+    volatile float two;     /* keeps x * 2.0 a multiply (cl would emit x + x) */
+    sub_001456E0(o, h, 2, 0);
+    two = 2.0f;
+    r->q24[1] = 0.0f;
+    r->q24[0] = 0.0f;
+    r->f10 = 0.0f;
+    r->f50 = 300.0f;
+    r->rate0C = m1_frameTime42C858 * 0.005f;
+    r->q24[2] = 0.0f - m1_frameRate42C85C * 35.0f * two;
+    r->q24[3] = 1.0f;
+    o->flags10 |= 0x20;
+    h->flags4C |= 0x70;
+    r->flags40 |= 0x200;
+    t = m1_frameTime42C858 * 0.034906585f * two;
+    c = sub_00113400(h, 1);
+    c->f10 = 0.174532935f;
+    c->f14 = -0.174532935f;
+    if (t != -1.0f)
+        c->f18 = t;
+    c->f1C = 0.0f;
+}
+
+/* 0x00156F90: enter state 4, rig quaternion z = 60 * frameRate, rig +0xC =
+ * frameTime * 0.005, o flag 0x20, h +0x4C bits 0x70 cleared, rig flag
+ * 0x200, +-20 degree sway at 4 degrees/frame. */
+void m1_Sway156F90(M1Obj91 *o, M1Step91 *h)
+{
+    M1Rig91 *r = h->rig278;
+    M1Cmd91 *c;
+    float t;
+    volatile float two;     /* keeps x * 2.0 a multiply (cl would emit x + x) */
+    sub_001456E0(o, h, 4, 0);
+    two = 2.0f;
+    r->q24[1] = 0.0f;
+    r->q24[0] = 0.0f;
+    r->f10 = 0.0f;
+    r->rate0C = m1_frameTime42C858 * 0.005f;
+    r->q24[2] = 0.0f - m1_frameRate42C85C * -30.0f * two;
+    r->q24[3] = 1.0f;
+    o->flags10 |= 0x20;
+    h->flags4C &= ~0x70u;
+    r->flags40 |= 0x200;
+    t = m1_frameTime42C858 * 0.034906585f * two;
+    c = sub_00113400(h, 1);
+    c->f10 = 0.34906587f;
+    c->f14 = -0.34906587f;
+    if (t != -1.0f)
+        c->f18 = t;
+    c->f1C = 0.0f;
+}
+
+/* 0x00156770: enter state 0 (still pose, rig +0xC = frameTime * 0.005, flags
+ * as 0x156C10, +-5 degree sway at 2 degrees/frame) and set h +0x58 when the
+ * rig's target is no closer to o than Jack is and is within 40 units. */
+void m1_Sway156770(M1Obj91 *o, M1Step91 *h)
+{
+    M1Rig91 *r = h->rig278;
+    M1Cmd91 *c;
+    float t, dj, dt;
+    sub_001456E0(o, h, 0, 0);
+    r->q24[2] = 0.0f;
+    r->q24[1] = 0.0f;
+    r->q24[0] = 0.0f;
+    r->f10 = 0.0f;
+    r->q24[3] = 1.0f;
+    r->rate0C = m1_frameTime42C858 * 0.005f;
+    o->flags10 |= 0x20;
+    h->flags4C |= 0x70;
+    r->flags40 |= 0x200;
+    t = m1_frameTime42C858 * 0.034906585f;
+    c = sub_00113400(h, 1);
+    c->f10 = 0.0872664675f;
+    c->f14 = -0.0872664675f;
+    if (t != -1.0f)
+        c->f18 = t;
+    c->f1C = 0.0f;
+    dj = sub_001B2770(o->pos60, (float *)(g_playerObj + 0x60));
+    if (r->tgt38 != 0)
+        dt = sub_001B2770(o->pos60, r->tgt38->pos60);
+    else
+        dt = 3.40282347e+38f;
+    if (dj >= dt && 40.0f >= dt)
+        h->near58 = 1;
+    else
+        h->near58 = 0;
+}
 
 typedef struct M1Rig91C { uint32_t unk00; uint32_t flags04; } M1Rig91C;
 typedef struct M1Step91C {

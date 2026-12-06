@@ -1640,3 +1640,6 @@ va,name,state,source,obj,waivers,notes
 0x00092730,m1_PartnerPath92730,Structurally compared,src/game/m1_601.c,build/obj_m1/m1_601.obj,,partner walking a scripted path
 0x000990b0,m1_PartnerCall990B0,Structurally compared,src/game/m1_602.c,build/obj_m1/m1_602.obj,,partner wave with a call-out sound
 0x000550f0,m1_LoadJob550F0,Structurally compared,src/game/m1_gs20.c,build/obj_m1/m1_gs20.obj,,stage loading job (never returns; cookie stored, never checked); 0x55110 is its loop head
+0x00156b10,m1_Sway156B10,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,twin of 0x156C10 (35*2 rate, +-10 deg); volatile 2.0 keeps the doubling a multiply
+0x00156f90,m1_Sway156F90,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,twin of 0x156C10 (-30*2 rate, +-20 deg, clears h +0x4C 0x70); volatile 2.0 keeps the doubling a multiply
+0x00156770,m1_Sway156770,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,still pose variant; sets h +0x58 when the rig target is at least as close as Jack and within 40
