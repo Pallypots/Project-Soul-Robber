@@ -1658,3 +1658,4 @@ va,name,state,source,obj,waivers,notes
 0x00018710,m1_SaveAttach18710,Structurally compared,src/game/m1_286.c,build/obj_m1/m1_286.obj,,attach save block to slot and reset keys; volatile steps keep (i*3+0x93)*4; key walk pointer biased at f08 as in the original
 0x001060b0,m1_PlaceStart1060B0,Structurally compared,src/game/m1_610.c,build/obj_m1/m1_610.obj,,place player at start and aim; alias sub_000CF330b keeps the two aim calls
 0x000eb3a0,m1_PlCmdEB3A0,Structurally compared,src/game/m1_611.c,build/obj_m1/m1_611.obj,,player anim or give from a command id; aliases keep the two call pairs
+0x000c4ab0,m1_MoveStepC4AB0,Structurally compared,src/game/m1_612.c,build/obj_m1/m1_612.obj,,velocity step and clamped timer; alias sub_001ADBA0b keeps the two scale calls

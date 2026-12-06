@@ -1914,3 +1914,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - a1a_5 PASS: 0x1A64F0 (was 'cl tail-merges the two Leave calls'; an alias kthunk name RtlLeaveCriticalSectionB at 0x25F8E4 keeps them apart, same as alias call names).
 - m1_610 PASS: 0x1060B0 (alias sub_000CF330b; was 'cl joins the two tail calls').
 - m1_611 PASS: 0xEB3A0 (aliases sub_000CF490b/sub_000D0200b on one branch keep cl from sharing the tail pair).
+- m1_612 PASS: 0xC4AB0 (alias sub_001ADBA0b on the else branch; was 'cl merges into a selected source').
