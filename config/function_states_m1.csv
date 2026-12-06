@@ -1654,3 +1654,4 @@ va,name,state,source,obj,waivers,notes
 0x000a95e0,m1_DropPickups0A95E0,Structurally compared,src/game/m1_608.c,build/obj_m1/m1_608.obj,,drop pickups for a defeated object; volatile id keeps the equality chains
 0x00037dd0,m1_ChanPadPause37DD0,Structurally compared,src/game/m1_24.c,build/obj_m1/m1_24.obj,,pause channels from pad slot 4; second loop unrolled x5 by hand as in the original
 0x00037c70,m1_ChanPadSync37C70,Structurally compared,src/game/m1_24.c,build/obj_m1/m1_24.obj,,regargs: u=EDI; sync channel pause bits from u's pad slot; unrolled x5 by hand
+0x000e4950,m1_FxStartE4950,Structurally compared,src/game/m1_609.c,build/obj_m1/m1_609.obj,,start a timed effect slot; volatile steps keep (i*3+0x129)*8

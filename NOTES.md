@@ -1909,3 +1909,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_607 PASS: 0xA2FB0 (was 'cl merges twin branches'; alias call name sub_001ADBA0b fixes it).
 - m1_608 PASS: 0xA95E0 (was 'equality chains become a bit test'; a volatile id copy keeps them).
 - m1_24 PASS: 0x37DD0, 0x37C70 (were 'unrolled loop' skips). TRICK: write the original compiler's x5 unroll by hand (for i += 5, c += 5 with five copies of the body via a macro); cl keeps it.
+- m1_609 PASS: 0xE4950 (index-folding class: v = i*3; v = v + 0x129; c + v*8).
