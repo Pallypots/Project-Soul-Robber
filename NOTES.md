@@ -1817,3 +1817,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x127470 park (WIP m1_580_wip.c in scratchpad): flag 0x8000 test ah,ah/js MATCHES with `(int16_t)f < 0` (try on 0x126090/0x119690/0x16D940); only blocker left is cl moving the shared 0x11/1 call block to the end.
 - 0x126090 park again: flag test now matches ((int16_t)f<0), but cl still lays the 0x11 call block after the distance path (tried if/else, inverted, goto, forceinline helper).
 - 0x16D940 done (b16_5.c): (int16_t) sign test + forceinline tail helper; anim-done path first.
+- 0x135550 park (WIP b13_4_wip.c in scratchpad): sign test and rand sbb forms match ((-(r&1)!=0)&-2)+0x20C); blocker: cl merges (f&0x2000)&&!(f&0x10000) into a (f&0x12000)==0x2000 test (tried nested, goto, byte shift, union, memory reads).
+- 0x18A300 done (m1_580.c).
