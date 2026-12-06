@@ -1681,3 +1681,4 @@ va,name,state,source,obj,waivers,notes
 0x000c9790,sub_000C9790,Structurally compared,src/game/m1_631.c,build/obj_m1/m1_631.obj,,link beam update; +8 biased walk pointer with a +8 record view
 0x00182310,m1_PairThrow182310,Structurally compared,src/game/m1_632.c,build/obj_m1/m1_632.obj,,paired throw sequence; volatile six keeps both pose constants
 0x00140c20,m1_RunPick140C20,Structurally compared,src/game/m1_633.c,build/obj_m1/m1_633.obj,,run decision; volatile t keeps the setge/dec/and pick
+0x001a9130,m1_PadLegacy1A9130,Structurally compared,src/game/m1_634.c,build/obj_m1/m1_634.obj,,pad state to legacy button bits; volatile 0xEF/0xFF bytes keep byte ors
