@@ -9,8 +9,11 @@ typedef struct M1Fade {
     uint16_t mode;      /* +2 */
     uint8_t  b4, b5;    /* +4, +5 */
     uint16_t w6;        /* +6 */
-    uint8_t  unk08[4];
+    float    t08;       /* +8 frames left in the current phase */
     float    time;      /* +0xC */
+    float    base10;    /* +0x10 colour ORed into the corners */
+    uint32_t col14[4];  /* +0x14 corner colours (alpha in the top byte) */
+    int32_t  corner24[4]; /* +0x24 corner order for the wipe */
 } M1Fade;
 
 void sub_00072DD0(M1Fade *f, int mode, float time, int arg);

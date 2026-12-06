@@ -1633,3 +1633,4 @@ va,name,state,source,obj,waivers,notes
 0x000812b0,m1_BvhSplit0812B0,Structurally compared,src/game/m1_593.c,build/obj_m1/m1_593.obj,,Collision tree split into 8 cubes; recursive
 0x00095660,m1_PartnerWave95660,Structurally compared,src/game/m1_594.c,build/obj_m1/m1_594.obj,,Partner actor wave sequence
 0x00098460,m1_PartnerChase98460,Structurally compared,src/game/m1_595.c,build/obj_m1/m1_595.obj,,Partner actor chase sequence
+0x000727e0,m1_FadeDraw727E0,Structurally compared,src/game/m1_596.c,build/obj_m1/m1_596.obj,jcc:s/ns,"screen wipe step and draw; clamp-below-zero tested with cmp/jge against a zero register by old cl and test/jns by modern cl (precedent m1_ItemRoll298C0, m1_LoadBarE8690)"

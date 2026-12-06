@@ -1864,3 +1864,8 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x95660 done (m1_594.c): partner wave; size override 0x25B. Steps 11/21 share one call (cross-jump): 'n = 1; goto motion' with n volatile stops cl copying the shared block back; case 10 written with gotos keeps the tail last. M1Actor260 gained f104 and flags11C (482/484/485/502/586 rechecked).
 - 0xAA500 skip: screen-effect layer update; EBX/EBP/EDI pushed after the first flag test (shrink-wrapped).
 - 0x98460 done (m1_595.c): partner chase; push edi after the switch range check is reproduced by cl (not a blocker). Union param M1Arg595 gives 0xDFD40's first result the argument slot; case 55 jumps into case 12's 'state = 0x14' via goto far. M1Actor260 gained vA0, f108, h150 (includers rechecked 10/10).
+- 0x403A0 skip: timed menu step (m1_mn* globals); EBP pushed inside one case (shrink-wrapped) and x87 unsigned-to-float fix-ups (fild + fadd 2^32).
+- 0x2D230 park (wip in scratchpad r1b_16_wip.c): continue screen; everything matches except cl moves the shared 'if (sel != -1) HudSelect' block (3 predecessors) to after the confirm code, same blocker as 0x15E5D0. Tried if/else shapes and goto-placed confirm.
+- 0x233D0 skip: EDI/EBX pushed after the early-out checks (shrink-wrapped).
+- 0x11BD20 skip: enemy AI state pick; EDI pushed after the two early returns (shrink-wrapped).
+- 0x727E0 done (m1_596.c): screen wipe step + draw; union param with volatile dir gives the fild re-reads; '(t*0.5f)*(float)dir' avoids cl's -0.5 rewrite; (int)(double) keeps the _ftol call; signed if-chain for the mode with the quad block last. Waiver jcc:s/ns (clamp sign test). M1Fade gained t08, base10, col14[4], corner24[4] (m1.h includers rechecked 44/44).
