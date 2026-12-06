@@ -1886,3 +1886,9 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - Finding: 0x99420 (sub esp,0x84; reads +0x120 rig) is a separate function the inventory folds into 0x990B0's listed range; not tracked, left for an inventory fix.
 - 0x970D0 m1_PartnerCarry970D0: PARKED (scratchpad m1_603_wip.c + m1_603_headers.patch). Only call order differs: cl puts the end-of-frame mark block (0x264F0) after case 51 instead of after case 99; also 4 saved regs vs 3. Case reorder, if/else, tail rewrites tried.
 - 0x99DA0 m1_PartnerRide99DA0: PARKED (scratchpad m1_604_wip.c + m1_604_headers.patch). Calls/data match; our cl turns (float)int * const into x87 fild + double constants (whole function goes x87), the original uses cvtsi2ss/mulss. Same blocker as 0xEA7D0; even _mm_cvtsi32_ss only moves the conversion.
+- 0x74730 skip: menu state machine with ~14 /GS cookie exits and a cookie but no buffer (same hard class as 0x8F260/0x8DC90).
+- 0xB4D40 skip: shrink-wrapped (esi/ebx/edi pushed after the early returns), event script with 0x5A-entry jump table.
+- 0x1B5400 skip: ucomiss+lahf, cvtsi2ss chains (x87 in our cl), register-arg call 0x1B52D0 (eax, edi).
+- 0x9BC30 skip: (float)rand() * const chains (cvtsi2ss+mulss); our cl goes x87 (see 0x99DA0).
+- 0x9C500 skip: ucomiss+lahf (jp) tests.
+- 0x2DBC0 r1b_BonusStep2DBC0: PARKED (scratchpad r1b_16_wip.c). Everything matches except call order: cl merges case 7's and case 0x49's identical [fmul, _ftol, color store] blocks (case 7 jumps into 0x49's copy); orig keeps both and 0x49 jumps to case 7's close test. Tried call alias, volatile load/store, operand swap, optimize s/t. Fixes that worked here: separate symbol for adjacent byte stores (stops word merge), volatile voice id (stops sel+K arithmetic), volatile mask for setne/dec/and select.
