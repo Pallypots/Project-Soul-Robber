@@ -1532,3 +1532,4 @@ va,name,state,source,obj,waivers,notes
 0x000bd0b0,m1_JackBuildBD0B0,Structurally compared,src/game/m1_524.c,build/obj_m1/m1_524.obj,,no args; body set, rubber rig, part links, unit set from part values, head set, lights
 0x00073660,m1_ItemPage73660,Structurally compared,src/game/m1_525.c,build/obj_m1/m1_525.obj,jcc:e/ne,"stack arg (dl); unsigned page > 0 emitted as != 0 by modern cl where the original tests with jbe (same condition, as the folded bounds-check precedents); video-mode switches for the help sprites"
 0x000a2930,m1_RideTouchA2930,Structurally compared,src/game/m1_526.c,build/obj_m1/m1_526.obj,,stack args (o h); volatile slot counter keeps the 8-slot search a loop (modern cl unrolls it); goto release shares the clear-flags tail
+0x000f56b0,m1_BossStageF56B0,Structurally compared,src/game/m1_527.c,build/obj_m1/m1_527.obj,,stack arg (o); boss mode switch (0 spawn, 4 wait, 2 fight, 3 intro steps), then the +0xB4 timer releases the motion
