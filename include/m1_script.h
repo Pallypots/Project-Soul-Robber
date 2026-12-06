@@ -7,19 +7,26 @@
 typedef struct M1Script {
     uint8_t  unk000[0x8C];
     void    *cam;           /* +0x8C  scripted camera actor */
-    uint8_t  unk090[0x1A8 - 0x90];
+    uint8_t  unk090[0x98 - 0x90];
+    int32_t  busy;          /* +0x98  set while a throw lands (0x103C40) */
+    uint8_t  unk09C[0x1A8 - 0x9C];
     int16_t  phase;         /* +0x1A8 */
     uint8_t  unk1AA[2];
     float    timer;         /* +0x1AC */
-    uint8_t  unk1B0[0x1C0 - 0x1B0];
+    float    shake;         /* +0x1B0  4.2 on landing (inferred) */
+    uint8_t  unk1B4[0x1C0 - 0x1B4];
     int32_t  camTaken;      /* +0x1C0 */
     uint8_t  unk1C4[0x1CC - 0x1C4];
     int32_t  dir;           /* +0x1CC */
-    uint8_t  unk1D0[0x208 - 0x1D0];
+    float    vel[3];        /* +0x1D0  thrown-body velocity */
+    uint8_t  unk1DC[4];
+    float    grav;          /* +0x1E0  subtracted from vel[1] each frame */
+    uint8_t  unk1E4[0x208 - 0x1E4];
     float    limit;         /* +0x208 */
     int32_t  paired;        /* +0x20C */
     int32_t  probed;        /* +0x210 */
-    uint8_t  unk214[0x314 - 0x214];
+    float    aim[4];        /* +0x214  point the thrower turns toward */
+    uint8_t  unk224[0x314 - 0x224];
 } M1Script;
 
 extern M1Script *m1_scr3F6130;
