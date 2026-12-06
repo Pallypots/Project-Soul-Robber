@@ -1770,3 +1770,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x16CC00 m1_FlyerCircleStart16CC00 PASS (m1_355.c). Skip 0x16CFB0 (1304 bytes: ucomiss+lahf, jumps into other cases' tails).
 - 0x16D730 m1_FlyerOrbit16D730 PASS (m1_355.c).
 - 0x16E670 m1_FlyerSwoop16E670 PASS (m1_355.c).
+- 0x8E240 sub_0008E240 PASS (r6e_gs1.c): effect file loader, /GS single exit, ECX/EDX inputs. Skip 0x51020 (/GS, two exits, recursive).

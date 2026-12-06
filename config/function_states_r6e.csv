@@ -85,3 +85,4 @@ va,name,state,source,obj,waivers,notes
 0x000cd600,r6e_PlayerQueueAction,Structurally compared,src/game/r6e_4.c,build/obj_r6e/r6e_4.obj,,when nothing blocks it and an enabled button is held; queue the player's action ;; calls 0x000CD300 with EAX=p
 0x000cd930,r6e_PlayerStartAction,Structurally compared,src/game/r6e_4.c,build/obj_r6e/r6e_4.obj,,start the player action for a held button once ;; regargs: p=ESI mask=ECX;; calls 0x000CD300 with EAX=p
 0x000cffb0,r6e_PlayerCanAct,Structurally compared,src/game/r6e_4.c,build/obj_r6e/r6e_4.obj,,whether the player may act: -1 blocked; 2 with flag bit 0; else 1
+0x0008e240,sub_0008E240,Structurally compared,src/game/r6e_gs1.c,build/obj_r6e/r6e_gs1.obj,,regargs: i=ECX b=EDX (ch a on the stack); /GS single exit. Volatile field pointer and slot-array load keep the original's per-access address computation (lea base+k*0x60+0x34).
