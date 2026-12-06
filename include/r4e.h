@@ -352,6 +352,34 @@ typedef struct R4eMotion {    /* object driven by 0x001AEFD0 */
     int32_t  framesCC;        /* +0xCC */
     int32_t  frameD0;         /* +0xD0 */
 } R4eMotion;
+/* Key track header (+0xC0 / +0xD8 of R4eBoneAnim). */
+typedef struct R4eTrack {
+    uint8_t  unk00[4];
+    int32_t  mode04;          /* +0x04 1: hold the current key */
+    uint32_t flags08;         /* +0x08 1 quaternion, 2 euler, 4/8 extra channels, 0x10 16-bit times, 0x70000 euler order */
+} R4eTrack;
+/* Bone animated by 0x001AFFF0 (current local matrix and last sampled pose). */
+typedef struct R4eBoneAnim {
+    float      m[4][4];       /* +0x00 local matrix */
+    uint8_t    unk40[0xB4 - 0x40];
+    R4eMotion *motionB4;      /* +0xB4 */
+    uint8_t    unkB8[4];
+    uint8_t   *keysBC;        /* +0xBC key data, 16-byte units */
+    R4eTrack  *trackC0;       /* +0xC0 */
+    uint8_t    unkC4[0xCC - 0xC4];
+    int32_t    keyCC;         /* +0xCC current key */
+    float      timeD0;        /* +0xD0 */
+    int32_t    blendD4;       /* +0xD4 second track active */
+    R4eTrack  *trackD8;       /* +0xD8 */
+    uint8_t   *keyDC;         /* +0xDC */
+    uint8_t   *keyE0;         /* +0xE0 */
+    uint8_t    unkE4[4];
+    float      timeE8;        /* +0xE8 */
+    float      rotEC[4];      /* +0xEC */
+    float      posFC[4];      /* +0xFC */
+    float      scl10C[4];     /* +0x10C */
+    uint32_t   mask11C;       /* +0x11C track flags of the last sample */
+} R4eBoneAnim;
 void   sub_001AD8B0(void *out, const void *in, float a);       /* rotate about X */
 void   sub_001AD910(R4dMat *out, const R4dMat *in, float a);   /* rotate about Z */
 float  sub_001BBD80(void);
