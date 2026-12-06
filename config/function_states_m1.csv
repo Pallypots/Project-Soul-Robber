@@ -1610,3 +1610,4 @@ va,name,state,source,obj,waivers,notes
 0x000ceae0,m1_BoneEntStartCEAE0,Structurally compared,src/game/m1_571.c,build/obj_m1/m1_571.obj,,take a free bone entry, save and clear bone values; regargs src=EDX
 0x000cebb0,m1_BoneEntBlendCEBB0,Structurally compared,src/game/m1_571.c,build/obj_m1/m1_571.obj,,take a free bone entry for a timed blend (rate 3.2/time), save bone values; regargs src=EDX
 0x000fce30,m1_HelperWalk0FCE30,Structurally compared,src/game/m1_572.c,build/obj_m1/m1_572.obj,,helper turn toward player and walk along yaw, then next state; our cl keeps the angle maths in x87 where the original used SSE (fp-equivalent per xcompare)
+0x000fd9d0,m1_HelperCircle0FD9D0,Structurally compared,src/game/m1_573.c,build/obj_m1/m1_573.obj,,helper approach/back off to range then circle the player, face camera, range check; += on the camera yaw keeps one exit
