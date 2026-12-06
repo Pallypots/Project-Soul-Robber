@@ -367,6 +367,12 @@ typedef struct R1jMenuFlow {
     int32_t step;               /* +0x04 */
     int32_t a;                  /* +0x08 */
     int32_t b;                  /* +0x0C */
+    int32_t nextMode;           /* +0x10 flow to switch to after the fade */
+    int32_t nextStep;           /* +0x14 */
+    int32_t nextA;              /* +0x18 */
+    int32_t nextB;              /* +0x1C */
+    int32_t row;                /* +0x20 debug chapter menu cursor */
+    int32_t top;                /* +0x24 debug chapter menu scroll */
 } R1jMenuFlow;
 extern R1jMenuFlow r1j_menuFlow;                /* 0x003E0000 */
 extern int32_t     r1j_loading3E0540;           /* 0x003E0540 */
