@@ -1962,3 +1962,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0xFB750: skip (x87 results stored to dead arg slots, uninitialised float limit in the default kind, 0xFB6C0 register call).
 - m1_628 PASS: 0xCCCE0 (was hard). Volatile slot pointer fixes the +0x20C bias; volatile x/y keep the signed tests (as in 0xCCC90).
 - r6c_17 PASS: 0x1B74E0 focal length (was skip; ours 22 vs 16 insns, x87 temporaries).
+- m1_629 PASS: 0x1AEDF0 (was skip x87/xmm).
