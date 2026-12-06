@@ -1911,3 +1911,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_24 PASS: 0x37DD0, 0x37C70 (were 'unrolled loop' skips). TRICK: write the original compiler's x5 unroll by hand (for i += 5, c += 5 with five copies of the body via a macro); cl keeps it.
 - m1_609 PASS: 0xE4950 (index-folding class: v = i*3; v = v + 0x129; c + v*8).
 - m1_286 PASS: 0x18710 (index-folding + loop-bias class). Walk the inner loop with a float* at the original's bias (q = &key[0].f08; q[1], q[0], q[-2], q[-1]) and cl keeps it; call a same-file function by its sub_ address name to stop inlining.
+- a1a_5 PASS: 0x1A64F0 (was 'cl tail-merges the two Leave calls'; an alias kthunk name RtlLeaveCriticalSectionB at 0x25F8E4 keeps them apart, same as alias call names).

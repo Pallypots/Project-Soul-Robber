@@ -59,3 +59,4 @@ va,name,state,source,obj,waivers,notes
 0x001a8600,a1a_MsgSetCb,Structurally compared,src/game/a1a_4.c,build/obj_a1a/a1a_4.obj,,
 0x001a8630,a1a_Wait_1A8630,Structurally compared,src/game/a1a_4.c,build/obj_a1a/a1a_4.obj,,
 0x001a8650,a1a_Init_1A8650,Structurally compared,src/game/a1a_4.c,build/obj_a1a/a1a_4.obj,,
+0x001a64f0,a1a_ReleaseRes1A64F0,Structurally compared,src/game/a1a_5.c,build/obj_a1a/a1a_5.obj,,release device resource under the render lock; alias import RtlLeaveCriticalSectionB keeps two leave calls
