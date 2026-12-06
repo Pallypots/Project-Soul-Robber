@@ -1607,3 +1607,5 @@ va,name,state,source,obj,waivers,notes
 0x001a9c30,m1_SaveProbe1A9C30,Structurally compared,src/game/m1_gs14.c,build/obj_m1/m1_gs14.obj,,save file probe
 0x001a9e60,m1_SaveLoad1A9E60,Structurally compared,src/game/m1_gs14.c,build/obj_m1/m1_gs14.obj,,save file load + checksum
 0x0011fcc0,m1_ChainTint11FCC0,Structurally compared,src/game/m1_570.c,build/obj_m1/m1_570.obj,,show/hide chain then bright or dark tint on model and tint block; regargs o=ECX h=EAX mode=EDI
+0x000ceae0,m1_BoneEntStartCEAE0,Structurally compared,src/game/m1_571.c,build/obj_m1/m1_571.obj,,take a free bone entry, save and clear bone values; regargs src=EDX
+0x000cebb0,m1_BoneEntBlendCEBB0,Structurally compared,src/game/m1_571.c,build/obj_m1/m1_571.obj,,take a free bone entry for a timed blend (rate 3.2/time), save bone values; regargs src=EDX
