@@ -161,3 +161,73 @@ uint8_t *m1_LoadRecords189C0(M1Sv286 *h)
     }
     return buf;
 }
+
+uint8_t *sub_000189C0(M1Sv286 *h);   /* m1_LoadRecords189C0 under its address name, so cl calls it instead of inlining */
+
+typedef struct M1Key286 {      /* 0x50 bytes */
+    float   f00, f04, f08, f0C;
+    uint8_t unk10[0x50 - 0x10];
+} M1Key286;
+
+typedef struct M1Rec286 {      /* 0x560 bytes */
+    uint8_t  unk00[0x10];
+    uint32_t n10;              /* +0x10 key count */
+    uint8_t  unk14[0x30 - 0x14];
+    M1Key286 key30[(0x560 - 0x30) / 0x50];
+    uint8_t  unk530[0x560 - 0x30 - 16 * 0x50];
+} M1Rec286;
+
+typedef struct M1SvSlot286 {   /* 0x0C bytes */
+    M1Rec286 *rec00;
+    uint32_t  n04;
+    M1Rec286 *cur08;
+} M1SvSlot286;
+
+typedef struct M1SvSet286 {
+    uint8_t     unk000[0x244];
+    M1SvSlot286 slot244[4];    /* +0x244 */
+} M1SvSet286;
+
+/* 0x00018710: attach save block h ("CAM" magic; spins until it is set) to
+   slot i: version 4 uses the block's records in place, older versions are
+   converted by 0x000189C0 (at least 64 records). Then reset every key of
+   every record to (0, 1, 0, 0). The original addresses cur08 as
+   (i * 3 + 0x93) * 4 from s; volatile steps keep that form. */
+void m1_SaveAttach18710(M1SvSet286 *s, int i, M1Sv286 *h)
+{
+    M1SvSlot286 *t;
+    M1Rec286 **cur;
+    M1Rec286 *r;
+    float *q;                   /* walks the keys at f08, as the original does */
+    uint32_t j, m;
+    volatile int v;
+    while (*(volatile uint32_t *)h != 0x4D4143)
+        ;
+    v = i * 3;
+    v = v + 0x93;
+    cur = (M1Rec286 **)((uint8_t *)s + v * 4);
+    *cur = 0;
+    if (h->ver4 != 4) {
+        t = &s->slot244[i];
+        t->n04 = h->n8;
+        if (h->n8 < 0x40)
+            t->n04 = 0x40;
+        r = (M1Rec286 *)sub_000189C0(h);
+        t->rec00 = r;
+        *cur = r;
+    } else {
+        t = &s->slot244[i];
+        t->n04 = h->n8;
+        t->rec00 = (M1Rec286 *)h->data10;
+    }
+    r = t->rec00;
+    for (j = 0; j < t->n04; j++, r++) {
+        q = &r->key30[0].f08;
+        for (m = 0; m < r->n10; m++, q += 0x50 / 4) {
+            q[1] = 0.0f;                /* f0C */
+            q[0] = 0.0f;                /* f08 */
+            q[-2] = 0.0f;               /* f00 */
+            q[-1] = 1.0f;               /* f04 */
+        }
+    }
+}
