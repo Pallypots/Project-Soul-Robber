@@ -1638,3 +1638,4 @@ va,name,state,source,obj,waivers,notes
 0x000c7e70,m1_SwirlStepC7E70,Structurally compared,src/game/m1_599.c,build/obj_m1/m1_599.obj,,swirl effect around the player
 0x0007fdc0,sub_0007FDC0,Structurally compared,src/game/m1_600.c,build/obj_m1/m1_600.obj,,sphere against triangle contact
 0x00092730,m1_PartnerPath92730,Structurally compared,src/game/m1_601.c,build/obj_m1/m1_601.obj,,partner walking a scripted path
+0x000990b0,m1_PartnerCall990B0,Structurally compared,src/game/m1_602.c,build/obj_m1/m1_602.obj,,partner wave with a call-out sound
