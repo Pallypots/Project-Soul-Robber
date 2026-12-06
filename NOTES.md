@@ -1797,3 +1797,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_567: PASS 0x23330 text block sprite draw (guarded do-while keeps the unsigned count guard).
 - Fix: m1_561.c had been committed with a leftover optimize("s") experiment (failed in the batch build); restored the verified struct version. 0x1701A0 skip: cl merges the two table calls into one indirect call (only a wrong __stdcall cast splits them); WIP in scratchpad r3e_9_wip.c. 0x102E30 skip: x87 fcompi.
 - m1_568: PASS 0x17CF40 grab-range test (x87 fcompi from comparing the float return directly).
+- m1_569: PASS 0x102E30 boss gap (returns XMM0 as __m128; double maths keeps x87 fsub/fcompi). Unblocks 0x1056B0.
