@@ -99,7 +99,10 @@ typedef struct AbcPlayer {
     uint32_t flags150;      /* +0x150 */
     uint8_t  unk154[4];
     int32_t  i158;          /* +0x158 */
-    uint8_t  unk15C[0x1B8 - 0x15C];
+    uint8_t  unk15C[0x164 - 0x15C];
+    int32_t  i164;          /* +0x164 */
+    float    f168;          /* +0x168 countdown */
+    uint8_t  unk16C[0x1B8 - 0x16C];
     int32_t  busy1B8;       /* +0x1B8 */
     int32_t  mode1BC;       /* +0x1BC */
     uint8_t  unk1C0[0x5F0 - 0x1C0];
@@ -107,7 +110,10 @@ typedef struct AbcPlayer {
     uint8_t  unk5F4[0x608 - 0x5F4];
     void    *fx608;         /* +0x608 held effect */
     void    *fx60C;         /* +0x60C attached effect */
-    uint8_t  unk610[0xD44 - 0x610];
+    uint8_t  unk610[0xD2C - 0x610];
+    int32_t  iD2C;          /* +0xD2C timer active */
+    float    fD30;          /* +0xD30 timer */
+    uint8_t  unkD34[0xD44 - 0xD34];
     float    fD44;          /* +0xD44 hold timer */
     float    waitD48;       /* +0xD48 countdown */
     float    velD4C[3];     /* +0xD4C stored velocity */
@@ -134,10 +140,12 @@ typedef struct AbcAnim {
     uint8_t  unk0C[0x14 - 0x0C];
     void    *inst14;        /* +0x14 playback instance */
 } AbcAnim;
+typedef struct AbcRoot { uint8_t unk00[0x70]; float dx70; uint8_t unk74[4]; float dz78; } AbcRoot; /* +0x70/+0x78 frame delta */
 typedef struct AbcModel {
     uint8_t  unk00[0x30];
     AbcAnim *anim30;        /* +0x30 */
-    uint8_t  unk34[0x60 - 0x34];
+    struct AbcRoot *root34; /* +0x34 root-motion node */
+    uint8_t  unk38[0x60 - 0x38];
     union { uint8_t sub60[0x30]; float pos60[3]; }; /* +0x60 (pos60 = world position) */
     float    pos90[4];      /* +0x90 */
 } AbcModel;

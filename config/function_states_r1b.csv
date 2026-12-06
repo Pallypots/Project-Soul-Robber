@@ -78,3 +78,4 @@ va,name,state,source,obj,waivers,notes
 0x000328a0,r1b_FadeSeq328A0,Structurally compared,src/game/r1b_12.c,build/obj_r1b/r1b_12.obj,,
 0x000326c0,r1b_FadeSeq326C0,Structurally compared,src/game/r1b_12.c,build/obj_r1b/r1b_12.obj,,
 0x00032a50,r1b_FadeSeq32A50,Structurally compared,src/game/r1b_13.c,build/obj_r1b/r1b_13.obj,,
+0x00032140,r1b_QueueSet32140,Structurally compared,src/game/r1b_14.c,build/obj_r1b/r1b_14.obj,,queue a scripted state on queue 0 (pairs with a timer, singles, clear + movie stop) or queue 1 (advance, start/update, clear)

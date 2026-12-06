@@ -76,3 +76,4 @@ va,name,state,source,obj,waivers,notes
 0x001b3520,r4_Ease,Structurally compared,src/game/r4_10.c,build/obj_r4/r4_10.obj,,"Eased interpolation: blend a to b by t shaped by the curve mode (0 returns a, 1 linear, 2 t^2, 3 1-t^2, 4/7 full sine/cosine wave, 5 sin(pi t), 6 1+sin(pi(t+1)), 8/9 half cosine waves, 10..13 quarter waves). EAX mode written as an ordinary parameter; XMM0 result. Modes 7..9 share one cosine call via gotos as in the original."
 0x001b1d40,r4_TrackRun,Structurally compared,src/game/r4_11.c,build/obj_r4/r4_11.obj,,track-list dispatcher; regargs callees called as C
 0x001b2890,r4_MatRotAxis,Structurally compared,src/game/r4_12.c,build/obj_r4/r4_12.obj,,stack args (m axis angle); fcos/fsin inline via the math intrinsics under float_control(precise, off)
+0x001b4140,r4_ParticleSpawn,Structurally compared,src/game/r4_13.c,build/obj_r4/r4_13.obj,,regargs: p=EAX e=EDI; start a particle from its emitter (random life/speed/size/spin, frame count, matrices)
