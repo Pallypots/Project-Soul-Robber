@@ -1854,3 +1854,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0xD9180 skip: 5 KB frame (_chkstk), shrink-wrapped EBX/EBP saves before the triangle loop.
 - 0x1800F0 skip: EBX/EBP/ESI/EDI saved only after the early-out checks (shrink-wrapped).
 - 0xBFDE0 done (m1_591.c): Jack launch-and-land; path at 0x3ED9E0 (x, t, z, y curves) reuses M1Curve.
+- 0xBF810 done (m1_592.c): Jack climb-out; '!(t >= 60)' gives the jb form when the arm ends in break.
