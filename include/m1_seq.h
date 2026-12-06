@@ -44,7 +44,8 @@ typedef struct M1Actor260 {
     float   f100;              /* +0x100 timer */
     float   f104;              /* +0x104 second timer */
     float   f108;              /* +0x108 third timer */
-    uint8_t unk10C[0x114 - 0x10C];
+    uint8_t unk10C[0x110 - 0x10C];
+    int32_t i110;              /* +0x110 path number */
     int32_t i114;              /* +0x114 path point index */
     uint8_t unk118[0x11C - 0x118];
     uint32_t flags11C;         /* +0x11C bit 0x1000 = keep the partner shown */

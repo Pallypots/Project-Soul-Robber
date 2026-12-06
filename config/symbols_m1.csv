@@ -3649,3 +3649,7 @@ m1_scene41FFE8,0x0041FFE8,data,,
 m1_swirlSpin42002C,0x0042002C,data,,
 m1_SwirlStepC7E70,0x000C7E70,func,,
 sub_0007FDC0,0x0007FDC0,func,,
+m1_pathIdx2718E0,0x002718E0,data,0x10,8
+m1_pathPts2716A0,0x002716A0,data,0x10,0x24
+m1_pathEnd271960,0x00271960,data,8,8
+m1_PartnerPath92730,0x00092730,func,,
