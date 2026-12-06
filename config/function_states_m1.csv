@@ -1648,3 +1648,4 @@ va,name,state,source,obj,waivers,notes
 0x00157880,m1_Sway157880,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,sway variant, volatile 2.0
 0x00157f80,m1_Sway157F80,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,sway variant, volatile 2.0
 0x000fe3e0,m1_PlIdleA0FE3E0,Structurally compared,src/game/m1_605.c,build/obj_m1/m1_605.obj,,idle reaction pick by distance from six tables; goto copies the original's shared tail, volatile divisor keeps div
+0x000eab00,m1_SlotFill0EAB00,Structurally compared,src/game/m1_606.c,build/obj_m1/m1_606.obj,,fill draw slot from source record; volatile locals keep the (i*3+0x6F)<<4 and (i+0x32)*40 addressing
