@@ -1977,3 +1977,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - skip 0x1A5210 (screen quad setup): callees 0x1A3FB0/0x1A40A0 take float args in XMM1/XMM3 registers.
 - skip 0x118DC0: switch-case fragments of a larger function (starts with jmp self, jumps back to 0x118D6C/0x118D77).
 - skip 0x166750 (camera follow smoothing): ucomiss+lahf float != 0 tests (known skip class).
+- skip 0x30720: loop-body fragment of a larger function (no prologue, ebx/esi/edi/ebp live on entry).
+- skip 0x934B0: fragment (pops esi/frame it never set up; tail of a larger function).
+- 0x8C770 (packed node record loader): deferred; rotated loop with the header parse duplicated before and inside the loop, table call via 0x2E10E8 plus a per-type function pointer.
