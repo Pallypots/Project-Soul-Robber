@@ -1833,3 +1833,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x40F00 skip: /GS digit drawer, inline variable-size memset plus segment byte stores (long).
 - 0x126EF0 skip: same force-block opening as 0x127470/0x126090 (shared 0x11 exit laid out first by the original).
 - 0xAEFA0 done (m1_584.c).
+- 0xABD70 park (WIP m1_585_wip.c in scratchpad): light cue for object 8; all calls match except layout: cl places the shared send block (go) right after step 11's preset instead of after step 13's. _mm_cvtt_ss2si keeps cvttss2si (no _ftol).
+- 0x18F150 skip: arg-slot reuse for float temps plus callees with XMM2 float inputs (0x18E540).
+- 0x4B320 skip: name-entry grid menu with cross-jumped cursor tails (jmp into sibling blocks).
+- 0x1AF660 skip: quaternion/matrix build with unsigned->float x87 fixups and inline sqrt normalisation (long).
