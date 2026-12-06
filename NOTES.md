@@ -1915,3 +1915,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_610 PASS: 0x1060B0 (alias sub_000CF330b; was 'cl joins the two tail calls').
 - m1_611 PASS: 0xEB3A0 (aliases sub_000CF490b/sub_000D0200b on one branch keep cl from sharing the tail pair).
 - m1_612 PASS: 0xC4AB0 (alias sub_001ADBA0b on the else branch; was 'cl merges into a selected source').
+- m1_613 PASS: 0xD2C40, 0xD2CC0 (always-true null test on &p->chargeE04: 'int32_t *volatile c = &p->field; if (c) *c = n;'; alias sub_00171CD0b stops the hoist; volatile k = 10 keeps 'sub esi,10').
