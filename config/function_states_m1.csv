@@ -1694,3 +1694,4 @@ va,name,state,source,obj,waivers,notes
 0x00120a90,m1_DamageMsg120A90,Structurally compared,src/game/m1_644.c,build/obj_m1/m1_644.obj,,damage message; regargs callees as normal params
 0x000fd420,m1_HelperHit0FD420,Structurally compared,src/game/m1_645.c,build/obj_m1/m1_645.obj,,helper hit message; two byte-indexed switches; 0xF3BF0b alias
 0x00176a10,m1_FoeTurn176A10,Structurally compared,src/game/m1_646.c,build/obj_m1/m1_646.obj,,enemy turn and lunge decision; goto step/check for shared tails; 0x176970 regargs o=ESI
+0x000f8d40,m1_TrioMove0F8D40,Structurally compared,src/game/m1_647.c,build/obj_m1/m1_647.obj,,trio boss turn toward others; regargs o=EAX
