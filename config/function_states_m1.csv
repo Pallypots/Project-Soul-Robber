@@ -1734,3 +1734,4 @@ va,name,state,source,obj,waivers,notes
 0x000fdd70,m1_HelperStep0FDD70,Structurally compared,src/game/m1_682.c,build/obj_m1/m1_682.obj,,stack arg o; helper global 0x003F611C; switch on 0x000F3B50 (table 0xFE02C)
 0x000f37b0,m1_SpawnKind0F37B0,Structurally compared,src/game/m1_683.c,build/obj_m1/m1_683.obj,,stack args (kind a b c); hang loop when the pool is missing; 0x000F3140 inlined as a static switch for the copy count; kinds 12/13 call 0x00104C90 under two names
 0x001684f0,m1_FlyerThink1684F0,Structurally compared,src/game/m1_684.c,build/obj_m1/m1_684.obj,,stack args (o s); x87 distance/angle results kept in locals; case 0 falls into case 1
+0x0016ebe0,m1_FlyerMove16EBE0,Structurally compared,src/game/m1_685.c,build/obj_m1/m1_685.obj,,stack args (o s); 0x0016C690 takes s in EAX; the hover-lift factor shares one multiply tail (written as a factor select)
