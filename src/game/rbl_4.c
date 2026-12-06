@@ -199,3 +199,98 @@ void rbl_Choose1441E0(RblOwner *o, RblEnemy *e)
     }
     sub_00113040(o, e, st);
 }
+
+/* Views used by 0x00144460: turn node fields as floats, and the animation clock. */
+typedef struct RblTurn4 { uint8_t unk00[0x10]; float f10, f14; } RblTurn4;
+typedef struct RblClip4 { uint8_t unk00[0xC4]; float lenC4; uint8_t unkC8[0xD8 - 0xC8]; float nowD8; } RblClip4;
+typedef struct RblAnim4 { uint8_t unk00[0x14]; RblClip4 *clip14; } RblAnim4;
+void sub_00113480(void *e, int k);
+
+/* 0x00144460: guard step. The work value +0x14 rises by 0.1 per frame (cap 255); the
+   enemy turns by one degree per frame during set frames of its animation (0-26, 66-98
+   and 132-140 on side 1; 0-26, 86-129 and 195-200 on side 0). Then the next state: 3
+   when check 0 holds; 4 for a side-0 enemy with work bit 2; at 180 or more a side-0
+   enemy counts to 10 between 4 and 8, a side-1 enemy goes to 8; below that a side-1
+   enemy near the player with the cooldown over (unless 0x000CF560(7)) goes to 8 at 130
+   or more while facing 30-150 degrees, or marks work bit 1 and goes to 8 when hurt past
+   half or after checks 4 / 5; otherwise checks 3 (table), 4 and 5 (side 1, marking only
+   when hurt past half on 5) or 1 (table), 2 and 5 (side 0) lead to a marked 8. When no
+   check holds the state is kept. Stack args (o e). */
+void rbl_Guard144460(RblOwner *o, RblEnemy *e)
+{
+    RblEWork *w = e->work;
+    float *v = &w->f14;
+    RblTurn4 *t;
+    RblClip4 *c;
+    float f, a1, a2, a3, a4, x, y;
+    int st;
+
+    sub_00113C60(v, a50_frameUnits * 0.100000001f, 255.0f);
+    c = ((RblAnim4 *)o->anim30)->clip14;
+    f = c->nowD8 / c->lenC4;
+    t = (RblTurn4 *)sub_001133E0(e, 3);
+    if (e->u20.b[0] & 1) {
+        a1 = 66.0f;
+        a2 = 98.0f;
+        a3 = 132.0f;
+        a4 = 140.0f;
+    } else {
+        a1 = 86.0f;
+        a2 = 129.0f;
+        a3 = 195.0f;
+        a4 = 200.0f;
+    }
+    y = 0.0f;
+    if ((f >= 0.0f && 26.0f >= f) || (f >= a1 && a2 >= f) || (f >= a3 && a4 >= f)) {
+        x = a50_frameUnits * 0.0174532924f;
+        t->f10 = x;
+        y = 0.0f - x;
+    } else {
+        t->f10 = y;
+    }
+    t->f14 = y;
+    if (r3b_disp31DBBC[0](o, e, &r3b_recs279848[0])) {
+        st = 3;
+    } else if ((e->work->flags04 & 4) && !(e->u20.b[0] & 1)) {
+        st = 4;
+    } else if (*v >= 180.0f) {
+        if (!(e->u20.b[0] & 1) && w->i1C >= 10) {
+            st = 4;
+            w->i1C = 0;
+        } else {
+            w->i1C++;
+            st = 8;
+        }
+    } else if (e->u20.b[0] & 1) {
+        if (30.0f > e->f100 && 0.0f >= b10_f3F7504 && !sub_000CF560(&g_stats, 7)) {
+            if (*v >= 130.0f && e->angFC >= 0.523598790f && 2.61799383f >= e->angFC) {
+                st = 8;
+            } else if (e->maxHp270 * 0.5f >= e->hp274) {
+                w->flags04 |= 2;
+                st = 8;
+            } else if (r3b_Dispatch143740(4, e, o) || r3b_Dispatch143740(5, e, o)) {
+                w->flags04 |= 2;
+                st = 8;
+            } else {
+                return;
+            }
+        } else if (r3b_disp31DBBC[3](o, e, &r3b_recs279848[3]) || r3b_Dispatch143740(4, e, o)) {
+            w->flags04 |= 2;
+            st = 8;
+        } else if (!r3b_Dispatch143740(5, e, o)) {
+            return;
+        } else {
+            st = 8;
+            if (e->maxHp270 * 0.5f >= e->hp274)
+                w->flags04 |= 2;
+        }
+    } else if (r3b_disp31DBBC[1](o, e, &r3b_recs279848[1]) || r3b_Dispatch143740(2, e, o)
+               || r3b_Dispatch143740(5, e, o)) {
+        w->flags04 |= 2;
+        st = 8;
+    } else {
+        return;
+    }
+    sub_00113480(e, 3);
+    sub_00113040(o, e, st);
+}
