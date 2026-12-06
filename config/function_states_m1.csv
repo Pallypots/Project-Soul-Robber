@@ -1698,3 +1698,4 @@ va,name,state,source,obj,waivers,notes
 0x00100120,m1_PlIdleB100120,Structurally compared,src/game/m1_648.c,build/obj_m1/m1_648.obj,,helper idle reaction pick; per-branch 0x100020 aliases; goto mid shared load; volatile five
 0x000f59f0,m1_BossInitF59F0,Structurally compared,src/game/m1_649.c,build/obj_m1/m1_649.obj,,boss body setup; regargs o=ESI
 0x001067e0,m1_OrbitStep1067E0,Structurally compared,src/game/m1_650.c,build/obj_m1/m1_650.obj,,orbiting body step; three stage-mode calls; regargs o=ESI
+0x0010cb60,m1_DriftStep10CB60,Structurally compared,src/game/m1_651.c,build/obj_m1/m1_651.obj,,drifting body step; inlined add3; regargs o=EBX

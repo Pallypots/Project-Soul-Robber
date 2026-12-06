@@ -1980,3 +1980,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - skip 0x30720: loop-body fragment of a larger function (no prologue, ebx/esi/edi/ebp live on entry).
 - skip 0x934B0: fragment (pops esi/frame it never set up; tail of a larger function).
 - 0x8C770 (packed node record loader): deferred; rotated loop with the header parse duplicated before and inside the loop, table call via 0x2E10E8 plus a per-type function pointer.
+- 0xA2630: skipped, ucomiss+lahf
