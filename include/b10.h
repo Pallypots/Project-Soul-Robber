@@ -18,28 +18,37 @@ typedef struct B10Ctl {
     int16_t  w1C8;           /* +0x1C8 */
 } B10Ctl;
 
-typedef struct B10Res { uint8_t unk00[0x30]; void *handle; /* +0x30 */ } B10Res;
+typedef struct B10Res { uint8_t unk00[0x30]; void *handle; /* +0x30 */ uint8_t unk34[0x64 - 0x34]; float f64; /* +0x64 */ } B10Res;
 
 typedef struct B10Entry { int32_t value; uint8_t unk04[0x50]; } B10Entry; /* 0x54 bytes */
 
 /* Object at *0x003F6130 (Hypothesis: a second menu screen). */
 typedef struct B10Scr {
-    uint8_t  unk000[0x8C];
+    uint8_t  unk000[0x6C];
+    int32_t  i6C;            /* +0x6C state */
+    uint8_t  unk070[0x8C - 0x70];
     B10Res  *res8C;          /* +0x8C */
     B10Res  *res90;          /* +0x90 */
     uint8_t  unk094[0xD8 - 0x94];
     B10Entry entries[1];     /* +0xD8, 0x54-byte records */
-    uint8_t  unk12C[0x1A8 - 0x12C];
+    uint8_t  unk12C[0x198 - 0x12C];
+    float    v198[4];        /* +0x198 */
     int16_t  w1A8;           /* +0x1A8 */
     uint8_t  unk1AA[2];
     float    f1AC;           /* +0x1AC */
-    uint8_t  unk1B0[0x1C0 - 0x1B0];
+    int32_t  i1B0;           /* +0x1B0 */
+    float    t1B4;           /* +0x1B4 sequence timer */
+    int32_t  phase1B8;       /* +0x1B8 */
+    int32_t  sub1BC;         /* +0x1BC */
     int32_t  i1C0;           /* +0x1C0 */
     uint8_t  unk1C4[0x20C - 0x1C4];
     int32_t  i20C;           /* +0x20C */
     uint8_t  unk210[0x224 - 0x210];
     uint8_t  sub224[4];      /* +0x224 */
 } B10Scr;
+
+/* Object with a position at +0x60 (only the touched field). */
+typedef struct B10Pos { uint8_t unk00[0x60]; float pos60[4]; } B10Pos;
 
 extern B10Ctl *b10_ctl;      /* 0x003F6128 */
 extern void   *b10_res3F612C;/* 0x003F612C */
