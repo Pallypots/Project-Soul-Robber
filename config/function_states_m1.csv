@@ -1651,3 +1651,4 @@ va,name,state,source,obj,waivers,notes
 0x000eab00,m1_SlotFill0EAB00,Structurally compared,src/game/m1_606.c,build/obj_m1/m1_606.obj,,fill draw slot from source record; volatile locals keep the (i*3+0x6F)<<4 and (i+0x32)*40 addressing
 0x000e16e0,m1_SlotFill0E16E0,Structurally compared,src/game/m1_606.c,build/obj_m1/m1_606.obj,,slot fill with given index and size; volatile steps keep (i*3+0x6F)<<4 and (i*5+0xFA)*8
 0x000a2fb0,m1_RoomPlace0A2FB0,Structurally compared,src/game/m1_607.c,build/obj_m1/m1_607.obj,,room entry placement and facing; alias sub_001ADBA0b keeps the twin reverse branches apart
+0x000a95e0,m1_DropPickups0A95E0,Structurally compared,src/game/m1_608.c,build/obj_m1/m1_608.obj,,drop pickups for a defeated object; volatile id keeps the equality chains
