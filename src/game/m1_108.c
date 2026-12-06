@@ -220,8 +220,8 @@ void m1_IntroStep100AD0(void *o, M1Step108C *h)
         sub_000F3D10(o, h, 0x22);
 }
 
-typedef struct M1Node108 { uint8_t unk00[0x20]; uint8_t *mtx20; uint8_t unk24[0x54 - 0x24]; float yaw54; } M1Node108;
-typedef struct M1Rec108B { M1Node108 *node00; uint8_t unk04[0x24 - 4]; float off24[4]; uint8_t unk34[0x58 - 0x34]; } M1Rec108B;
+typedef struct M1Node108 { uint8_t unk00[0x20]; uint8_t *mtx20; uint8_t unk24[0x50 - 0x24]; float rot50; float yaw54; } M1Node108;
+typedef struct M1Rec108B { M1Node108 *node00; uint8_t unk04[0x24 - 4]; float off24[4]; uint8_t unk34[0x40 - 0x34]; float speed40; float pos44[4]; uint8_t unk54[0x58 - 0x54]; } M1Rec108B;
 extern M1Rec108B m1_recs3FE0C0[3];
 extern uint8_t m1_pt32B808[];
 void *sub_000A42A0(int id);
@@ -260,6 +260,100 @@ void m1_TurretTurn17F860(void)
     sub_001ADA40(n, (float *)(e->mtx20 + 0x40));
     sub_000F5D40(n + 12, (float *)((uint8_t *)sub_0001D0F0(a, 4) + 0x70));
     sub_001ADAF0(n + 12, n + 12, m1_recs3FE0C0[2].off24);
+}
+
+extern int32_t r3d_i3FE0B8;
+extern float m1_fps42C964;
+extern const int32_t m1_turretPart27A78C[];
+float rfl_ActorHeading(void *o);
+float sub_001A3EE0(float a);                                  /* sin */
+float sub_001A3ED0(float a);                                  /* cos */
+float sub_001B2770(const float *a, const void *b);            /* distance */
+void  sub_000F5ED0(float *a);                                 /* wrap angle */
+
+/* 0x0017F4A0: turret drive (while 0x3FE0B8 is set): turn the base toward the player by at most
+ * 0.9 degrees per frame, then back off by 19 degrees when it points more than that away from
+ * point 0x32B808; ease the speed toward the player distance (within 76: between 22 and the
+ * distance; else toward 35) at 17 per second; move the base along its heading, rebuild its
+ * matrix at part 2, and carry the two followers (parts 3 and 4) with the same rotation. */
+void m1_TurretDrive17F4A0(void)
+{
+    M1Node108 *e;
+    M1Rec108B *r;
+    void *a;
+    float lim, s, d, h, sp;
+    float v[4];
+    float *m;
+    float *n;
+    int i, k;
+    if (!r3d_i3FE0B8)
+        return;
+    a = sub_000A42A0(0x15);
+    e = m1_recs3FE0C0[0].node00;
+    lim = m1_frameTime42C858 * 0.0157079641f;
+    r = &m1_recs3FE0C0[0];
+    s = sub_000F7720(e, (uint8_t *)g_playerObj + 0x60);
+    if (s > lim)
+        s = lim;
+    else if (0.0f - lim > s)
+        s = 0.0f - lim;
+    e->yaw54 += s;
+    sub_000F5ED0(&e->yaw54);
+    d = sub_000F7720(e, m1_pt32B808);
+    if (d > 0.331612557f)
+        e->yaw54 += d - 0.331612557f;
+    else if (-0.331612557f > d)
+        e->yaw54 += d + 0.331612557f;
+    sub_000F5ED0(&e->yaw54);
+    d = sub_001B2770((float *)(e->mtx20 + 0x70), (uint8_t *)g_playerObj + 0x60);
+    sp = m1_recs3FE0C0[0].speed40;
+    if (76.0f > d) {
+        if (d > sp) {
+            m1_recs3FE0C0[0].speed40 = 17.0f / m1_fps42C964 + sp;
+            if (m1_recs3FE0C0[0].speed40 > 76.0f)
+                m1_recs3FE0C0[0].speed40 = 76.0f;
+        } else if (sp > d) {
+            sp -= 17.0f / m1_fps42C964;
+            m1_recs3FE0C0[0].speed40 = sp;
+            if (22.0f > sp)
+                m1_recs3FE0C0[0].speed40 = 22.0f;
+        }
+    } else if (35.0f > sp) {
+        m1_recs3FE0C0[0].speed40 = 17.0f / m1_fps42C964 + sp;
+        if (m1_recs3FE0C0[0].speed40 > 35.0f)
+            m1_recs3FE0C0[0].speed40 = 35.0f;
+    } else if (sp > 35.0f) {
+        sp -= 17.0f / m1_fps42C964;
+        m1_recs3FE0C0[0].speed40 = sp;
+        if (35.0f > sp)
+            m1_recs3FE0C0[0].speed40 = 35.0f;
+    }
+    h = rfl_ActorHeading(e);
+    v[0] = sub_001A3EE0(h) * m1_recs3FE0C0[0].speed40;
+    v[2] = sub_001A3ED0(h) * m1_recs3FE0C0[0].speed40;
+    v[3] = 0.0f;
+    v[1] = 0.0f;
+    sub_001ADAF0(m1_recs3FE0C0[0].pos44, (float *)(e->mtx20 + 0x70), v);
+    m = (float *)(e->mtx20 + 0x40);
+    sub_001AD940(m);
+    sub_001AD8E0(m, m, e->yaw54);
+    sub_000F5D40(m + 12, (float *)((uint8_t *)sub_0001D0F0(a, 2) + 0x70));
+    sub_001ADAF0(m + 12, m + 12, m1_recs3FE0C0[0].off24);
+    for (i = 0; i < 2; i++) {
+        if (i == 0) {
+            r = &m1_recs3FE0C0[1];
+            k = 1;
+        } else if (i == 1) {
+            r = &m1_recs3FE0C0[2];
+            k = 2;
+        }
+        n = (float *)(r->node00->mtx20 + 0x40);
+        sub_001ADA40(n, (float *)(e->mtx20 + 0x40));
+        sub_000F5D40(n + 12, (float *)((uint8_t *)sub_0001D0F0(a, m1_turretPart27A78C[k]) + 0x70));
+        sub_001ADAF0(n + 12, n + 12, r->off24);
+        sub_000F5D40(&r->node00->rot50, &e->rot50);
+        sub_001ADAF0(r->pos44, (float *)(r->node00->mtx20 + 0x70), v);
+    }
 }
 
 typedef struct M1Rig108S {
