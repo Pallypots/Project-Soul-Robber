@@ -1825,3 +1825,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x150000 skip: not a function entry (shared tail chunk starting with mov [ebx],eax; regs set by the caller).
 - 0x11F640 done (m1_581.c): local initialised float[26][4] table reproduces the stack stores.
 - 0x140900 done (m1_582.c): non-flag branch first in step 2; shared leave tail via mode var.
+- 0x112D30 skip: fucompi+lahf float-equality test (hard class).
+- 0x23020 skip: ucomiss+lahf (hard class).
+- 0x1BC320 skip for now: D3D draw setup with inlined render-state stores, register-arg D3D calls and unsigned->float fixups (long).
+- 0x1A8B60 done (m1_583.c, PASS* with 2 waivers: merged 16-bit zero stores; sub vs lea for the record base). R4ePad in include/r4e.h now has the full pad layout (state, sticks, edges, analog holds, plug flags); all 55 functions in r4e.h includers rechecked PASS.

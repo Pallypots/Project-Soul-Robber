@@ -266,11 +266,32 @@ R4eTexHdr *r4e_WrapDepthBuffer(void);                 /* 0x001A70A0 */
 
 /* ------------------------------------------------------------ render init and pads (0x001A7640..0x001A8B53) */
 typedef struct R4eLockedRect { int32_t pitch; uint8_t *bits; } R4eLockedRect;
+typedef struct R4ePadState { /* pad state as copied from XInputGetState, 0x16 bytes */
+    uint16_t buttons00;       /* +0x00 digital buttons */
+    uint8_t  analog02[8];     /* +0x02 analog buttons */
+    int16_t  thumb0A[4];      /* +0x0A LX, LY, RX, RY */
+    uint8_t  unk12[4];
+} R4ePadState;
 typedef struct R4ePad {       /* 0x0040B9A8 x4, 0x11C bytes (same records as R4dPad11C) */
-    uint8_t  unk00[0xB6];
+    union {
+        R4ePadState raw00;    /* +0x00 last state (its tail is overwritten by axis14[0]) */
+        struct { uint8_t unk00[0x14]; float axis14[4]; };   /* +0x14 sticks, -1..1 with dead zone */
+    };
+    uint16_t prev24;          /* +0x24 buttons last poll */
+    uint8_t  unk26[2];
+    int32_t  on28[8];         /* +0x28 analog buttons held */
+    uint16_t edge48;          /* +0x48 buttons newly pressed */
+    uint8_t  unk4A[2];
+    int32_t  hit4C[8];        /* +0x4C analog buttons newly pressed */
+    uint8_t  unk6C[4];
+    int32_t  f70;             /* +0x70 cleared on unplug */
+    uint8_t  unk74[0xB2 - 0x74];
+    uint16_t wB2, wB4;        /* +0xB2 cleared on unplug */
     uint8_t  capsB6[0x1A];    /* +0xB6 capabilities */
     void    *hD0;             /* +0xD0 device handle */
-    uint8_t  unkD4[0x11C - 0xD4];
+    int32_t  insertedD4;      /* +0xD4 plugged in this poll */
+    int32_t  removedD8;       /* +0xD8 unplugged this poll */
+    uint8_t  unkDC[0x11C - 0xDC];
 } R4ePad;
 extern float   r4e_depth40AE88[4];
 extern float   r4e_g361AE0;
