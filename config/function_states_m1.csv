@@ -1665,3 +1665,4 @@ va,name,state,source,obj,waivers,notes
 0x00062080,m1_CurveEval62080,Structurally compared,src/game/m1_615.c,build/obj_m1/m1_615.obj,,cubic spline evaluate; hand x4 unroll with volatile biased walk pointers, volatile zero gives jl/jge
 0x00188d00,m1_RigRebuild188D00,Structurally compared,src/game/m1_616.c,build/obj_m1/m1_616.obj,,rig matrix rebuild; volatile row count + do-while keeps the 3-row loop
 0x0005ab70,m1_PartApply5AB70,Structurally compared,src/game/m1_617.c,build/obj_m1/m1_617.obj,,apply to part and chain; volatile kind keeps the 12..13 range, volatile chain flag keeps one call
+0x0017ffb0,m1_TurretStage17FFB0,Structurally compared,src/game/m1_618.c,build/obj_m1/m1_618.obj,,turret stage start; volatile k keeps the 0..5 range test
