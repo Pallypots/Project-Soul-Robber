@@ -1712,3 +1712,4 @@ va,name,state,source,obj,waivers,notes
 0x001892e0,m1_AiFxStep1892E0,Structurally compared,src/game/m1_662.c,build/obj_m1/m1_662.obj,,AI effect script step; volatile loop bound keeps the axis loops; tail jmp to 0x188C80
 0x0010fd50,m1_AiPick10FD50,Structurally compared,src/game/m1_663.c,build/obj_m1/m1_663.obj,,AI move pick by range/health; XMM0 angle return via __m128; aliases keep the state-2 call apart; regargs o=EAX
 0x00169f30,m1_WaypointTurn169F30,Structurally compared,src/game/m1_664.c,build/obj_m1/m1_664.obj,,waypoint turn/walk step machine
+0x000c5f80,m1_ShootAt0C5F80,Structurally compared,src/game/m1_665.c,build/obj_m1/m1_665.obj,,shot aim and fire; CF2C0 alias keeps the plain calls apart
