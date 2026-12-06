@@ -1955,3 +1955,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - acb_5 PASS: 0xF4B40 boss hit (first try).
 - m1_625 PASS: 0xCD180 stick spin gesture (0xCCC90 is the stick quadrant reader, called with the slot in EDX but takes nothing).
 - m1_626 PASS: 0x13DF90 (was skip, cross-jumped). Gotos into a shared reset/go tail plus a volatile copy of the state argument.
+- 0x14CDE0 retried (alias for the second SetState call stops merging): cl still places the weak-hit block before the common tail (goto form) or between (if/else + goto); orig puts it last.
+- m1_627 PASS: 0x18C7A0 (was skip). Case layout follows source order; table indices follow case values.
