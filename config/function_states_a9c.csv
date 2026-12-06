@@ -26,3 +26,4 @@ va,name,state,source,obj,waivers,notes
 0x0019E690,a9c_SessionSetup,Structurally compared,src/game/a9c_4.c,build/obj_a9c/a9c_4.obj,data:fconst:1.0;imm:0x3f800000,modern cl stores the float constant as an integer immediate instead of an .rdata load; record layouts Hypothesis
 0x0019E8B0,a9c_CtrlApplyFlag,Structurally compared,src/game/a9c_4.c,build/obj_a9c/a9c_4.obj,,record layouts Hypothesis
 0x00196AE0,a9c_FreeBlocks401828,Structurally compared,src/game/a9c_5.c,build/obj_a9c/a9c_5.obj,,record layouts Hypothesis
+0x0019a040,a9c_GroupBusy19A040,Structurally compared,src/game/a9c_7.c,build/obj_a9c/a9c_7.obj,,voice group busy test; volatile pointer keeps the inlined signed pointer range check, volatile g keeps the hang range test, switch gives dec/sub
