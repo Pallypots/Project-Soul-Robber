@@ -1765,3 +1765,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x110730 m1_MinBossTrack110730 PASS (m1_554.c; header band188 added). 0xF11F0 m1_SpinRelease0F11F0 PASS (m1_555.c).
 - skip 0x10AD90 (walker step): cl puts the waypoint-spread else-branch after the common tail whatever the branch order/goto form; draft in scratchpad m1_557_try.c. Its constants are .data globals 0x319914-0x319930 (symbols added).
 - 0x18F60 m1_SegFraction018F60 PASS (m1_557.c): register inputs + XMM0 result written as an ordinary function. Full check 6601/6601.
+- 0x2EBC0 sub_0002EBC0 PASS (r1h_3.c): debug menu value row; r1h.h item gains value10; obj_r1h rebuilt as build_all batches, only waived diffs.

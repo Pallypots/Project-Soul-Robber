@@ -91,3 +91,41 @@ void *r1h_NodeRows(void *ctx, R1hMenu *m, int *px, int *py, int mode)
         return sub_0003F780(ctx, m, mode);
     }
 }
+
+/* 0x0002EBC0: draw one value row of a debug menu: the item's name and, by its
+   kind, its value as a number (2), hex (3), float (6) or on/off (5); other
+   kinds draw the name alone.  The row is lit when the item has a submenu or is
+   kind 1.  regargs: it=ECX px=EBX py=EDI hilite=ESI (ctx x y on the stack). */
+__declspec(noinline) void *sub_0002EBC0(void *ctx, int x, int y, int *px, int *py, int hilite, R1hMenuItem *it)
+{
+    int on;
+    intptr_t v;
+    const char *fmt;
+
+    if (!ctx)
+        return ctx;
+    if (!it)
+        return ctx;
+    on = 1;
+    if (!it->sub && it->flags != 1)
+        on = 0;
+    switch (it->flags) {
+    case 2:
+        v = it->value10.i;
+        fmt = r1h_fmt260984;
+        goto two;
+    case 3:
+        v = it->value10.i;
+        fmt = r1h_fmt260974;
+        goto two;
+    case 6:
+        return sub_0003E610(ctx, x, y, px, py, hilite, on, r1h_fmt260968, it->name, (double)it->value10.f);
+    case 5:
+        v = (intptr_t)(it->value10.i ? r1h_strOn260964 : r1h_strOff260960);
+        fmt = r1h_fmt260954;
+    two:
+        return sub_0003E610(ctx, x, y, px, py, hilite, on, fmt, it->name, v);
+    default:
+        return sub_0003E610(ctx, x, y, px, py, hilite, on, r1h_fmt26094C, it->name);
+    }
+}

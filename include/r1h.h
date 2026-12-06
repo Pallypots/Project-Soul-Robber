@@ -55,8 +55,10 @@ typedef R1hMenu R1hTreeMenu;
 typedef struct R1hMenuItem {
     const char *name;           /* +0x00 */
     void    *sub;               /* +0x04 submenu opened on accept */
-    uint32_t flags;             /* +0x08 bit 12: no submenu */
-    uint8_t  u0C[0x18];
+    uint32_t flags;             /* +0x08 bit 12: no submenu; also the value kind (2 int, 3 hex, 5 on/off, 6 float) */
+    uint8_t  u0C[4];
+    union { int32_t i; float f; } value10;  /* +0x10 */
+    uint8_t  u14[0x10];
 } R1hMenuItem;                  /* 0x24 bytes */
 typedef struct R1hMenuData {
     uint8_t  u00[8];
@@ -80,6 +82,11 @@ typedef struct R1hNodeEx {
 extern R1hMenuData r1h_nodeMenuData;            /* 0x00282A74 fixed rows of the node menu */
 extern const char r1h_fmt260954[];              /* 0x00260954 "name value" row */
 extern const char r1h_fmt26094C[];              /* 0x0026094C "name" row */
+extern const char r1h_fmt260984[];              /* 0x00260984 "name int" row */
+extern const char r1h_fmt260974[];              /* 0x00260974 "name hex" row */
+extern const char r1h_fmt260968[];              /* 0x00260968 "name float" row */
+extern const char r1h_strOn260964[];            /* 0x00260964 */
+extern const char r1h_strOff260960[];           /* 0x00260960 */
 int  sub_0003E9E0(R1hMenuData *d);              /* item count */
 void sub_0003EAF0(R1hMenuItem *it, int on);
 void *r1h_NodeRows(void *ctx, R1hMenu *m, int *px, int *py, int mode);   /* 0x0002EF30 */
