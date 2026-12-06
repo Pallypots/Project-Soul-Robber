@@ -1814,3 +1814,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0xE2480 done (m1_578.c).
 - 0xE44E0 done (m1_579.c); walk pointer at the slot's +0x1C field gave the original base.
 - 0x1BB240 done (r4b_10.c); separate case 0/1 and default bpp=4 arms give the original two blocks.
+- 0x127470 park (WIP m1_580_wip.c in scratchpad): flag 0x8000 test ah,ah/js MATCHES with `(int16_t)f < 0` (try on 0x126090/0x119690/0x16D940); only blocker left is cl moving the shared 0x11/1 call block to the end.
+- 0x126090 park again: flag test now matches ((int16_t)f<0), but cl still lays the 0x11 call block after the distance path (tried if/else, inverted, goto, forceinline helper).
+- 0x16D940 done (b16_5.c): (int16_t) sign test + forceinline tail helper; anim-done path first.

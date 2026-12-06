@@ -68,3 +68,4 @@ va,name,state,source,obj,waivers,notes
 0x00177fa0,b16_ETick,Structurally compared,src/game/b16_3.c,build/obj_b16/b16_3.obj,,
 0x001789c0,b16_EScale,Structurally compared,src/game/b16_3.c,build/obj_b16/b16_3.obj,,
 0x0016a2a0,b16_StateHop,Structurally compared,src/game/b16_4.c,build/obj_b16/b16_4.obj,,jump table on step (0 falls into 1); typed B16Model yaw54/vy88, B16Work f04; regarg call 169D30(EDI)
+0x0016d940,b16_TurnThenAttack16D940,Structurally compared,src/game/b16_5.c,build/obj_b16/b16_5.obj,,turn 1 deg/call toward work+0xC while the anim runs (beyond +-20 deg); then state 8 (with anim 0, flag 1) on work flag 0x8000 else 9, arm 0x2000 and save yaw. (int16_t) sign test gives test ah,ah/js; forceinline helper gives the duplicated tails
