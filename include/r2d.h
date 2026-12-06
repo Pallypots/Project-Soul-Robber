@@ -187,7 +187,7 @@ extern void   *aec_3F59D0;
 extern int32_t aec_3F59D4, aec_3F59DC, aec_3F59E4, aec_3F59E8, aec_3F59EC, aec_3F59F0;
 extern int32_t r2d_banks318680[7];     /* 0x00318680 slot indices (0x0004F5D0 family indexes 0x002C8900 with them) */
 extern const char *r2d_names3187A0[5]; /* 0x003187A0 */
-typedef struct R2dBank { uint8_t unk00[0x14]; uint8_t *data14; uint8_t *body18; } R2dBank;
+typedef struct R2dBank { void *ent00; int32_t prev04; int32_t cur08; int32_t arg0C; int32_t v10; uint8_t *data14; uint8_t *body18; } R2dBank;
 extern R2dBank aec_recs1C[5];          /* 0x003F59F8 */
 
 /* Active-object list: count and an array of 0x150-byte entries. */
