@@ -1837,3 +1837,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x18F150 skip: arg-slot reuse for float temps plus callees with XMM2 float inputs (0x18E540).
 - 0x4B320 skip: name-entry grid menu with cross-jumped cursor tails (jmp into sibling blocks).
 - 0x1AF660 skip: quaternion/matrix build with unsigned->float x87 fixups and inline sqrt normalisation (long).
+- 0xB05D0 done (m1_585.c): three-lever gate sequence; same skeleton as m1_584.
