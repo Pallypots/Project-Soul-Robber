@@ -1822,3 +1822,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x18B3A0 park (WIP m1_581_wip.c in scratchpad): case order 0xE,0x1A,0x10,0xD,0x12,0x2A,0xC matches the calls; blocker: cl tail-duplicates the shared flags-store + SetMode(mode) of 0xE/0x1A (tried mode var + label, split store label). Also needs fconst:2.0 waiver (x*2 -> x+x).
 - 0x1B9510 park (WIP r4b_11_wip.c in scratchpad): logic and cmov match; blocker: cl rematerialises the per-format constants as lea reg,[reg-k] (tried goto shared tail, extra span var).
 - 0x109C00 done (b10_6.c): alias splits the 0x19/0x1A calls; _mm_mul_ss for *2.
+- 0x150000 skip: not a function entry (shared tail chunk starting with mov [ebx],eax; regs set by the caller).
+- 0x11F640 done (m1_581.c): local initialised float[26][4] table reproduces the stack stores.
