@@ -52,3 +52,71 @@ void m1_StreamsMatch51110(const char *pat)
         out++;
     }
 }
+
+/* Object whose effect files are loaded by 0x368F0 (only the touched fields). */
+typedef struct M1FxList16 { uint8_t unk00[0x0C]; void *buf0C; } M1FxList16;
+typedef struct M1Mdl16 { uint8_t unk00[0x0C]; int32_t countC; } M1Mdl16;
+typedef struct M1FxObj16 {
+    uint8_t     unk000[0x30];
+    M1Mdl16    *mdl30;       /* +0x030 model with countC nodes */
+    uint8_t     unk034[0x12C - 0x34];
+    M1FxList16 *list12C;     /* +0x12C */
+} M1FxObj16;
+typedef struct M1FxFile16 { uint8_t unk00[8]; int32_t count8; uint8_t unk0C[4]; void *items10[1]; } M1FxFile16;
+extern const char r1d_srcName261534[];       /* 0x00261534 source file name */
+int   sub_000535F0(int a, int b, int c);
+void *sub_00053AB0(int size, int a, int tag);
+void *a50_AllocTop(const char *name, int tag);
+int   sub_00033FC0(int z, char *buf, int kind, const char *name);  /* regargs: z=EAX buf=ECX kind=EBX; builds the effect file path */
+M1FxFile16 *r1e_FileLoadHigh(const char *path, int a, int b);
+void  sub_00036860(M1FxObj16 *o, int kind, const char *name, void *item);
+void  sub_00053880(void *p);
+void *sub_00083140(M1Mdl16 *m, int i);
+void  a80_PairSetB(void *rec, void (*fn)(void));
+int   sub_00082F70(void *node, void (*fn)(void));
+void  sub_00082F40(void *node, void *rec);
+void  r1c_ObjRefreshMotion(void);
+void  a5b_CurSlotEndTemp(void);
+
+/* 0x000368F0: load the effect file of `name` (kind `kind`) for object o: make sure
+   the list at +0x12C exists, allocate its buffer, build the path (0x33FC0), add every
+   entry of the file (0x36860), then give each model node without the motion refresh
+   callback (0x356A0) a 0x10-byte record with it. Always returns 0. Calls 0x33FC0 with
+   z=EAX buf=ECX kind=EBX. */
+int m1_FxLoadFile368F0(M1FxObj16 *o, int kind, const char *name)
+{
+    char path[0x100];
+    M1FxFile16 *f;
+    uint8_t *rec;
+    void *node;
+    int i, n;
+
+    if (o == 0) return 0;
+    sub_000535F0(-1, kind, (int)name);
+    if (o->list12C == 0) {
+        o->list12C = sub_00053AB0(0x10, 0, 0xD34);
+        sub_0003D860(o->list12C);
+    }
+    o->list12C->buf0C = a50_AllocTop(r1d_srcName261534, 0xD38);
+    sub_00033FC0(0, path, kind, name);
+    f = r1e_FileLoadHigh(path, 0, 0);
+    if (f) {
+        n = f->count8;
+        for (i = 0; i < n; i++) sub_00036860(o, kind, name, f->items10[i]);
+        sub_00053880(f);
+    }
+    if (o->mdl30) {
+        rec = sub_00053AB0(o->mdl30->countC << 4, 0, 0xD50);
+        for (i = 0; i < o->mdl30->countC; i++) {
+            node = sub_00083140(o->mdl30, i);
+            a80_PairSetB(rec, r1c_ObjRefreshMotion);
+            if (node && !sub_00082F70(node, r1c_ObjRefreshMotion)) {
+                a80_PairSetB(rec, r1c_ObjRefreshMotion);
+                sub_00082F40(node, rec);
+            }
+            rec += 0x10;
+        }
+    }
+    a5b_CurSlotEndTemp();
+    return 0;
+}
