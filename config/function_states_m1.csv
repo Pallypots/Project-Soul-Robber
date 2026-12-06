@@ -1706,3 +1706,4 @@ va,name,state,source,obj,waivers,notes
 0x000eb640,m1_BossPuffEB640,Structurally compared,src/game/m1_656.c,build/obj_m1/m1_656.obj,,lasting boss puff; twin of 0xEB840
 0x00134fa0,m1_RigStep134FA0,Structurally compared,src/game/m1_657.c,build/obj_m1/m1_657.obj,,rig body per-frame update; tail jmp to 0x88190 reproduced
 0x00166ff0,m1_HeadTurn166FF0,Structurally compared,src/game/m1_658.c,build/obj_m1/m1_658.obj,,head turn toward target; uninitialised default pos kept
+0x001890f0,m1_AiFxStart1890F0,Structurally compared,src/game/m1_659.c,build/obj_m1/m1_659.obj,,start AI effect slot
