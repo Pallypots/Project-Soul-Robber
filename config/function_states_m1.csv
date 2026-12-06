@@ -1685,3 +1685,4 @@ va,name,state,source,obj,waivers,notes
 0x0002c3c0,m1_HudItemKey2C3C0,Structurally compared,src/game/m1_635.c,build/obj_m1/m1_635.obj,,item/key sequence switches, item sprite, key prompt, gauge
 0x000f6fe0,m1_PlCarry0F6FE0,Structurally compared,src/game/m1_636.c,build/obj_m1/m1_636.obj,,carried-object reaction pick; goto load for shared table loads; regargs o=EDI
 0x000ce020,m1_BoneFadeCE020,Structurally compared,src/game/m1_637.c,build/obj_m1/m1_637.obj,,bone blend fade cycle; fallthrough switch; regargs e=EAX
+0x0012e040,m1_WalkPickNext12E040,Structurally compared,src/game/m1_638.c,build/obj_m1/m1_638.obj,,walker next waypoint; volatile 0x38 size; regargs o=EAX
