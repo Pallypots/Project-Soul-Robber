@@ -1973,3 +1973,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_633 PASS: 0x140C20 (was hard). Volatile t steps (t = r >= 1; t = t - 1; t = t & -7; st = t + 0x12) keep the orig's setge/dec/and; !(*w <= 20) gives the jb test.
 - 0x51020 (archive path lookup, recursive /GS): hard, cl merges the return-0/return-1 cookie exits (tried volatile r on either exit, goto found, swapped branch); same class as 0x4F980.
 - skip 0x11C030: mid-function fragment (jumps back into 0x11BE50/0x11BFAF, no prologue).
+- 0x8C4D0 (drop duplicate tree siblings): hard, layout: cl puts the shared skip 'a = next(a)' block before the epilogue, original after it (tried for/goto skip, do-while rotation; unlink alias 0x7F2B0b fixed the merged unlink call).
