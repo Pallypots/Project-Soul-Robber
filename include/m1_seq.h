@@ -34,19 +34,22 @@ typedef struct M1Actor260 {
     union { float bounces94; float scale94; }; /* +0x094 bounces (0xA6040); bob/scale in 0xA6770 */
     union { float t98; float spin98; };        /* +0x098 timer; spin rate in 0xA6770 */
     union { float f9C; float hops9C; };        /* +0x09C scale; bounce count in 0xA6770 */
-    uint8_t unk0A0[0xD0 - 0xA0];
+    float   vA0[4];            /* +0x0A0 */
+    uint8_t unk0B0[0xD0 - 0xB0];
     int32_t bitD0;             /* +0x0D0 story bit set when collected */
     uint8_t unk0D4[4];
     void   *modelD8;           /* +0x0D8 */
     uint8_t unk0DC[0x100 - 0xDC];
     float   f100;              /* +0x100 timer */
     float   f104;              /* +0x104 second timer */
-    uint8_t unk108[0x11C - 0x108];
+    float   f108;              /* +0x108 third timer */
+    uint8_t unk10C[0x11C - 0x10C];
     uint32_t flags11C;         /* +0x11C bit 0x1000 = keep the partner shown */
     union { int32_t id120; struct M1Pool150 *obj120; }; /* +0x120 handle, or the spawned pool object */
     uint8_t unk124[0x14C - 0x124];
     int32_t h14C;              /* +0x14C attached handle */
-    uint8_t unk150[0x15C - 0x150];
+    int32_t h150;              /* +0x150 attach handle */
+    uint8_t unk154[0x15C - 0x154];
     float   box15C[8][4];      /* +0x15C local box corners */
     float   box1DC[8][4];      /* +0x1DC world box corners */
     int32_t i25C;              /* +0x25C */

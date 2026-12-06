@@ -1862,3 +1862,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x11B2F0 skip: enemy hit handler (436 insns); 0x11B4A3 pushes two args then jumps into another case's call at 0x11B68A (cross-jumped call sequence).
 - 0x13AD50 skip: sibling hit handler (410 insns); pushes args then jumps to shared calls at 0x13B1EC/0x13B1BF (cross-jumped call sequences).
 - 0x95660 done (m1_594.c): partner wave; size override 0x25B. Steps 11/21 share one call (cross-jump): 'n = 1; goto motion' with n volatile stops cl copying the shared block back; case 10 written with gotos keeps the tail last. M1Actor260 gained f104 and flags11C (482/484/485/502/586 rechecked).
+- 0xAA500 skip: screen-effect layer update; EBX/EBP/EDI pushed after the first flag test (shrink-wrapped).
+- 0x98460 done (m1_595.c): partner chase; push edi after the switch range check is reproduced by cl (not a blocker). Union param M1Arg595 gives 0xDFD40's first result the argument slot; case 55 jumps into case 12's 'state = 0x14' via goto far. M1Actor260 gained vA0, f108, h150 (includers rechecked 10/10).

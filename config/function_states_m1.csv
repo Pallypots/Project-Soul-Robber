@@ -1632,3 +1632,4 @@ va,name,state,source,obj,waivers,notes
 0x000bf810,m1_JackClimbBF810,Structurally compared,src/game/m1_592.c,build/obj_m1/m1_592.obj,,player state step (+0xE0) with a shared grunt-sound tail; sibling of m1_JackLaunchBFDE0
 0x000812b0,m1_BvhSplit0812B0,Structurally compared,src/game/m1_593.c,build/obj_m1/m1_593.obj,,Collision tree split into 8 cubes; recursive
 0x00095660,m1_PartnerWave95660,Structurally compared,src/game/m1_594.c,build/obj_m1/m1_594.obj,,Partner actor wave sequence
+0x00098460,m1_PartnerChase98460,Structurally compared,src/game/m1_595.c,build/obj_m1/m1_595.obj,,Partner actor chase sequence
