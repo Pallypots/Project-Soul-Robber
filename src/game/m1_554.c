@@ -169,3 +169,60 @@ void m1_MinBossTurn1100A0(M1MinBoss *o, M1MinBossComp *c)
     }
 
 }
+
+typedef struct M1Snd554 { uint8_t unk00[0xE4]; int32_t sndE4; } M1Snd554;
+void m1_SndStop048250(int32_t h);
+void sub_0010FD50(M1MinBoss *o);   /* regargs: o=EAX */
+
+/* 0x00110730: track the player: hang until both pointers are set, band the
+   squared ground distance (50/90/130 units -> 0..3), turn the yaw toward the
+   player by at most half a degree and wrap it to [-pi, pi].  Once timer +0x68
+   reaches 8 or the band changed, stop the kind-5 voice and hand off to
+   0x10FD50. */
+void m1_MinBossTrack110730(M1MinBoss *o, M1MinBossComp *c)
+{
+    __m128 dx, dz, d;
+    float r, w;
+    int band;
+    M1Snd554 *s;
+
+    if (!o || !c)
+        for (;;)
+            ;
+    dx = _mm_sub_ss(_mm_load_ss(&o->pos60[0]), _mm_load_ss(&g_playerObj->pos60[0]));
+    dz = _mm_sub_ss(_mm_load_ss(&o->pos60[2]), _mm_load_ss(&g_playerObj->pos60[2]));
+    d = _mm_add_ss(_mm_mul_ss(dz, dz), _mm_mul_ss(dx, dx));
+    if (_mm_comigt_ss(_mm_set_ss(2500.0f), d))
+        band = 0;
+    else if (_mm_comigt_ss(_mm_set_ss(8100.0f), d))
+        band = 1;
+    else {
+        band = 2;
+        if (!_mm_comigt_ss(_mm_set_ss(16900.0f), d))
+            band = 3;
+    }
+    r = _mm_cvtss_f32(sub_0010A140(o, g_playerObj->pos60));
+    if (_mm_comige_ss(_mm_set_ss(r), _mm_set_ss(0.0087266462f)))
+        r = 0.0087266462f;
+    else if (_mm_comige_ss(_mm_set_ss(-0.0087266462f), _mm_set_ss(r)))
+        r = -0.0087266462f;
+    o->rot50[1] = o->rot50[1] + r;
+    if (_mm_comigt_ss(_mm_load_ss(&o->rot50[1]), _mm_set_ss(3.1415927f))) {
+        w = o->rot50[1];
+        do w -= 6.2831855f; while (_mm_comigt_ss(_mm_set_ss(w), _mm_set_ss(3.1415927f)));
+        o->rot50[1] = w;
+    }
+    if (_mm_comigt_ss(_mm_set_ss(-3.1415927f), _mm_load_ss(&o->rot50[1]))) {
+        w = o->rot50[1];
+        do w += 6.2831855f; while (_mm_comigt_ss(_mm_set_ss(-3.1415927f), _mm_set_ss(w)));
+        o->rot50[1] = w;
+    }
+    if (_mm_comige_ss(_mm_load_ss(&c->f68), _mm_set_ss(8.0f)) || c->band188 != band) {
+        s = (M1Snd554 *)sub_0001D960(o, 5);
+        if (s->sndE4 >= 0) {
+            m1_SndStop048250(s->sndE4);
+            s->sndE4 = -1;
+        }
+        sub_0010FD50(o);
+    }
+}

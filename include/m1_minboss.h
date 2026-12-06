@@ -40,6 +40,7 @@ typedef struct M1MinBossComp {
     int32_t  ready17C;                /* +0x17C set with ready180 when the fight starts */
     int32_t  ready180;                /* +0x180 */
     float    rate184;                 /* +0x184 */
+    int32_t  band188;                 /* +0x188 player distance band 0-3 */
 } M1MinBossComp;
 
 typedef struct M1MinBoss {

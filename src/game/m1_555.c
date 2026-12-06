@@ -19,6 +19,8 @@ typedef struct M1Act555 {
     float      f10C;             /* +0x10C */
     uint8_t    unk110[0x128 - 0x110];
     uint8_t    flags128;         /* +0x128 */
+    uint8_t    unk129[0x14C - 0x129];
+    int32_t    i14C;             /* +0x14C */
 } M1Act555;
 typedef struct M1Spin555 {
     uint8_t    unk000[0x68];
@@ -40,6 +42,8 @@ extern float m1_origin318BD0[4];                         /* 0x00318BD0 */
 extern float m1_origin318C14[4];                         /* 0x00318C14 */
 extern float m1_jump318C2C[3];                           /* 0x00318C2C time, height, distance */
 extern float m1_origin318C38[4];                         /* 0x00318C38 */
+extern float m1_origin318BE0[4];                         /* 0x00318BE0 */
+extern void *m1_scene42C8E4;
 
 M1Act555 *sub_000A42A0(int a);
 void   sub_001B2080(M1Rig555 *r);
@@ -58,6 +62,7 @@ void   r2_SetBallistic(M1Spin555 *obj, float t, float h, float d);  /* regargs: 
 void   r2_CheckStateE3380(M1Act555 *obj, int v);                /* regargs: obj=EAX; v is read by the tail-called 0x0BCA50 */
 void   r2_ClearVel(M1Spin555 *obj);                             /* regargs: obj=EAX */
 void   r2_ActorCallComp5(M1Act555 *obj, int arg);               /* regargs: obj=ESI */
+void   sub_0001E9B0(void *scene, M1Act555 *o, int32_t a, int32_t b, int32_t c);
 
 #define LD(x) _mm_load_ss(&(x))
 #define PI_F 3.1415927f
@@ -197,4 +202,50 @@ void m1_LeapThrow0F2620(M1Act555 *o, M1Spin555 *c)
             r2_ActorCallComp5(o, 0x21);
         return;
     }
+}
+
+/* 0x000F11F0: spin release.  Past frame 93 drop the actor to (0, -12.5, 0);
+   between 50 and 93 let go of the held object once, re-link the model, face
+   0x318BE0 and clear the turn; during frames 152-188 spin the yaw and the turn
+   +0xA4 by -5.236 rad/s (turn wrapped to [-pi, pi]); when the clip ends,
+   restart kind 5. */
+void m1_SpinRelease0F11F0(M1Act555 *o, M1Spin555 *c)
+{
+    M1Ctl555 *ctl = o->anim30->ctl14;
+    float t = ctl->timeD8 / ctl->lenC4;
+    float step, w;
+
+    if (_mm_comigt_ss(_mm_set_ss(t), _mm_set_ss(93.0f))) {
+        o->pos60[0] = 0.0f;
+        o->pos60[1] = 0.0f;
+        o->pos60[2] = 0.0f;
+        o->pos60[3] = 1.0f;
+        o->pos60[1] = -12.5f;
+    } else if (_mm_comigt_ss(_mm_set_ss(t), _mm_set_ss(50.0f)) && c->held8C) {
+        c->held8C = 0;
+        sub_001B2080(o->rig20);
+        sub_0001E9B0(m1_scene42C8E4, o, o->i14C, 5, 0x11);
+        o->yaw54 = _mm_cvtss_f32(_mm_add_ss(sub_0010A140(o, m1_origin318BE0), LD(o->yaw54)));
+        c->turnA4 = 0.0f;
+        r2_CheckStateE3380(o, 0);
+    }
+    ctl = o->anim30->ctl14;
+    t = ctl->timeD8 / ctl->lenC4;
+    if (_mm_comige_ss(_mm_set_ss(t), _mm_set_ss(152.0f)) && _mm_comigt_ss(_mm_set_ss(188.0f), _mm_set_ss(t))) {
+        step = m1_frameRate42C85C * -5.2359877f;
+        o->yaw54 = step + o->yaw54;
+        c->turnA4 = c->turnA4 + step;
+        if (_mm_comigt_ss(LD(c->turnA4), _mm_set_ss(PI_F))) {
+            w = c->turnA4;
+            do w -= 2.0f * PI_F; while (_mm_comigt_ss(_mm_set_ss(w), _mm_set_ss(PI_F)));
+            c->turnA4 = w;
+        }
+        if (_mm_comigt_ss(_mm_set_ss(-PI_F), LD(c->turnA4))) {
+            w = c->turnA4;
+            do w += 2.0f * PI_F; while (_mm_comigt_ss(_mm_set_ss(-PI_F), _mm_set_ss(w)));
+            c->turnA4 = w;
+        }
+    }
+    if (sub_001AEE90(o->anim30->ctl14, 0) & 2)
+        sub_000F3D10(o, sub_0001D960(o, 5), 0);
 }
