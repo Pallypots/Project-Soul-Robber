@@ -1947,3 +1947,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r1e_16 PASS: 0x331D0 (was hard). TRICK: a small switch the orig compiles to a jump table whose case 0 points at the join: write case 0 as __nop(); break; (intrin.h). cl then builds the table; cost is one extra nop. Try 0x2C300, 0x791A0.
 - r1j_26 PASS: 0x2C300 (was hard) with the __nop() case-0 trick.
 - r6c_15 PASS: 0x791A0 (was hard) with the __nop() extra-case trick.
+- r1b_16 PASS: 0x33130 (was hard: cl rebased the table to 1..9) with the __nop() case-0 trick.

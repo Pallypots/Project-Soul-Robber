@@ -81,3 +81,4 @@ va,name,state,source,obj,waivers,notes
 0x00032140,r1b_QueueSet32140,Structurally compared,src/game/r1b_14.c,build/obj_r1b/r1b_14.obj,,queue a scripted state on queue 0 (pairs with a timer, singles, clear + movie stop) or queue 1 (advance, start/update, clear)
 0x0002cf80,r1b_ScreenDraw2CF80,Structurally compared,src/game/r1b_15.c,build/obj_r1b/r1b_15.obj,,Stack arg p; calls 0x2C920 with n=ECX (4) v=EDX (value truncated via _ftol2). Draws the three-sprite screen (anims picked from mode/flag/value), value digits, mode 1/2 extras, item text and fade rect.
 0x0001df10,sub_0001DF10,Structurally compared,src/game/r1b_gs1.c,build/obj_r1b/r1b_gs1.obj,,Attach a named record to a link: store record+index in the destination, or look up the part item unless a kind-1 item exists (/GS; volatile return keeps the two cookie exits)
+0x00033130,sub_00033130,Structurally compared,src/game/r1b_16.c,build/obj_r1b/r1b_16.obj,,fade queue dispatch; __nop() case 0 keeps the 0..9 table
