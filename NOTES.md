@@ -1990,3 +1990,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - skip (hard) 0x150000: fragment (no prologue, pops esi/edi/ebx it never pushed); 0x1023A0: XMM float arg
 - 0x364A0: hard for now (nested loops with several biased walk pointers spilled to the stack, two rep movsd copies)
 - skip (hard) 0x173710: x87 fucompi+lahf float != test
+- 0x8BFD0: hard (ebp reused as a saved float and as the loop flag, argument slots reused as locals)
