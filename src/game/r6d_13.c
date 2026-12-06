@@ -44,6 +44,32 @@ char *r6d_FmtSigned(int mode, char *dst, unsigned max, unsigned v, int base, int
     return r6d_FmtNumber(p, v, max, base, upper, prec, pad, width);
 }
 
+/* 0x0007D6E0: signed number to text: a '-' for negative values, else ' '
+   (mode 1) or '+'; the sign is written for modes 1 and 2 and always for
+   negatives, then the magnitude is formatted by r6d_FmtNumber. The original
+   measures the one-character sign buffer with strlen without terminating it.
+   regargs: max=EAX dst=EDX mode=ECX */
+char *r6d_FmtInt(unsigned max, char *dst, int mode, int v, int base, int upper, char pad, int leftAlign, int width)
+{
+    char sign[4];
+    char *p = dst;
+    char c;
+
+    if (v < 0) {
+        v = -v;
+        c = '-';
+    } else if (mode == 1)
+        c = ' ';
+    else
+        c = '+';
+    sign[0] = c;
+    if ((mode >= 1 && mode <= 2) || c == '-') {
+        p = r6d_CopyN(dst, max, sign);
+        max += dst - p;
+    }
+    return r6d_FmtNumber(p, v, max, base, upper, leftAlign, pad, width);
+}
+
 /* 0x0007E910: load a character resource into an object and make sure its effect list exists.
    calls 0x0007E680 with EDI=table; 0x0007E720 with EBX=o->chr */
 void r6d_CharLoad(R6dCharObj *o, void *a, int b, int c)
