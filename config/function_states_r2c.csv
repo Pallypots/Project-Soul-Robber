@@ -80,3 +80,4 @@ va,name,state,source,obj,waivers,notes
 0x0012d2c0,r2c_NoFlag2000,Structurally compared,src/game/r2c_8.c,build/obj_r2c/r2c_8.obj,,calls 0x0011FAC0 with EAX=kind EDI=self
 0x0012dd40,r2c_Any0or14,Structurally compared,src/game/r2c_8.c,build/obj_r2c/r2c_8.obj,,calls 0x00135780 with EAX=kind
 0x0012e5e0,r2c_NotifyKind2B,Structurally compared,src/game/r2c_8.c,build/obj_r2c/r2c_8.obj,,regargs: p=ESI (forwarded as second argument of 0x00137F50)
+0x00105d80,sub_00105D80,Structurally compared,src/game/r2c_9.c,build/obj_r2c/r2c_9.obj,,Boss body set-up: scale, limits, part handlers and tables, camera link, three companion spawns, cleared battle state (regargs o=ESI)
