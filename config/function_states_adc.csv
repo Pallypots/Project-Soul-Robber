@@ -74,3 +74,4 @@ va,name,state,source,obj,waivers,notes
 0x000dfe90,adc_SetFlag8,Structurally compared,src/game/adc_4.c,build/obj_adc/adc_4.obj,,
 0x000dfeb0,adc_SetFlag1,Structurally compared,src/game/adc_4.c,build/obj_adc/adc_4.obj,,
 0x000df9e0,adc_ScriptReset,Structurally compared,src/game/adc_5.c,build/obj_adc/adc_5.obj,,"Script system reset: clear the state words and script table pointers, clear all 64 threads (no code or stack, wait 0, flags 0, link -1), reset the script variables and both mode sets, rebuild the two option blocks (defaults, attach to their text boxes, flag 0x80, layouts 0 and 0x15), tail call the script sound stop."
+0x000dea40,adc_WalkMarks,Structurally compared,src/game/adc_6.c,build/obj_adc/adc_6.obj,,scripted walk over six marks on path 0x424040 (M1Path); step 0 adds an unset local vector like the original; alias names for 0x62050/0x61C50 keep step 5 apart from step 7; volatile mask keeps setne/dec/and
