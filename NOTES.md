@@ -1933,3 +1933,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - a1a_6 PASS: 0x1A1D50 (was 'cl folds i >= 9 && i > 0'; volatile copy keeps both compares).
 - m1_619 PASS: 0x12F4C0 (random pick class). TRICK: 'volatile int alt = 0x32; f(rand()&1 ? alt : 0x31)' keeps both constants (cl folds a literal pick into 0x31 + bit). Retry 0x1373D0, 0x188390, 0x187B90.
 - m1_620 PASS: 0x187B90 (volatile alt constant in the pick; was 'folded even through a volatile local' because the volatile held the result, not the constant).
+- r4f_24 PASS: 0x1AAA20 (was 'cl folds g*2 per branch or builds a jump table'; volatile kind, volatile group and volatile loop counter).
