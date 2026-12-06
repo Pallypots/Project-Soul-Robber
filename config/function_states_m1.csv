@@ -1652,3 +1652,5 @@ va,name,state,source,obj,waivers,notes
 0x000e16e0,m1_SlotFill0E16E0,Structurally compared,src/game/m1_606.c,build/obj_m1/m1_606.obj,,slot fill with given index and size; volatile steps keep (i*3+0x6F)<<4 and (i*5+0xFA)*8
 0x000a2fb0,m1_RoomPlace0A2FB0,Structurally compared,src/game/m1_607.c,build/obj_m1/m1_607.obj,,room entry placement and facing; alias sub_001ADBA0b keeps the twin reverse branches apart
 0x000a95e0,m1_DropPickups0A95E0,Structurally compared,src/game/m1_608.c,build/obj_m1/m1_608.obj,,drop pickups for a defeated object; volatile id keeps the equality chains
+0x00037dd0,m1_ChanPadPause37DD0,Structurally compared,src/game/m1_24.c,build/obj_m1/m1_24.obj,,pause channels from pad slot 4; second loop unrolled x5 by hand as in the original
+0x00037c70,m1_ChanPadSync37C70,Structurally compared,src/game/m1_24.c,build/obj_m1/m1_24.obj,,regargs: u=EDI; sync channel pause bits from u's pad slot; unrolled x5 by hand
