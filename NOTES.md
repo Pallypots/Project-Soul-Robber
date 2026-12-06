@@ -1844,3 +1844,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x131420 skip: two nearest-point selection sorts whose min search the original compiler unrolled by 4 (cl will not reproduce).
 - 0x15E5D0 park (WIP m1_588_wip.c in scratchpad): enemy wake state; all calls match except layout: cl puts the 0x15A270 stand-up call block (3 predecessors) at the end, original inline. Tricks that worked: union param for the arg-slot distance, alias sub_0015A270b (3 args) stops the tail call, alias sub_00113040b keeps the two 0x11 exits apart.
 - 0x45480 done (m1_gs19.c): stage select menu step (/GS).
+- 0x69D90 skip: name-entry grid (5x4) menu like 0x4B320: cross-jumped cursor/sound tails, regarg callees 0x65DB0 (EDX) / 0x65E50 (ESI).
+- 0x2D790 skip: logo/intro screen step; float == 0 via ucomiss+lahf (cl will not emit lahf).
+- 0x1243C0 done (m1_589.c): enemy leap-and-slam state; union param keeps a pointer in the s arg slot.
