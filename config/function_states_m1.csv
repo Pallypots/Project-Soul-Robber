@@ -1562,3 +1562,4 @@ va,name,state,source,obj,waivers,notes
 0x001518b0,m1_AiKnockAway1518B0,Structurally compared,src/game/m1_551.c,build/obj_m1/m1_551.obj,,knock-back away from player
 0x000a6040,m1_PickupDropA6040,Structurally compared,src/game/m1_484.c,build/obj_m1/m1_484.obj,,dropped pickup bounce and collect
 0x000a6390,m1_PickupHopA6390,Structurally compared,src/game/m1_484.c,build/obj_m1/m1_484.obj,,pickup hopping toward Jack
+0x000a6770,m1_PickupSparkleA6770,Structurally compared,src/game/m1_484.c,build/obj_m1/m1_484.obj,,sparkle pickup bounce, hover, collect

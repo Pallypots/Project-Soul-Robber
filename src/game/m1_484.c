@@ -262,3 +262,91 @@ void m1_PickupHopA6390(M1Actor260 *o)
     if (-M1_PI > o->angle54)
         o->angle54 += 6.2831855f;
 }
+
+/* 0x000A6770: sparkle pickup. State 0 starts it spinning at a random rate (random sign)
+   with scale 15; state 1 bounces it off the floor (halving speed and spin) and after two
+   bounces sets it hovering; state 2 bobs it up and down by small random steps on an
+   80-unit cycle until flag 0x400, then picks a random side (8 or 9); states 8/9 fly it to
+   Jack's hand, shrinking it, and free it when gone. The spin angle advances every frame
+   and wraps to -pi..pi. */
+void m1_PickupSparkleA6770(M1Actor260 *o)
+{
+    M1JackPart *p = m1_jackRes420E90.node08->part20;
+    float sgn;
+    switch (o->state20) {
+    case 0:
+        o->flags00 |= 0x12;
+        o->timer90 = 0.0f;
+        o->scale94 = 0.0f;
+        o->spin98 = (float)(aab_Rand() & 0x7F) * 0.00314159296f + 0.125663713f;
+        o->hops9C = 0.0f;
+        if (!(aab_Rand() & 1))
+            o->spin98 *= -1.0f;
+        o->f14 = 15.0f;
+        o->f2C = 0.0f;
+        o->state20++;
+        break;
+    case 1:
+        if (o->v40[1] > o->f34 && o->f2C > o->v60[1] * -1.0f) {
+            o->flags00 |= 0xB00;
+            r4e_VecScale4(o->v60, o->v60, 0.5f);
+            o->spin98 *= 0.5f;
+            o->f2C = 0.0f;
+            o->hops9C += 1.0f;
+            if (o->hops9C >= 2.0f) {
+                o->flags00 = (o->flags00 & ~0x10) | 0x40;
+                o->state20++;
+                o->f08 = 210.0f;
+                o->f0C = 210.0f;
+            }
+        }
+        break;
+    case 2:
+        if (40.0f > o->scale94) {
+            o->v40[1] -= (float)(aab_Rand() & 7) * 0.01f + 0.02f;
+        } else {
+            o->v40[1] += (float)(aab_Rand() & 7) * 0.01f + 0.02f;
+            if (o->scale94 >= 80.0f)
+                o->scale94 = 0.0f;
+        }
+        o->f2C = 0.0f;
+        o->timer90 += a50_frameUnits;
+        o->scale94 = a50_frameUnits + o->scale94;
+        if (!(o->flags00 & 0x400))
+            break;
+        o->flags00 = (o->flags00 & ~0x40) | 0x10;
+        o->timer90 = 0.0f;
+        o->scale94 = 2.0f;
+        o->state20 = 8;
+        if (!(aab_Rand() & 1))
+            o->state20++;
+        break;
+    case 8:
+    case 9:
+        if (o->timer90 >= 4.0f) {
+            sgn = -1.0f;
+            if (o->state20 & 1)
+                sgn = 1.0f;
+            sub_000CA200(p->bodyC4->bones7F0, o->v40, o->v60, sgn,
+                         (2.0f - o->scale94) * 2.0f, o->scale94 * 15.0f);
+            if (0.8f >= o->scale94)
+                o->f10 = o->scale94;
+            o->timer90 = 0.0f;
+            o->scale94 -= a50_frameUnits * 0.2f;
+            if (0.0f > o->scale94) {
+                sub_000A9930(o);
+                o->state20 = -1;
+                return;
+            }
+        } else {
+            o->timer90 += a50_frameUnits;
+        }
+        o->f2C = 0.0f;
+        break;
+    }
+    o->angle54 += o->spin98 * a50_frameUnits;
+    if (o->angle54 > M1_PI)
+        o->angle54 -= 6.2831855f;
+    if (-M1_PI > o->angle54)
+        o->angle54 += 6.2831855f;
+}

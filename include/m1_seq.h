@@ -30,10 +30,10 @@ typedef struct M1Actor260 {
     float   v60[4];            /* +0x060 */
     float   v70[4];            /* +0x070 position */
     float   v80[4];            /* +0x080 rotation */
-    float   spin90;            /* +0x090 */
-    float   bounces94;         /* +0x094 bounces so far (0xA6040) */
-    float   t98;               /* +0x098 */
-    float   f9C;               /* +0x09C */
+    union { float spin90; float timer90; };   /* +0x090 spin rate; timer in 0xA6770 */
+    union { float bounces94; float scale94; }; /* +0x094 bounces (0xA6040); bob/scale in 0xA6770 */
+    union { float t98; float spin98; };        /* +0x098 timer; spin rate in 0xA6770 */
+    union { float f9C; float hops9C; };        /* +0x09C scale; bounce count in 0xA6770 */
     uint8_t unk0A0[0xD0 - 0xA0];
     int32_t bitD0;             /* +0x0D0 story bit set when collected */
     uint8_t unk0D4[4];
