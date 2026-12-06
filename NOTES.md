@@ -1858,3 +1858,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x19DFD0 skip: stage start-up sequence (/GS); EBX/EBP saved mid-function (shrink-wrapped) before the name-copy block.
 - 0x615F0 done (r6i_gs1.c): shop buy page step; same page globals as r6i_MessagePageStep, passed on the first build.
 - 0x812B0 done (m1_593.c): collision tree split; 'c = out++' stops cl strength-reducing the new-node pointer (out++ later in the block gives esi-relative negative offsets).
+- 0x23D80 done (r1i_22.c): life gauge command; the n<0 hang loop needs a volatile re-read of n, and an explicit case body keeps a 4-entry jump table that cl would otherwise lower to compares.
