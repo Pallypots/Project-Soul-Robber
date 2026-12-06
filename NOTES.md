@@ -1752,3 +1752,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - aab_4 PASS: 0xA71F0 floater step (state order: state 4 block first, so test != 0 then == 4)
 - skip 0xEEFB0: takes its object in ESI (own register input, hard class)
 - m1_554 PASS: 0x110CE0 mini-boss jump (cvttss2si via _mm_cvtt_ss2si, else cl calls _ftol); m1_minboss.h extended, 4 includers rechecked
+- skip 0x12BF30 (m1 swoop, try in scratchpad m1_555_try.c): all calls/data match except cl keeps the merged case-10/30 node tail in case 30 (orig: case 10), and case 30's 2-or-1 move becomes arithmetic. Symbols sub_0011FEC0, r3d_SetNode147710, b4c_Enter1456E0b added to m1.
+- skip 0x1684F0: switch cases jump into another case's counter tail (cross-case shared tail)
+- skip 0x1600B0 (m1 grab release, try in scratchpad m1_555b_try.c): everything matches (inlined release block x6 with alias callees for the 3 kept 0x23 heads) except cl lays the 0x18 block (3 entry jumps) after the main body; orig places it between the 0x1F block and the body. Tried ||/&&/goto/label orders.
+- m1_555 PASS: twins 0xF0D80/0xF1A40 spin throw (one macro body; 0x10A140 XMM0 result via __m128 per m1_421)
