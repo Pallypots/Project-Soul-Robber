@@ -1783,3 +1783,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_563: PASS 0x137690 group spawn by remaining count.
 - m2_gs3: PASS 0x902A0 light-set chunk parser (/GS).
 - m1_gs18: PASS 0x5CD00 .sel sound-bank loader (twin of 0x5CEB0).
+- m1_564: PASS* 0x11E020 hit reaction picker (regargs o=EBX; select/lea waivers per sibling precedent).
