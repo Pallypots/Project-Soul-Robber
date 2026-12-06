@@ -41,3 +41,4 @@ va,name,state,source,obj,waivers,notes
 0x00026680,a12_Level_37D434,Structurally compared,src/game/a12_3.c,build/obj_a12/a12_3.obj,,
 0x0001c560,a12_ForwardKind14,Structurally compared,src/game/a12_1.c,build/obj_a12/a12_1.obj,,
 0x0001db20,a12_SetValue1,Structurally compared,src/game/a12_2.c,build/obj_a12/a12_2.obj,,
+0x00023c00,a12_HudReset23C00,Structurally compared,src/game/a12_4.c,build/obj_a12/a12_4.obj,,HUD reset; volatile walk pointer keeps the single pointer across the 13 widget queues
