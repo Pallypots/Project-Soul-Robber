@@ -1715,3 +1715,4 @@ va,name,state,source,obj,waivers,notes
 0x000c5f80,m1_ShootAt0C5F80,Structurally compared,src/game/m1_665.c,build/obj_m1/m1_665.obj,,shot aim and fire; CF2C0 alias keeps the plain calls apart
 0x001296d0,m1_KnockBack1296D0,Structurally compared,src/game/m1_666.c,build/obj_m1/m1_666.obj,,knock-back recovery step machine with fall-through cases and assert loops
 0x00113fb0,m1_HeadTurn113FB0,Structurally compared,src/game/m1_667.c,build/obj_m1/m1_667.obj,,head turn with partner target; twin of 0x166FF0 (within-band ease stores 0 - step as the original does)
+0x0010a7a0,m1_UnitSetup10A7A0,Structurally compared,src/game/m1_668.c,build/obj_m1/m1_668.obj,,small enemy unit setup; regargs o=ESI

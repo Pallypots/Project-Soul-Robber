@@ -1993,3 +1993,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x8BFD0: hard (ebp reused as a saved float and as the loop flag, argument slots reused as locals)
 - 0x49250: hard for now (pad-motor angle easing; callee 0x48B70 takes edi/ebx out pointers, both loop counters spilled, byte-stride outer loop)
 - 0xD9FE0: hard (script pair test; three paths share one 0xD9000 call site after different pushes)
+- skip (hard) 0x38380: x87 fisub/fild text layout math with a double constant
