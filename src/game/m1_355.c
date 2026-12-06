@@ -416,3 +416,83 @@ void m1_FlyerOrbit16D730(M1Ob355f *o, M1Ai355f *e) {
         return;
     }
 }
+
+typedef struct M1St355g { uint32_t f00; uint8_t unk04[8]; float vC[4]; uint8_t unk1C[4]; float f20, f24, f28, f2C; uint8_t unk30[4]; float f34, f38; uint8_t unk3C[4]; float f40; } M1St355g;
+typedef struct M1Ai355g { uint8_t unk00[0x4C]; uint32_t f4C; uint8_t unk50[4]; int32_t n54; uint8_t unk58[4]; float f5C, f60; uint8_t unk64[0x74 - 0x64]; M1St355g *s74; } M1Ai355g;
+typedef struct M1Ob355g { uint8_t unk00[0x50]; float f50, yaw54; uint8_t unk58[8]; float p60[4]; uint8_t unk70[0x18]; float f88; } M1Ob355g;
+float sub_001B2770(const void *a, const void *b);     /* distance */
+extern float m1_vec31F420[4], m1_vec31F430[4];
+
+/* 0x16E670: swoop.  Turns toward the target point +0xC by up to 1 deg/frame
+   (3x when it is more than 50 degrees off).  Step 0 turns slowly until the step
+   timer +0x60 passes 22 frames, and at 45 starts the swoop (0x167200 kind 1);
+   step 1 turns and, near the point and facing away, sets course for 0x31F430,
+   circles at radius 20 and waits 420-719 frames; step 2 then heads for 0x31F420;
+   step 3 sinks at 10/s and, near the point and facing away, ends (state 14). */
+void m1_FlyerSwoop16E670(M1Ob355g *o, M1Ai355g *e) {
+    M1St355g *s = e->s74;
+    M1St355g *t;
+    float turn = 0.0f;
+    float a, d, q;
+    a = sub_00113290(o, s->vC);
+    d = sub_001B2770(o->p60, s->vC);
+    if (a > 0.087266468f)
+        turn = m1_frameTime42C858 * 0.017453292f;
+    else if (-0.087266468f > a)
+        turn = 0.0f - m1_frameTime42C858 * 0.017453292f;
+    if (a > 0.87266463f || -0.87266463f > a)
+        turn = turn * 3.0f;
+    switch (e->n54) {
+    case 0:
+        q = 1.0f / m1_frameTime42C858;
+        if (q * 22.0f * m1_frameRate42C85C > e->f60) {
+            o->yaw54 = a * 0.16666667f + o->yaw54;
+            return;
+        }
+        if (q * 45.0f * m1_frameRate42C85C > e->f60)
+            return;
+        o->f50 = 0.0f;
+        sub_00167200(o, e, 1);
+        s->f00 |= 0x400;
+        s->f38 = 10.0f / m1_frameTime42C858 * m1_frameRate42C85C;
+        e->n54++;
+        return;
+    case 1:
+        o->yaw54 = turn + o->yaw54;
+        if (0.17453294f > a && a > -0.17453294f)
+            s->f00 |= 0x20000;
+        if (30.0f > d && (a > 1.5707964f || -1.5707964f > a)) {
+            sub_000F5D40(s->vC, m1_vec31F430);
+            m1_FlyerCircleSide16C480((M1Ai355e *)e, (M1Ob355 *)o, 20.0f);
+            t = e->s74;
+            t->f24 = 0.0f;
+            t->f2C = 0.0f;
+            t->f20 = 0.0f;
+            t->f28 = 5.0f;
+            t->f00 |= 0x1000;
+            s->f00 |= 0x84;
+            e->n54++;
+            e->f5C = ((float)(sub_001C7EE1() % 300) + 420.0f) / m1_frameTime42C858 * m1_frameRate42C85C;
+        }
+        return;
+    case 2:
+        if (0.0f > e->f5C) {
+            s->f00 &= ~0x20C84;
+            sub_000F5D40(s->vC, m1_vec31F420);
+            *(int32_t *)&s->f40 = *(int32_t *)&s->vC[1];
+            s->f00 |= 0x1000;
+            e->f4C |= 1;
+            e->n54++;
+        }
+        return;
+    case 3:
+        o->yaw54 = turn + o->yaw54;
+        o->f88 = 0.0f - m1_frameRate42C85C * 10.0f * m1_frameTime42C858;
+        if (30.0f > d && (a > 1.5707964f || -1.5707964f > a)) {
+            r3_SetState16C820((M1Ai355 *)e, 14);
+            s->f00 &= ~0x203000;
+            s->f34 = 0.0f;
+        }
+        return;
+    }
+}

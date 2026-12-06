@@ -1769,3 +1769,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x16C480 m1_FlyerCircleSide16C480 PASS (m1_355.c): EAX/EBX/XMM0 inputs as ordinary params; reopens callers 0x16CC00/0x16D730/0x16E670/0x16CFB0.
 - 0x16CC00 m1_FlyerCircleStart16CC00 PASS (m1_355.c). Skip 0x16CFB0 (1304 bytes: ucomiss+lahf, jumps into other cases' tails).
 - 0x16D730 m1_FlyerOrbit16D730 PASS (m1_355.c).
+- 0x16E670 m1_FlyerSwoop16E670 PASS (m1_355.c).
