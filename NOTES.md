@@ -1941,3 +1941,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_622 PASS: 0x23970 (was hard). Volatile bar pointer stops the 0x308/0x3A4 folding; a volatile copy of i for the i == 3 test stops cl splitting the loop tail; a row view (bar + i*0x9C, fields at +0x34/+0x38) through a volatile pointer gives the orig's two bases.
 - m1_623 PASS: 0x18D770 (was hard). Passing the shared call's step argument through a volatile copy (rv = st; f(o, a, rv)) stops the tail duplication. Try on 0x194100.
 - m1_624 PASS: 0x194100 (was skip, same shape as 0x18D770).
+- 0x10A420: skip (0x108B80 takes the state in EDI; two jump tables).
+- 0x101910: hard (cl places the shared charge block after the last case, orig right after case 1-3/10; tried break/fallthrough/goto forms; also x87 for the timer subtract).
