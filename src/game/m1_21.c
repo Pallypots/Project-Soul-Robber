@@ -454,4 +454,142 @@ int m1_SeqStepBA020(int cmd, M1Seq3 *s)
     return 1;
 }
 
+extern uint8_t  m1_stats41FEC0[];
+extern uint8_t *g_playerObj;
+extern int32_t  m1_level413178;        /* 0x00413178 */
+extern int32_t  m1_fxKind2E59F0[];     /* 0x002E59F0 effect argument per level */
+extern uint8_t  m1_snd3E1270[];
+extern float    m1_fps42C964;
+void  sub_000A2D10(int slot, int v);
+void  sub_000A2CA0(int slot, int v);
+void  sub_000A2DD0(int slot, int a, int b);
+void  sub_000A2E10(int slot, int v);
+int   sub_000D9AB0(int ev);
+int   sub_000D9B30(int ev);
+void  PlayerObj_SetFlags(void *st, int a, int b);
+void  sub_000D1D00(void *st);
+void  sub_000CF4E0(void *st);
+void  sub_000CF3F0(void *st, int a, int b);
+void  sub_0019BE90(int k);
+void  sub_0019BEB0(int k);
+uint8_t *m1_SlotGet0A4290(int i);
+void  sub_000F5D40(void *d, const void *s);
+float sub_001B2730(const float *a, const float *b);
+int   m1_FxAdd0C4DF0(int unused, int kind, float c0, int arg, float c2, float c3, float c1,
+                     const float *src, const float *v1, const float *v2);
+void  sub_000A4340(int slot, int v);
+int   sub_000A4370(int slot);
+void  sub_00019000(void *s, int v);
+void  sub_0001AB00(void *s, int a, int b, int c, int d);
 
+/* 0x000B6A60: twin-gate sequencer (slots 8 and 9, lever 7). Step 10: with event 0xF3 just
+ * sets the lever; else turns both gates off and, with event 0x27, opens them (0x20,
+ * 0x10000000), or closes them, resets the lever and raises event 0xB1. Step 11: once event
+ * 0x27 is set, flags the player and plays cue 3; while waiting, sparkles each gate within 50
+ * of the player. Step 12 pulls the lever, 13 waits for it and plays the cue and opens gate 8
+ * for 4 seconds, 14 clears event 0xB1 and waits a second, 15 ends the cue. Step 0x14 ends. */
+int m1_GateSeqB6A60(int cmd, M1Seq *s)
+{
+    float a[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    float b[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    float c[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    int k;
+    if (cmd == 0) {
+        s->flags00 = 0;
+        s->step04 = 0;
+        s->ticks08 = 0;
+        return 1;
+    }
+    if (cmd == 1) {
+        s->flags00 |= 1;
+        s->step04 = 10;
+        s->ticks08 = 0;
+        return 1;
+    }
+    if (cmd == 3) {
+        s->flags00 = 0;
+        s->step04 = 0x14;
+    }
+    switch (s->step04) {
+    case 10:
+        if (sub_000D9A70(0xF3)) {
+            sub_000A42F0(7, 2);
+            s->step04 = 0x14;
+            return 1;
+        }
+        sub_000A4410(8, 0);
+        sub_000A4410(9, 0);
+        if (sub_000D9A70(0x27)) {
+            sub_000A2D40(8, 0x20);
+            sub_000A2D40(9, 0x20);
+            sub_000A2CC0(8, 0x10000000);
+            sub_000A2CC0(9, 0x10000000);
+            sub_000A42F0(7, 2);
+            s->step04 = 0x14;
+            return 1;
+        }
+        sub_000A2D10(8, 0x20);
+        sub_000A2D10(9, 0x20);
+        sub_000A2CA0(8, 0x10000000);
+        sub_000A2CA0(9, 0x10000000);
+        sub_000A5450(9);
+        sub_000A42F0(7, 0);
+        sub_000A2DD0(7, 0, 0);
+        sub_000D9AB0(0xB1);
+        s->step04++;
+        return 1;
+    case 11:
+        if (sub_000D9A70(0x27)) {
+            PlayerObj_SetFlags(m1_stats41FEC0, 2, 0);
+            sub_000D1D00(m1_stats41FEC0);
+            sub_0019BE90(3);
+            s->step04++;
+        }
+        k = m1_fxKind2E59F0[m1_level413178];
+        sub_000F5D40(a, m1_SlotGet0A4290(8) + 0x70);
+        a[1] -= 15.0f;
+        if (50.0f >= sub_001B2730((float *)(g_playerObj + 0x60), a))
+            m1_FxAdd0C4DF0(0, 3, 1.0f, k, 10.0f, 0.0f, 10.0f, a, c, b);
+        sub_000F5D40(a, m1_SlotGet0A4290(9) + 0x70);
+        a[1] -= 15.0f;
+        if (50.0f >= sub_001B2730((float *)(g_playerObj + 0x60), a))
+            m1_FxAdd0C4DF0(0, 3, 1.0f, k, 10.0f, 0.0f, 10.0f, a, c, b);
+        return 1;
+    case 12:
+        sub_000A4340(7, 1);
+        s->step04++;
+        return 1;
+    case 13:
+        if (!sub_000A4370(7))
+            return 1;
+        sub_00019000(m1_snd3E1270, 3);
+        sub_0001AB00(m1_snd3E1270, 3, 2, 2, 1);
+        sub_000A2D40(8, 0x20);
+        sub_000A2CC0(8, 0x10000000);
+        sub_000A2E10(7, 0);
+        s->ticks08 = (int)(__int64)(m1_fps42C964 * 4.0);
+        s->step04++;
+        return 1;
+    case 14:
+        if (--s->ticks08 > 0)
+            return 1;
+        sub_000D9B30(0xB1);
+        s->step04++;
+        s->ticks08 = (int)m1_fps42C964;
+        return 1;
+    case 15:
+        if (--s->ticks08 > 0)
+            return 1;
+        sub_00019000(m1_snd3E1270, 1);
+        sub_000CF4E0(m1_stats41FEC0);
+        sub_000CF3F0(m1_stats41FEC0, 2, 0);
+        sub_0019BEB0(3);
+        s->step04 = 0x14;
+        return 1;
+    case 0x14:
+        s->flags00 = 0;
+        s->step04 = 0;
+        return 0;
+    }
+    return 1;
+}

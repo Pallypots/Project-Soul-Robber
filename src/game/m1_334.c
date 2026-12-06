@@ -3,7 +3,7 @@
 #include <xmmintrin.h>
 
 typedef struct M1Ob334 { uint8_t unk000[0x0C]; uint32_t f0C; uint32_t f10; uint8_t unk014[0x13C - 0x14]; int32_t snd13C; } M1Ob334;
-typedef struct M1St334 { uint32_t f00; uint8_t unk04[0x24 - 4]; float f24, f28, f2C; uint8_t unk30[0x50 - 0x30]; uint32_t f50; uint8_t unk54[0x5C - 0x54]; float f5C; } M1St334;
+typedef struct M1St334 { uint32_t f00; uint8_t unk04[0x24 - 4]; float f24, f28, f2C; uint8_t unk30[0x50 - 0x30]; uint32_t f50; uint8_t unk54[0x5C - 0x54]; float f5C; uint8_t unk60[0xDC - 0x60]; float fDC; } M1St334;
 typedef struct M1Ai334 {
     uint8_t unk000[0x4C]; uint32_t f4C; uint8_t unk050[0x6C - 0x50]; int32_t snd6C; void *fx70;
     uint8_t unk074[0x278 - 0x74]; M1St334 *s278;
@@ -64,7 +64,7 @@ void m1_AiStandUp14B840(M1Ob334 *o, M1Ai334 *e) {
     M1_STANDUP_EXIT(0xE);
 }
 
-typedef struct M1Ob334b { uint8_t unk000[0x0C]; uint32_t f0C; uint32_t f10; uint8_t unk014[0x30 - 0x14]; void *anim30; uint8_t unk034[0x13C - 0x34]; int32_t snd13C; } M1Ob334b;
+typedef struct M1Ob334b { uint8_t unk000[0x0C]; uint32_t f0C; uint32_t f10; uint8_t unk014[0x20 - 0x14]; float (*mtx20)[4]; uint8_t unk024[0x30 - 0x24]; void *anim30; uint8_t unk034[0x60 - 0x34]; float pos60[4]; uint8_t unk070[0x13C - 0x70]; int32_t snd13C; } M1Ob334b;
 typedef struct M1Ai334b {
     uint8_t unk000[0x4C]; uint32_t f4C; uint8_t unk050[0x58 - 0x50]; int32_t n58; uint8_t unk05C[0x64 - 0x5C]; int32_t n64; uint8_t unk068[0x6C - 0x68];
     int32_t snd6C; void *fx70; uint8_t unk074[0x278 - 0x74]; M1St334 *s278;
@@ -671,4 +671,85 @@ void m1_AiKnockRecover150CB0(M1Ob334b *ob, M1Ai334b *ai) {
         return;
     s->f24 *= 1.0f - m1_frameTime42C858 * 0.02f;
     s->f2C *= 1.0f - m1_frameTime42C858 * 0.02f;
+}
+
+void  sub_000F5D40(void *d, const void *s);                 /* 16-byte copy */
+void  sub_001AD9F0(float *d, const float *a, const float *b);   /* d = a - b */
+void  sub_001AD7E0(float *d, const float *s);               /* normalize */
+void  sub_001ADBA0(float *d, const float *s, float k);      /* d = s * k */
+void  sub_001ADAF0(float *d, const float *a, const float *b);   /* d = a + b */
+void  sub_001ADA60(float *a, float *b, float *c);           /* rebuild basis */
+void  sub_001459D0(void *o, float x, float z, float t);     /* turn toward x,z */
+extern float m1_frameRate42C85C;
+
+/* 0x152C40: dazed stand-up with a down timer at +0xDC (counted down every frame). Step 0:
+   when the animation ends, stand-up trigger -> state 0xC, timer out -> state 1, else step 1.
+   Step 1: face the player (state 0x40 when it is in the front half, else 0x41, turning the
+   body away or toward it) and stand upright. Step 2: drift 10 units forward or back and turn
+   toward that spot, and when the timer runs out leave into state 0xC (trigger) or 0xE. */
+void m1_AiDazed152C40(M1Ob334b *ob, M1Ai334b *ai) {
+    M1Ob334 *o = (M1Ob334 *)ob;
+    M1Ai334 *e = (M1Ai334 *)ai;
+    M1St334 *t = ai->s278;
+    M1St334 *s;
+    float p[4];
+    float d[4];
+    float (*m)[4];
+    volatile int vk;
+    t->fDC -= m1_frameRate42C85C;
+    switch (ai->n58) {
+    case 0:
+        if (!sub_000833E0(ob->anim30))
+            return;
+        if (sub_00156040()) {
+            M1_STANDUP_EXIT(0xC);
+            return;
+        }
+        if (!(0.0f >= t->fDC)) {
+            ai->n58++;
+            return;
+        }
+        M1_STANDUP_EXIT(1);
+        return;
+    case 1:
+        sub_000F5D40(p, g_playerObj + 0x60);
+        sub_001AD9F0(d, p, ob->pos60);
+        d[1] = 0.0f;
+        sub_001AD7E0(d, d);
+        if (sub_00145940(ob, d[0], d[2], -1.57079637f, 1.57079637f)) {
+            m1_AiSetState1456E0(ob, ai, 0x40, 0);
+            sub_001ADBA0(ob->mtx20[2], d, -1.0f);
+        } else {
+            m1_AiSetState1456E0(ob, ai, 0x41, 0);
+            sub_000F5D40(ob->mtx20[2], d);
+        }
+        ob->mtx20[1][3] = 0.0f;
+        ob->mtx20[1][2] = 0.0f;
+        ob->mtx20[1][0] = 0.0f;
+        ob->mtx20[1][1] = 1.0f;
+        m = ob->mtx20;
+        sub_001ADA60(m[0], m[1], m[2]);
+        ai->n58++;
+        return;
+    case 2:
+        sub_000F5D40(p, g_playerObj + 0x60);
+        sub_001AD9F0(d, p, ob->pos60);
+        d[1] = 0.0f;
+        sub_001AD7E0(d, d);
+        if (ai->n64 == 0x40)
+            sub_001ADBA0(p, d, 10.0f);
+        else
+            sub_001ADBA0(p, d, -10.0f);
+        sub_001ADAF0(p, p, ob->pos60);
+        sub_001459D0(ob, p[0], p[2], m1_frameTime42C858 * 0.0698131695f);
+        if (!(0.0f >= t->fDC))
+            return;
+        if (sub_00156040()) {
+            vk = 0xC;
+            M1_STANDUP_EXIT(vk);
+            return;
+        }
+        M1_STANDUP_EXIT(0xE);
+        return;
+    }
 }

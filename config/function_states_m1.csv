@@ -1565,3 +1565,8 @@ va,name,state,source,obj,waivers,notes
 0x000a6770,m1_PickupSparkleA6770,Structurally compared,src/game/m1_484.c,build/obj_m1/m1_484.obj,,sparkle pickup bounce, hover, collect
 0x00158f30,m1_AiKnockAwayRig158F30,Structurally compared,src/game/m1_551.c,build/obj_m1/m1_551.obj,,rig variant of 0x1518B0
 0x00150cb0,m1_AiKnockRecover150CB0,Structurally compared,src/game/m1_334.c,build/obj_m1/m1_334.obj,,knock-away recover, fall-through switch
+0x00152c40,m1_AiDazed152C40,Structurally compared,src/game/m1_334.c,build/obj_m1/m1_334.obj,data:fconst:-10.0,"Dazed stand-up: timer at +0xDC, face the player, drift 10 units, leave into 0xC/0xE/1. Waiver: float arguments 10/-10 pushed as immediates by the original in two branches vs one selected immediate stored to the argument slot by modern cl (same values)."
+0x001848f0,m1_MinionOrbit1848F0,Structurally compared,src/game/m1_552.c,build/obj_m1/m1_552.obj,,minion orbit: sink/rise phases, timed effects, shot cooldown
+0x000b6a60,m1_GateSeqB6A60,Structurally compared,src/game/m1_21.c,build/obj_m1/m1_21.obj,,twin-gate sequencer; (int)(__int64) idiom for the _ftol call
+0x00101ee0,m1_ScrClock101EE0,Structurally compared,src/game/m1_553.c,build/obj_m1/m1_553.obj,,scene clock and shake; per-file view of the 0x3F6130 record
+0x0017dda0,m1_BeamAttack17DDA0,Structurally compared,src/game/m1_69.c,build/obj_m1/m1_69.obj,data:fconst:0.14;data:fconst:0.45;data:fconst:0.75;data:fconst:1.08;data:fconst:3.3;data:0x27a6a8;data:0x27a6b4;data:0x27a6d0;data:0x27a6d8;data:0x27a6e0,"Beam attack by phase (aim, sweep, cool-down). Waiver: the checker labels the indexed .rdata level tables (0x27A6A8, 0x27A6B4, 0x27A6D0, 0x27A6D8, 0x27A6E0) as fconsts of their first entries on the orig side only, as for m1_QuarterCheck180E00."
