@@ -46,7 +46,8 @@ typedef struct M1Actor {
     };
     uint8_t  unk024[0x30 - 0x24];
     void    *anim;          /* +0x30 */
-    uint8_t  unk034[0x54 - 0x34];
+    uint8_t  unk034[0x50 - 0x34];
+    float    pitch;         /* +0x50  rotation x (start of the rotation vector; yaw follows) */
     float    yaw;           /* +0x54 */
     uint8_t  unk058[0x60 - 0x58];
     float    pos[3];        /* +0x60 */
@@ -142,7 +143,12 @@ typedef struct M1EnemyAi {
     float    targetSide;    /* +0xFC  sign picks the turn direction (Hypothesis) */
     float    targetDist;    /* +0x100 (Hypothesis: distance to the target; < 40 = close) */
     M1Actor *target;        /* +0x104 */
-    uint8_t  unk108[0x270 - 0x108];
+    uint8_t  unk108[0x188 - 0x108];
+    int32_t  shots;         /* +0x188 shots fired in the current volley (0x111280) */
+    float    shotWait;      /* +0x18C hold time before the next shot */
+    float    volleyEnd;     /* +0x190 hold time that ends the volley */
+    float    turnLeft;      /* +0x194 angle still to turn */
+    uint8_t  unk198[0x270 - 0x198];
     float    hpMax;         /* +0x270 */
     float    hp;            /* +0x274 */
     M1Enemy2State *st;       /* +0x278 */
