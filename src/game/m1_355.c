@@ -298,7 +298,7 @@ void m1_FlyerCircle16C560(M1Ob355 *o, M1Ai355e *e) {
    take the flat offset from the anchor at that radius, turn it 10 degrees, and
    set flag 0x100 when the resulting point lies within 90 degrees either side of
    the facing (clear it otherwise).  regargs: e=EAX o=EBX r=XMM0. */
-void m1_FlyerCircleSide16C480(M1Ai355e *e, M1Ob355 *o, float r) {
+__declspec(noinline) void m1_FlyerCircleSide16C480(M1Ai355e *e, M1Ob355 *o, float r) {
     M1St355e *s = e->s74;
     float v[4], w[4], m[16];
     float a;
@@ -316,4 +316,42 @@ void m1_FlyerCircleSide16C480(M1Ai355e *e, M1Ob355 *o, float r) {
         s->f00 |= 0x100;
     else
         s->f00 &= ~0x100;
+}
+
+/* 0x16CC00: circle state.  Step 0 (step 1 when flag 2 is set) starts circling
+   at radius 15 on the side picked by 0x16C480 with a 10/s hover; step 1 dives
+   (state 4) at a player within 40 units and less than 20 below; step 2 goes back
+   to perching (state 1, flag 0x200) once the player is 60 units away or 36 below. */
+void m1_FlyerCircleStart16CC00(M1Ob355 *o, M1Ai355 *e) {
+    M1Ob355 *pl = g_playerObj;
+    M1St355 *s = e->s74;
+    switch (e->n54) {
+    case 0:
+        if (s->f00 & 2)
+            e->n54 = 1;
+        e->n54++;
+        s->f00 |= 0x84;
+        m1_FlyerCircleSide16C480((M1Ai355e *)e, o, 15.0f);
+        s = e->s74;
+        s->f24 = 0.0f;
+        s->f2C = 0.0f;
+        s->f20 = 0.0f;
+        s->f28 = 10.0f;
+        s->f00 |= 0x1000;
+        return;
+    case 1:
+        if (40.0f > sub_001B2730(o->p60, pl->p60) && 20.0f > o->p60[1] - pl->p60[1]) {
+            s->f00 &= ~4;
+            e->f4C &= ~1;
+            r3_SetState16C820(e, 4);
+        }
+        return;
+    case 2:
+        if (!(60.0f > sub_001B2730(o->p60, pl->p60)) || !(36.0f > o->p60[1] - pl->p60[1])) {
+            s->f00 = s->f00 & ~6 | 0x200;
+            e->f4C &= ~1;
+            r3_SetState16C820(e, 1);
+        }
+        return;
+    }
 }
