@@ -1873,3 +1873,8 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1218F0 skip: enemy circle/attack pick; float equality via ucomiss/lahf/jp (lahf blocker).
 - 0x124E20 skip: enemy state machine; float equality via lahf. 0x14C850 skip: lahf.
 - 0x4A6A0 skip: map screen draw (EDX regarg in); unsigned 64-bit timer to float via the old split fild-qword/fchs idiom (modern cl calls a helper).
+- 0xFA110 skip: two branches cross-jump into each other's tails (jmp 0xFA2FC from the other arm).
+- 0x165660 park: second swooping enemy states, all passes but the 3-way early exit (0x1558F0 x3 -> 0x15A270) which cl moves to the end; WIP in scratchpad m1_598_wip.c + m1_swoop_wip.h (shared header for m1_503 structs).
+- 0x154600 skip: first swooping enemy states, twin of 0x165660 (same 3-way early exit 0x147270 x3 -> 0x147580 placed inline).
+- 0x98A50 skip: partner sequence with hang loops and cross-jumped compare tails (cmp edi,8; jmp into the 0x14 test).
+- 0x1BA990 skip: shrink-wrap (ebx/ebp pushed after the +0xC0 early-out).
