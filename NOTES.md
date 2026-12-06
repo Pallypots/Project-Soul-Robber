@@ -1757,3 +1757,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - skip 0x1600B0 (m1 grab release, try in scratchpad m1_555b_try.c): everything matches (inlined release block x6 with alias callees for the 3 kept 0x23 heads) except cl lays the 0x18 block (3 entry jumps) after the main body; orig places it between the 0x1F block and the body. Tried ||/&&/goto/label orders.
 - m1_555 PASS: twins 0xF0D80/0xF1A40 spin throw (one macro body; 0x10A140 XMM0 result via __m128 per m1_421)
 - m1_555 PASS: 0xF2620 leap throw (old skip; 0x10A140 XMM0 via __m128; 0xEF900 declared with the stack word its tail call reads)
+- m1_554 PASS: 0x1100A0 mini-boss turn (old skip; anim>4 branch first to match block order)

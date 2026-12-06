@@ -1,4 +1,5 @@
-/* Area m1, file 554: mini-boss jump step (0x00110CE0). Names inferred. */
+/* Area m1, file 554: mini-boss jump step (0x00110CE0) and turn step (0x001100A0).
+   Names inferred. */
 #include <stdint.h>
 #include "m1_minboss.h"
 #include <xmmintrin.h>
@@ -23,6 +24,11 @@ float sub_001A3F50(float x);                      /* sqrt */
 void  sub_001AD7E0(float *dst, const float *src); /* normalise */
 float sub_001AD9D0(const float *a, const float *b);   /* dot */
 int   sub_001C7EE1(void);                         /* rand */
+extern M1MinBoss *g_playerObj;                    /* 0x00420E98 */
+__m128 sub_0010A140(M1MinBoss *o, const float *p);    /* regargs: o=ESI p=EAX; signed yaw to p in XMM0 */
+void  sub_000F3F00(M1MinBoss *o, float v);
+void  sub_000F3D10(M1MinBoss *o, void *c, int v);
+M1MinBossComp *sub_0001D960(M1MinBoss *o, int kind);
 
 /* 0x00110CE0: mini-boss jump by animation.  0x20 (once the animation is done):
    aim at the kind's camera point and set the jump velocity +0x15C (height from
@@ -115,4 +121,51 @@ void m1_MinBossJump110CE0(M1MinBoss *o, M1MinBossComp *c)
             sub_0010FD50(o);
         return;
     }
+}
+
+/* 0x001100A0: mini-boss turn.  Animations 3/4: within 2 degrees of facing the
+   player clear flag 4 on both bosses and send kind 5 event 0x0E; otherwise
+   play 3 (player to the left) or 4 and turn by the yaw clamped to 4.5 degrees,
+   wrapping into -pi..pi.  Animation 0x14: when the clip ends play 3 or 4 by
+   side, set speed 0.75 and clear +0x68. */
+void m1_MinBossTurn1100A0(M1MinBoss *o, M1MinBossComp *c)
+{
+    int anim = o->anim30->cur08;
+    float r, w;
+
+    if (anim < 3)
+        return;
+    if (anim > 4) {
+        if (anim == 0x14 && (sub_001AEE90(o->anim30->ctl14, 0) & 2)) {
+            r = _mm_cvtss_f32(sub_0010A140(o, g_playerObj->pos60));
+            sub_000F3DA0(o, _mm_comige_ss(_mm_set_ss(r), _mm_setzero_ps()) ? 3 : 4, 0, 0);
+            sub_000F3F00(o, 0.75f);
+            c->f68 = 0.0f;
+        }
+        return;
+    }
+    r = _mm_cvtss_f32(sub_0010A140(o, g_playerObj->pos60));
+    if (_mm_comigt_ss(_mm_set_ss(r), _mm_set_ss(-0.034906585f)) && _mm_comigt_ss(_mm_set_ss(0.034906585f), _mm_set_ss(r))) {
+        sub_000F3B30(o, 4);
+        sub_000F3B30(c->partnerC8, 4);
+        sub_000F3D10(o, sub_0001D960(o, 5), 0xE);
+        return;
+    }
+    sub_000F3DA0(o, _mm_comige_ss(_mm_set_ss(r), _mm_setzero_ps()) ? 3 : 4, 0, 0);
+    if (_mm_comige_ss(_mm_set_ss(r), _mm_set_ss(0.07853982f)))
+        r = 0.07853982f;
+    else if (_mm_comige_ss(_mm_set_ss(-0.07853982f), _mm_set_ss(r)))
+        r = -0.07853982f;
+    o->rot50[1] = o->rot50[1] + r;
+    if (_mm_comigt_ss(_mm_load_ss(&o->rot50[1]), _mm_set_ss(3.1415927f))) {
+        w = o->rot50[1];
+        do w -= 6.2831855f; while (_mm_comigt_ss(_mm_set_ss(w), _mm_set_ss(3.1415927f)));
+        o->rot50[1] = w;
+    }
+    if (_mm_comigt_ss(_mm_set_ss(-3.1415927f), _mm_load_ss(&o->rot50[1]))) {
+        w = o->rot50[1];
+        do w += 6.2831855f; while (_mm_comigt_ss(_mm_set_ss(-3.1415927f), _mm_set_ss(w)));
+        o->rot50[1] = w;
+    }
+
 }
