@@ -1661,3 +1661,4 @@ va,name,state,source,obj,waivers,notes
 0x000c4ab0,m1_MoveStepC4AB0,Structurally compared,src/game/m1_612.c,build/obj_m1/m1_612.obj,,velocity step and clamped timer; alias sub_001ADBA0b keeps the two scale calls
 0x000d2c40,m1_ChargeTickD2C40,Structurally compared,src/game/m1_613.c,build/obj_m1/m1_613.obj,,charge drain tick; volatile pointer keeps the always-true null test
 0x000d2cc0,m1_ChargeDropD2CC0,Structurally compared,src/game/m1_613.c,build/obj_m1/m1_613.obj,,charge drop by 10 or 1; alias sub_00171CD0b, volatile pointer null test, volatile 10 keeps sub
+0x00188fd0,m1_AiSlotsClear188FD0,Structurally compared,src/game/m1_614.c,build/obj_m1/m1_614.obj,,clear AI slots and timers; volatile biased walk pointers keep the original's offsets and null tests
