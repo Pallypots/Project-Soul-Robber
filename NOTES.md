@@ -1959,3 +1959,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_627 PASS: 0x18C7A0 (was skip). Case layout follows source order; table indices follow case values.
 - 0x18C2D0 retried: everything matches except layout; cl moves the shared step-2 block (first test's then-body, later tests goto it) to the end, orig keeps it right after the first test.
 - r6j_17 PASS: 0xB7120 (was hard). goto into the shared pose call + volatile k copy; volatile pose keeps the 5/6/5 stores.
+- 0xFB750: skip (x87 results stored to dead arg slots, uninitialised float limit in the default kind, 0xFB6C0 register call).
+- m1_628 PASS: 0xCCCE0 (was hard). Volatile slot pointer fixes the +0x20C bias; volatile x/y keep the signed tests (as in 0xCCC90).

@@ -1675,3 +1675,4 @@ va,name,state,source,obj,waivers,notes
 0x000cd180,m1_StickSpin0CD180,Structurally compared,src/game/m1_625.c,build/obj_m1/m1_625.obj,,stick spin gesture; volatile slot pointer, volatile zero for the q-1 test, _mm_cvtt_ss2si for the timer
 0x0013df90,m1_EnemyHitKind13DF90,Structurally compared,src/game/m1_626.c,build/obj_m1/m1_626.obj,,enemy hit reaction; gotos rebuild the orig's cross-jumped tails, volatile n copy stops the call duplication
 0x0018c7a0,m1_EffMsg18C7A0,Structurally compared,src/game/m1_627.c,build/obj_m1/m1_627.obj,,effect message handler, two switches; goto step shares the held-path call, aliases keep the per-case calls
+0x000ccce0,m1_StickQuadChg0CCCE0,Structurally compared,src/game/m1_628.c,build/obj_m1/m1_628.obj,,stick quadrant change; volatile slot pointer and volatile x/y keep the signed tests
