@@ -31,7 +31,7 @@ typedef struct M1Actor260 {
     float   v70[4];            /* +0x070 position */
     float   v80[4];            /* +0x080 rotation */
     float   spin90;            /* +0x090 */
-    uint8_t unk094[4];
+    float   bounces94;         /* +0x094 bounces so far (0xA6040) */
     float   t98;               /* +0x098 */
     float   f9C;               /* +0x09C */
     uint8_t unk0A0[0xD0 - 0xA0];
