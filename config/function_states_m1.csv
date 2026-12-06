@@ -1677,3 +1677,4 @@ va,name,state,source,obj,waivers,notes
 0x0018c7a0,m1_EffMsg18C7A0,Structurally compared,src/game/m1_627.c,build/obj_m1/m1_627.obj,,effect message handler, two switches; goto step shares the held-path call, aliases keep the per-case calls
 0x000ccce0,m1_StickQuadChg0CCCE0,Structurally compared,src/game/m1_628.c,build/obj_m1/m1_628.obj,,stick quadrant change; volatile slot pointer and volatile x/y keep the signed tests
 0x001aedf0,m1_AnimFrame1AEDF0,Structurally compared,src/game/m1_629.c,build/obj_m1/m1_629.obj,,advance motion channel clocks (x87 factor)
+0x001b34d0,sub_001B34D0,Structurally compared,src/game/m1_630.c,build/obj_m1/m1_630.obj,,random float in a range; NOTE orig returns in XMM0, ours in ST0 (like the regargs callees)
