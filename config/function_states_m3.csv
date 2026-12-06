@@ -174,3 +174,4 @@ va,name,state,source,obj,waivers,notes
 0x000d5ca0,m3_ParseLightCmdsD5CA0,Structurally compared,src/game/m3_42.c,build/obj_m3/m3_42.obj,,CODE/PARAM/SHOT/FIX/RELEASE/TOP/DISP_OFF/DELAY light command parser; M3LtCmd23/M3Lt23 moved to include/m3_light.h (M3W8_23 now a union with float view)
 0x00102ac0,m3_RingUpdate102AC0,Structurally compared,src/game/m3_43.c,build/obj_m3/m3_43.obj,,hero ring per-frame update: place 12 segments, retire on arena edge or player hit, grow 80/s, off past 85; volatile walk pointer
 0x000c7b70,m3_FxPoolSpawnC7B70,Structurally compared,src/game/m3_44.c,build/obj_m3/m3_44.obj,,effect pool spawn; signed walk pointer biased to +0x58 as in m3_39
+0x000c9310,m3_FxPoolFreeC9310,Structurally compared,src/game/m3_45.c,build/obj_m3/m3_45.obj,,effect pool release; +8 biased walk pointer as in m3_39

@@ -1964,3 +1964,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r6c_17 PASS: 0x1B74E0 focal length (was skip; ours 22 vs 16 insns, x87 temporaries).
 - m1_629 PASS: 0x1AEDF0 (was skip x87/xmm).
 - m1_630 PASS: 0x1B34D0 random range float. ABI note: the orig returns in XMM0, the C returns in ST0 (documented in the source and CSV).
+- m3_45 PASS: 0xC9310 (was hard; m3_39 biased walk pointer).
