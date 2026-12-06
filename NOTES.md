@@ -1752,6 +1752,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - skip 0x1A1720: fade loop with __ftol (0x1C7D38) on x87 return (hard class)
 - aab_4 PASS: 0xA71F0 floater step (state order: state 4 block first, so test != 0 then == 4)
 - skip 0xEEFB0: takes its object in ESI (own register input, hard class)
+- 0xEEFB0 m1_CarryStep0EEFB0 PASS (m1_558.c): ESI input written as an ordinary parameter.
 - m1_554 PASS: 0x110CE0 mini-boss jump (cvttss2si via _mm_cvtt_ss2si, else cl calls _ftol); m1_minboss.h extended, 4 includers rechecked
 - skip 0x12BF30 (m1 swoop, try in scratchpad m1_555_try.c): all calls/data match except cl keeps the merged case-10/30 node tail in case 30 (orig: case 10), and case 30's 2-or-1 move becomes arithmetic. Symbols sub_0011FEC0, r3d_SetNode147710, b4c_Enter1456E0b added to m1.
 - skip 0x1684F0: switch cases jump into another case's counter tail (cross-case shared tail)
