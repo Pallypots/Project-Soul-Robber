@@ -40,7 +40,9 @@ typedef struct M1Actor260 {
     void   *modelD8;           /* +0x0D8 */
     uint8_t unk0DC[0x100 - 0xDC];
     float   f100;              /* +0x100 timer */
-    uint8_t unk104[0x120 - 0x104];
+    float   f104;              /* +0x104 second timer */
+    uint8_t unk108[0x11C - 0x108];
+    uint32_t flags11C;         /* +0x11C bit 0x1000 = keep the partner shown */
     union { int32_t id120; struct M1Pool150 *obj120; }; /* +0x120 handle, or the spawned pool object */
     uint8_t unk124[0x14C - 0x124];
     int32_t h14C;              /* +0x14C attached handle */

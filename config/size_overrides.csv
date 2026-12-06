@@ -30,3 +30,4 @@ va,size,reason
 0x0010A420,0x28D,message handler cut at its jump table by recovery (table at +0x290)
 0x0009F0F0,0x406,message handler cut at its first jump table by recovery (tables at +0x408)
 0x0009FB40,0x10F3,243-way message handler cut at its first case by recovery (tables at +0x10F4)
+0x00095660,0x25B,code ends at 0x958BB (nop pad then its jump tables at 0x958BC/0x958EC); inventory size 1409 includes the next function 0x95950
