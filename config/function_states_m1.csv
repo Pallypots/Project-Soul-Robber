@@ -1643,3 +1643,5 @@ va,name,state,source,obj,waivers,notes
 0x00156b10,m1_Sway156B10,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,twin of 0x156C10 (35*2 rate, +-10 deg); volatile 2.0 keeps the doubling a multiply
 0x00156f90,m1_Sway156F90,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,twin of 0x156C10 (-30*2 rate, +-20 deg, clears h +0x4C 0x70); volatile 2.0 keeps the doubling a multiply
 0x00156770,m1_Sway156770,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,still pose variant; sets h +0x58 when the rig target is at least as close as Jack and within 40
+0x00156cf0,m1_Sway156CF0,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,state 1 sway scaled by rig +0x54 around 100; 0x1561F0 sets rig flag 1
+0x00156e50,m1_Sway156E50,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,double-rate twin of 0x156CF0; volatile 2.0 keeps the doubling a multiply

@@ -13,6 +13,9 @@ typedef struct M1Rig91 {
     uint32_t flags40;          /* +0x40 */
     uint8_t unk44[0x50 - 0x44];
     float   f50;               /* +0x50 */
+    float   f54;               /* +0x54 */
+    uint8_t unk58[0x64 - 0x58];
+    float   v64[4];            /* +0x64 */
 } M1Rig91;
 typedef struct M1Step91 { uint8_t unk000[0x4C]; uint32_t flags4C; uint8_t unk050[0x58 - 0x50]; int32_t near58; uint8_t unk05C[0x278 - 0x5C]; M1Rig91 *rig278; } M1Step91;
 typedef struct M1Obj91 { uint8_t unk00[0x10]; uint32_t flags10; uint8_t unk14[0x60 - 0x14]; float pos60[4]; } M1Obj91;
@@ -21,6 +24,7 @@ extern float m1_frameTime42C858;
 extern float m1_frameRate42C85C;
 int  sub_001456E0(void *o, void *h, int a, int b);
 float sub_001B2770(const float *a, const float *b);  /* distance */
+int   sub_001561F0(void *o, void *h, float *v, int a);
 extern uint8_t *g_playerObj;           /* 0x00420E98 Jack's model node (+0x60 position) */
 M1Cmd91 *sub_00113400(void *h, int v);
 
@@ -144,6 +148,82 @@ void m1_Sway156770(M1Obj91 *o, M1Step91 *h)
         h->near58 = 1;
     else
         h->near58 = 0;
+}
+
+/* 0x00156CF0: enter state 1: o flag 0x20, h +0x4C |= 0x70, rig flag 0x200;
+ * rig quaternion z = 25 * frameRate scaled by rig +0x54 around 100
+ * (0.25% per unit above, 0.5% below), rig +0xC = frameTime * 0.005; rig
+ * flag 1 set unless 0x1561F0 answers; sway limit 50 (40 below 100) at
+ * 3 degrees/frame. */
+void m1_Sway156CF0(M1Obj91 *o, M1Step91 *h)
+{
+    M1Rig91 *r = h->rig278;
+    M1Cmd91 *c;
+    float v, a, t;
+    sub_001456E0(o, h, 1, 0);
+    o->flags10 |= 0x20;
+    h->flags4C |= 0x70;
+    r->flags40 |= 0x200;
+    v = h->rig278->f54 - 100.0f;
+    if (v >= 0.0f)
+        v *= 0.0025f;
+    else
+        v *= 0.005f;
+    r->q24[2] = 0.0f - m1_frameRate42C85C * 25.0f * (v + 1.0f);
+    r->q24[1] = 0.0f;
+    r->q24[0] = 0.0f;
+    r->q24[3] = 1.0f;
+    r->f10 = 0.0f;
+    r->rate0C = m1_frameTime42C858 * 0.005f;
+    if (sub_001561F0(o, h, r->v64, 0) == 0)
+        r->flags40 |= 1;
+    else
+        r->flags40 &= ~1u;
+    a = (r->f54 >= 100.0f) ? 50.0f : 40.0f;
+    t = m1_frameTime42C858 * 0.052359879f;
+    c = sub_00113400(h, 2);
+    if (a != -1.0f)
+        c->f10 = a;
+    if (t != -1.0f)
+        c->f14 = t;
+    c->f18 = 0.0f;
+    c->f1C = 0.0f;
+}
+
+/* 0x00156E50: as 0x156CF0 in state 2 at double rate, limit always 50. */
+void m1_Sway156E50(M1Obj91 *o, M1Step91 *h)
+{
+    M1Rig91 *r = h->rig278;
+    M1Cmd91 *c;
+    float v, t;
+    volatile float two;     /* keeps x * 2.0 a multiply (cl would emit x + x) */
+    sub_001456E0(o, h, 2, 0);
+    two = 2.0f;
+    o->flags10 |= 0x20;
+    h->flags4C |= 0x70;
+    r->flags40 |= 0x200;
+    v = h->rig278->f54 - 100.0f;
+    if (v >= 0.0f)
+        v *= 0.0025f;
+    else
+        v *= 0.005f;
+    r->q24[2] = 0.0f - m1_frameRate42C85C * 25.0f * two * (v + 1.0f);
+    r->q24[1] = 0.0f;
+    r->q24[0] = 0.0f;
+    r->q24[3] = 1.0f;
+    r->f10 = 0.0f;
+    r->rate0C = m1_frameTime42C858 * 0.005f;
+    if (sub_001561F0(o, h, r->v64, 0) == 0)
+        r->flags40 |= 1;
+    else
+        r->flags40 &= ~1u;
+    t = m1_frameTime42C858 * 0.052359879f * two;
+    c = sub_00113400(h, 2);
+    c->f10 = 50.0f;
+    if (t != -1.0f)
+        c->f14 = t;
+    c->f18 = 0.0f;
+    c->f1C = 0.0f;
 }
 
 typedef struct M1Rig91C { uint32_t unk00; uint32_t flags04; } M1Rig91C;
