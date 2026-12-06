@@ -1606,3 +1606,4 @@ va,name,state,source,obj,waivers,notes
 0x001a9910,m1_SaveRead1A9910,Structurally compared,src/game/m1_gs14.c,build/obj_m1/m1_gs14.obj,,Read data.sav of an existing save game into buf; 0 ok, 1 no save game (error 3), -1 otherwise (/GS; volatile result keeps the four cookie exits)
 0x001a9c30,m1_SaveProbe1A9C30,Structurally compared,src/game/m1_gs14.c,build/obj_m1/m1_gs14.obj,,save file probe
 0x001a9e60,m1_SaveLoad1A9E60,Structurally compared,src/game/m1_gs14.c,build/obj_m1/m1_gs14.obj,,save file load + checksum
+0x0011fcc0,m1_ChainTint11FCC0,Structurally compared,src/game/m1_570.c,build/obj_m1/m1_570.obj,,show/hide chain then bright or dark tint on model and tint block; regargs o=ECX h=EAX mode=EDI
