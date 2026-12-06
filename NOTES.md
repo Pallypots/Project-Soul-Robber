@@ -1923,3 +1923,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r4b_14 PASS: 0x1B93E0 (was 'orig biases the loop pointer by +0x50'; volatile walk pointer trick).
 - a9b_6 PASS: 0x193990 (was 'biased +0x44 loop pointer'; volatile walk pointer trick).
 - a12_4 PASS: 0x23C00 (HUD reset; was 'cl re-bases the pointer'; fully volatile walk pointer works where a volatile start pointer did not).
+- aab_5 PASS: 0xA81C0 (56 records unrolled x4; volatile walk pointer at rec1.kind + hand unroll + volatile kind).
