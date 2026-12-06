@@ -1670,3 +1670,4 @@ va,name,state,source,obj,waivers,notes
 0x00187b90,m1_Rise187B90,Structurally compared,src/game/m1_620.c,build/obj_m1/m1_620.obj,,rise state with queued reactions; volatile 0x31 keeps the pick
 0x000ccc50,m1_StickClearCCC50,Structurally compared,src/game/m1_621.c,build/obj_m1/m1_621.obj,,stick slot clear; volatile slot pointer, walk pointer and count-down counter
 0x00023970,m1_HudBarLayout023970,Structurally compared,src/game/m1_622.c,build/obj_m1/m1_622.obj,,HUD bar segment layout; volatile bar pointer, volatile row pointer (row view gives the +0x38 y store) and a volatile copy of i for the i==3 test
+0x0018d770,m1_EffMsg18D770,Structurally compared,src/game/m1_623.c,build/obj_m1/m1_623.obj,,effect message handler; passing the step through a volatile copy stops cl duplicating the 0x189DA0 call into the kind-12 path
