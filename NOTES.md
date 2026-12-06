@@ -1811,3 +1811,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x110230 done (m1_576.c); XMM0-returning callee declared __m128.
 - 0x1056B0 done (m1_577.c).
 - 0x1A4190 done (r4g_18.c).
+- 0xE2480 done (m1_578.c).
