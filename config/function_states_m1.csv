@@ -1690,3 +1690,4 @@ va,name,state,source,obj,waivers,notes
 0x00171670,m1_HitReact171670,Structurally compared,src/game/m1_640.c,build/obj_m1/m1_640.obj,,hit message reaction; 42-case byte-indexed switch
 0x00111ad0,m1_FaceCheck111AD0,Structurally compared,src/game/m1_641.c,build/obj_m1/m1_641.obj,,turn-to-face hit check; per-case tails via 0x1D960/0xF3D10 aliases; 0x10A140 regargs as normal param
 0x0017f0f0,m1_BossHit17F0F0,Structurally compared,src/game/m1_642.c,build/obj_m1/m1_642.obj,,boss hit message; byte-indexed switch
+0x001424a0,m1_GuardFront1424A0,Structurally compared,src/game/m1_643.c,build/obj_m1/m1_643.obj,,guard-from-front check; regargs g=EAX s=ESI m=EDI as normal params
