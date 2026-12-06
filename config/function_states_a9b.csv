@@ -39,3 +39,4 @@ va,name,state,source,obj,waivers,notes
 0x0019e850,a9b_StateMode8,Structurally compared,src/game/a9b_5.c,build/obj_a9b/a9b_5.obj,,work/slot record layout Hypothesis
 0x0019e900,a9b_StateSelect10,Structurally compared,src/game/a9b_5.c,build/obj_a9b/a9b_5.obj,,work/slot record layout Hypothesis
 0x0019e940,a9b_CheckFlags,Structurally compared,src/game/a9b_5.c,build/obj_a9b/a9b_5.obj,,work/slot record layout Hypothesis
+0x00193990,a9b_RecReset193990,Structurally compared,src/game/a9b_6.c,build/obj_a9b/a9b_6.obj,,reset four 0x88 records; volatile walk pointer keeps the +0x44 bias
