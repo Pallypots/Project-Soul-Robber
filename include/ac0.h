@@ -176,5 +176,21 @@ void  sub_000C7460(void);
 void  sub_000C7700(Ac0Xform *x);        /* regarg ESI */
 void  sub_000C9840(Ac0Xform *x);        /* regarg EAX */
 void  sub_0001EB80(Ac0XNode *n);
+/* Hit record passed to 0x000C5E70 (only the touched fields). */
+typedef struct Ac0Hit {
+    int32_t  unk00;
+    int32_t  kind04;          /* +0x04 hit kind */
+    int32_t  power08;         /* +0x08 */
+    uint8_t  unk0C[0x54 - 0x0C];
+    int32_t  i54;             /* +0x54 */
+} Ac0Hit;
+/* Message sent to the target through 0x0009F6D0 by 0x000C5E70. */
+typedef struct Ac0HitMsg {
+    int32_t  stat;            /* +0x00 */
+    int32_t  flag;            /* +0x04 */
+    float    power;           /* +0x08 */
+    float    posA[4];         /* +0x0C */
+    float    posB[4];         /* +0x1C */
+} Ac0HitMsg;
 
 #endif

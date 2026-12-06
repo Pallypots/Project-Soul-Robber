@@ -50,3 +50,4 @@ va,name,state,source,obj,waivers,notes
 0x000cd050,ac0_Call_CCA40,Structurally compared,src/game/ac0_4.c,build/obj_ac0/ac0_4.obj,,
 0x000cff90,ac0_SetD2C,Structurally compared,src/game/ac0_4.c,build/obj_ac0/ac0_4.obj,,
 0x000c9a70,ac0_Xforms_Step,Structurally compared,src/game/ac0_2.c,build/obj_ac0/ac0_2.obj,,typed Ac0Xform.nodeE8/Ac0XNode; regarg calls C7700(ESI) C9840(EAX)
+0x000c5e70,ac0_HitTarget0C5E70,Structurally compared,src/game/ac0_6.c,build/obj_ac0/ac0_6.obj,,Send a hit message to the target node (stat for kinds 0x1E..0x21 is kind-0x16); on accept play the level sound, hit sound and effect. Volatile kind copy keeps the signed range test.
