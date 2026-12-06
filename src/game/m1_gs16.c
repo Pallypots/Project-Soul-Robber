@@ -120,3 +120,23 @@ int m1_FxLoadFile368F0(M1FxObj16 *o, int kind, const char *name)
     a5b_CurSlotEndTemp();
     return 0;
 }
+
+/* 0x0004F980: does path name match pattern pat part by part (split at '/' by
+   0x4F810)?  The first parts must compare equal; when name goes on, the rest is
+   matched recursively.  A volatile result on the match path keeps the
+   original's two cookie exits.  Calls 0x4F810 with first=ESI rest=EDI. */
+__declspec(noinline) int sub_0004F980(const char *pat, const char *name)
+{
+    char nrest[0x100], prest[0x100], pfirst[0x100], nfirst[0x100];
+    volatile int r;
+    __stosd((unsigned long *)pfirst, 0, 0x40);
+    __stosd((unsigned long *)prest, 0, 0x40);
+    m1_SplitPath4F810(pat, pfirst, prest);
+    m1_SplitPath4F810(name, nfirst, nrest);
+    if (sub_001C9A37(pfirst, nfirst) != 0)
+        return 0;
+    if (nrest[0] && !sub_0004F980(prest, nrest))
+        return 0;
+    r = 1;
+    return r;
+}
