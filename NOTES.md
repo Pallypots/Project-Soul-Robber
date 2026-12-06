@@ -1943,3 +1943,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_624 PASS: 0x194100 (was skip, same shape as 0x18D770).
 - 0x10A420: skip (0x108B80 takes the state in EDI; two jump tables).
 - 0x101910: hard (cl places the shared charge block after the last case, orig right after case 1-3/10; tried break/fallthrough/goto forms; also x87 for the timer subtract).
+- 0x1A24D0 still hard: cl always keeps count and tests count-1 with lea/test (s/ns after test counts as l/ge); orig dec/js. Tried if(--count<0), n=count-1 then n++, while(--count>=0).
+- r1e_16 PASS: 0x331D0 (was hard). TRICK: a small switch the orig compiles to a jump table whose case 0 points at the join: write case 0 as __nop(); break; (intrin.h). cl then builds the table; cost is one extra nop. Try 0x2C300, 0x791A0.

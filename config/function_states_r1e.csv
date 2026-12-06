@@ -70,3 +70,4 @@ va,name,state,source,obj,waivers,notes
 0x000527b0,r1e_SceneGlobalsReset,Structurally compared,src/game/r1e_13.c,build/obj_r1e/r1e_13.obj,data:fconst:45.0;imm:0x42340000;data:fconst:0.125;imm:0x3e000000,float constants stored as immediates by modern cl instead of loads from .rdata (same values)
 0x00032dd0,r1e_FadeSeqC32DD0,Structurally compared,src/game/r1e_14.c,build/obj_r1e/r1e_14.obj,,no args; sine result handled on x87 in the original
 0x00032f90,r1e_SeqFadeC,Structurally compared,src/game/r1e_15.c,build/obj_r1e/r1e_15.obj,,Sequence C fade step: start a 20-unit timer, then set both fade bytes to 0x80 - 128 x progress (x87 multiply + _ftol2 via a double cast) and both levels to a half-sine ease to -512; on expiry shift the queue and reset.
+0x000331d0,sub_000331D0,Structurally compared,src/game/r1e_16.c,build/obj_r1e/r1e_16.obj,,sequence tick; __nop() in case 0 keeps the 4-entry jump table (one extra nop)
