@@ -1708,3 +1708,4 @@ va,name,state,source,obj,waivers,notes
 0x00166ff0,m1_HeadTurn166FF0,Structurally compared,src/game/m1_658.c,build/obj_m1/m1_658.obj,,head turn toward target; uninitialised default pos kept
 0x001890f0,m1_AiFxStart1890F0,Structurally compared,src/game/m1_659.c,build/obj_m1/m1_659.obj,,start AI effect slot
 0x00109ea0,m1_Hop109EA0,Structurally compared,src/game/m1_660.c,build/obj_m1/m1_660.obj,,random hop; double literals keep x87; volatile two
+0x0012c500,m1_CarryDrop12C500,Structurally compared,src/game/m1_661.c,build/obj_m1/m1_661.obj,,carry and drop sequence; five steps with fall-through 0->1
