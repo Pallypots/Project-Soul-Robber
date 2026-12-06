@@ -1743,6 +1743,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - Skip: 0x50870 (inline strcat with rep movsd/movsb copy from the 2005 compiler).
 - skip 0x5F860: /GS with 4 cookie exits + struct copies (hard class)
 - skip 0x174690: callee 0x172480 returns float in xmm0 (hard class)
+- 0x174690 m1_FxSpawn174690 PASS (m1_556.c): pooled effect spawn; volatile pointers stop cl folding.
 - skip 0x13D990: 43-case switch with cross-case shared tails (hard class)
 - skip 0x599D0, 0x51850, 0x51B50: /GS with 4-9 cookie exits (hard class)
 - skip 0x10A420 (r2 actor message handler, try in scratchpad r2_12_try.c): structure matches but cl lays the shared r2_SetComp5Mode call after the special cases (orig: before) or tail-duplicates it; size override + interior fragments recorded
