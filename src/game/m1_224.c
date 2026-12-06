@@ -47,3 +47,26 @@ void m1_ModeKindFlag172400(int k, M1Ka224 *a, M1Fl224 *b)
         break;
     }
 }
+
+typedef struct M1Part224 { uint8_t unk00[0x80]; struct M1Part224 *link80; } M1Part224;
+typedef struct M1Act224 { uint8_t unk00[0x20]; M1Part224 *root20; } M1Act224;
+void sub_001AD940(float *m);
+M1Part224 *sub_0001D0F0(M1Act224 *o, int part);
+void sub_001AD7C0(float *dst, M1Part224 *p, const float *src);
+
+/* 0x00172480: world height of a body part: start from identity, multiply in each
+   part's matrix up the parent chain (+0x80) until the part whose parent is the
+   actor's root (+0x20) or the chain ends; return matrix element 13 (Y).
+   regargs: o=EDI part=stack; float result in XMM0. */
+float m1_PartWorldY172480(M1Act224 *o, int part)
+{
+    float m[16];
+    M1Part224 *p;
+    sub_001AD940(m);
+    p = sub_0001D0F0(o, part);
+    do {
+        sub_001AD7C0(m, p, m);
+        p = p->link80;
+    } while (p && p->link80 != o->root20);
+    return m[13];
+}

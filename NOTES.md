@@ -1759,3 +1759,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_555 PASS: 0xF2620 leap throw (old skip; 0x10A140 XMM0 via __m128; 0xEF900 declared with the stack word its tail call reads)
 - m1_554 PASS: 0x1100A0 mini-boss turn (old skip; anim>4 branch first to match block order)
 - m1_409 PASS: 0x10A140 angle to point (twin of 0x183C40; own ESI/EAX inputs and XMM0 result written as an ordinary float function)
+- 0x172480 m1_PartWorldY172480 PASS (m1_224.c): part chain world Y, EDI input written as ordinary function.
