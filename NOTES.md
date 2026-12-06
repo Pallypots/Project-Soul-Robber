@@ -1776,3 +1776,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - skip 0x37DD0 (pad flag loop unrolled x5 by the original compiler).
 - 0x5CEB0 m1_SeLoadBanks5CEB0 PASS (m1_gs17.c): /GS, optimize("s") keeps the single cookie exit.
 - 0x4F980 sub_0004F980 PASS (m1_gs16.c): volatile r=1 return keeps both cookie exits. Next to try with the same trick: 0x51020 (sibling, two exits).
+- skip 0x51020 (dir lookup, /GS two exits): cl merges the cookie exits in 7 forms (volatile r on either path, goto, do-while, optimize s). Volatile n fixes the loop guard. Draft scratchpad m1_gs16_51020_try.c.
+- 0xA3810 sub_000A3810 PASS (m1_560.c): volatile loop count stops cl unrolling (was hard).
