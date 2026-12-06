@@ -1974,3 +1974,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x51020 (archive path lookup, recursive /GS): hard, cl merges the return-0/return-1 cookie exits (tried volatile r on either exit, goto found, swapped branch); same class as 0x4F980.
 - skip 0x11C030: mid-function fragment (jumps back into 0x11BE50/0x11BFAF, no prologue).
 - 0x8C4D0 (drop duplicate tree siblings): hard, layout: cl puts the shared skip 'a = next(a)' block before the epilogue, original after it (tried for/goto skip, do-while rotation; unlink alias 0x7F2B0b fixed the merged unlink call).
+- skip 0x1A5210 (screen quad setup): callees 0x1A3FB0/0x1A40A0 take float args in XMM1/XMM3 registers.
+- skip 0x118DC0: switch-case fragments of a larger function (starts with jmp self, jumps back to 0x118D6C/0x118D77).
