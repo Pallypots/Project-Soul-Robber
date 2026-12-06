@@ -1794,3 +1794,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1726C0, 0x108CF0 still skipped (x87 fcompi; XMM float wrap loops). 0x512D0 parked (long double-buffered /GS stream loader).
 - 0x1A3C0 skip: x87 fcompi compares on x87 returns.
 - r6c_14: PASS* 0x79910 vector lookup by id (imm:0x2 stride waiver; alias 0xF5D40c stops the copy merge).
+- m1_567: PASS 0x23330 text block sprite draw (guarded do-while keeps the unsigned count guard).
