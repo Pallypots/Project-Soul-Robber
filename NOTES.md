@@ -1953,3 +1953,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r6c_16 PASS: 0x76490 text width (ours 150 vs 104 insns, x87 temporaries). _mm_cvtt_ss2si(_mm_set_ss(e)) avoids the _ftol call.
 - 0x1B7E90 GS setup packet: hard (orig keeps the add esi,0x10 steps with scheduled -0x20..0x1C displacements; cl folds every entry to a fixed offset).
 - acb_5 PASS: 0xF4B40 boss hit (first try).
+- m1_625 PASS: 0xCD180 stick spin gesture (0xCCC90 is the stick quadrant reader, called with the slot in EDX but takes nothing).

@@ -1672,3 +1672,4 @@ va,name,state,source,obj,waivers,notes
 0x00023970,m1_HudBarLayout023970,Structurally compared,src/game/m1_622.c,build/obj_m1/m1_622.obj,,HUD bar segment layout; volatile bar pointer, volatile row pointer (row view gives the +0x38 y store) and a volatile copy of i for the i==3 test
 0x0018d770,m1_EffMsg18D770,Structurally compared,src/game/m1_623.c,build/obj_m1/m1_623.obj,,effect message handler; passing the step through a volatile copy stops cl duplicating the 0x189DA0 call into the kind-12 path
 0x00194100,m1_EffMsg194100,Structurally compared,src/game/m1_624.c,build/obj_m1/m1_624.obj,,effect message handler; volatile step copy for the shared live-path call, alias names keep the per-case calls
+0x000cd180,m1_StickSpin0CD180,Structurally compared,src/game/m1_625.c,build/obj_m1/m1_625.obj,,stick spin gesture; volatile slot pointer, volatile zero for the q-1 test, _mm_cvtt_ss2si for the timer
