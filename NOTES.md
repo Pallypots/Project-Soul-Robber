@@ -2040,3 +2040,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x01AB00 hard: anim set with a cross-jumped condition web sharing push/call 0x1A6D60 (0x1AB89/0x1AB78/0x1AC4A), tail jmps 0x39650; skip.
 - 0x030010 hard: menu message handler, two cases cross-jump into one push/call 0x3E610 tail (0x301B9), regarg callees 0x2EBC0/0x2EF30, jump table 0x3039C; skip.
 - 0x04F0B0 PASS (m1_686): pad poll. Trick: a signed intptr_t walk over the record address reproduces the jl end test when cl keeps the index compare; volatile byte local stops cmov on the direction bits.
+- 0x0D1930 PASS (m1_687): player reset (earlier skip list was wrong: no x87). AbcPlayer gains w1C/w11C/f148/f14C/f15C/f160/helperD5C/sfx5F0s/res600/res620; AbcModel gains flags0C/obj20/next3C/v90.

@@ -73,7 +73,8 @@ typedef struct AbcAction {
 typedef struct AbcPlayer {
     uint8_t  unk000[0x10];
     float    pos10[3];      /* +0x010 */
-    uint8_t  unk01C[0x54 - 0x1C];
+    float    w1C;           /* +0x01C (1.0) */
+    uint8_t  unk020[0x54 - 0x20];
     float    v54[4];        /* +0x054 */
     uint8_t  unk064[0x7C - 0x64];
     void    *p7C;           /* +0x07C */
@@ -95,7 +96,7 @@ typedef struct AbcPlayer {
     float    f108;          /* +0x108 */
     float    f10C;          /* +0x10C */
     float    vel110[3];     /* +0x110 velocity (Hypothesis) */
-    uint8_t  unk11C[0x120 - 0x11C];
+    float    w11C;          /* +0x11C (1.0) */
     int32_t  nonzero120;    /* +0x120 */
     uint8_t  unk124[0x128 - 0x124];
     uint32_t anim128;       /* +0x128 current animation */
@@ -104,11 +105,14 @@ typedef struct AbcPlayer {
     float    f134;          /* +0x134 */
     int32_t  i138;          /* +0x138 current area */
     int32_t  i13C;          /* +0x13C area last entered */
-    uint8_t  unk140[0x150 - 0x140];
+    uint8_t  unk140[0x148 - 0x140];
+    float    f148;          /* +0x148 */
+    float    f14C;          /* +0x14C */
     uint32_t flags150;      /* +0x150 */
     uint8_t  unk154[4];
     int32_t  i158;          /* +0x158 */
-    uint8_t  unk15C[0x164 - 0x15C];
+    float    f15C;          /* +0x15C */
+    float    f160;          /* +0x160 */
     int32_t  i164;          /* +0x164 */
     float    f168;          /* +0x168 countdown */
     uint8_t  unk16C[0x174 - 0x16C];
@@ -123,18 +127,29 @@ typedef struct AbcPlayer {
     uint8_t  unk208[0x290 - 0x208];
     int32_t  i290;          /* +0x290 hits taken this frame */
     uint8_t  unk294[0x5F0 - 0x294];
-    int32_t  sfx5F0;        /* +0x5F0 looping sound handle, -1 none */
-    uint8_t  unk5F4[0x608 - 0x5F4];
-    void    *fx608;         /* +0x608 held effect */
-    void    *fx60C;         /* +0x60C attached effect */
-    uint8_t  unk610[0xD2C - 0x610];
+    union {
+        int32_t sfx5F0;     /* +0x5F0 looping sound handle, -1 none */
+        int32_t sfx5F0s[4]; /* +0x5F0 all four sound handles */
+    };
+    union {
+        void   *res600[8];  /* +0x600 effect handles released on reset */
+        struct {
+            uint8_t unk600[8];
+            void   *fx608;  /* +0x608 held effect */
+            void   *fx60C;  /* +0x60C attached effect */
+        };
+    };
+    void    *res620;        /* +0x620 */
+    uint8_t  unk624[0xD2C - 0x624];
     int32_t  iD2C;          /* +0xD2C timer active */
     float    fD30;          /* +0xD30 timer */
     uint8_t  unkD34[0xD44 - 0xD34];
     float    fD44;          /* +0xD44 hold timer */
     float    waitD48;       /* +0xD48 countdown */
     float    velD4C[3];     /* +0xD4C stored velocity */
-    uint8_t  unkD58[0xD64 - 0xD58];
+    uint8_t  unkD58[4];
+    int32_t  helperD5C;     /* +0xD5C helper object id while in state 0x1E */
+    uint8_t  unkD60[4];
     int32_t  maxHealth;     /* +0xD64 */
     int32_t  health;        /* +0xD68 */
     uint8_t  unkD6C[0xD74 - 0xD6C];
@@ -160,13 +175,21 @@ typedef struct AbcAnim {
     void    *inst14;        /* +0x14 playback instance */
 } AbcAnim;
 typedef struct AbcRoot { uint8_t unk00[0x70]; float dx70; uint8_t unk74[4]; float dz78; } AbcRoot; /* +0x70/+0x78 frame delta */
+typedef struct AbcVec4 { float v[4]; } AbcVec4;
+typedef struct AbcModelObj { uint8_t unk00[0xD0]; AbcVec4 vD0; } AbcModelObj;
 typedef struct AbcModel {
-    uint8_t  unk00[0x30];
+    uint8_t  unk00[0x0C];
+    uint32_t flags0C;       /* +0x0C bit 0 = attached object follows */
+    uint8_t  unk10[0x20 - 0x10];
+    AbcModelObj *obj20;     /* +0x20 */
+    uint8_t  unk24[0x30 - 0x24];
     AbcAnim *anim30;        /* +0x30 */
     struct AbcRoot *root34; /* +0x34 root-motion node */
-    uint8_t  unk38[0x60 - 0x38];
+    uint8_t  unk38[4];
+    struct AbcModel *next3C; /* +0x3C next part */
+    uint8_t  unk40[0x60 - 0x40];
     union { uint8_t sub60[0x30]; float pos60[3]; }; /* +0x60 (pos60 = world position) */
-    float    pos90[4];      /* +0x90 */
+    union { float pos90[4]; AbcVec4 v90; };          /* +0x90 */
 } AbcModel;
 
 typedef struct AbcObjD4 {
