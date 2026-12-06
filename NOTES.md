@@ -1869,3 +1869,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x233D0 skip: EDI/EBX pushed after the early-out checks (shrink-wrapped).
 - 0x11BD20 skip: enemy AI state pick; EDI pushed after the two early returns (shrink-wrapped).
 - 0x727E0 done (m1_596.c): screen wipe step + draw; union param with volatile dir gives the fild re-reads; '(t*0.5f)*(float)dir' avoids cl's -0.5 rewrite; (int)(double) keeps the _ftol call; signed if-chain for the mode with the quad block last. Waiver jcc:s/ns (clamp sign test). M1Fade gained t08, base10, col14[4], corner24[4] (m1.h includers rechecked 44/44).
+- 0xE7A20 skip: HUD bar colour ramp; EBX/EBP/ESI/EDI pushed after the first flag test (shrink-wrapped).
+- 0x1218F0 skip: enemy circle/attack pick; float equality via ucomiss/lahf/jp (lahf blocker).
+- 0x124E20 skip: enemy state machine; float equality via lahf. 0x14C850 skip: lahf.
+- 0x4A6A0 skip: map screen draw (EDX regarg in); unsigned 64-bit timer to float via the old split fild-qword/fchs idiom (modern cl calls a helper).

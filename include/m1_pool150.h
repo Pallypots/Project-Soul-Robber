@@ -12,11 +12,14 @@ typedef struct M1Pool150 {
     int32_t     i10;                  /* +0x010 */
     uint8_t     unk14[0x20 - 0x14];
     M1PoolRig  *rig20;                /* +0x020 */
-    uint8_t     unk24[0x30 - 0x24];
+    float      *m24;                  /* +0x024 world matrix */
+    uint8_t     unk28[0x30 - 0x28];
     M1PoolAnim *anim30;               /* +0x030 */
     uint8_t     unk34[0x50 - 0x34];
     float       rot50[4];             /* +0x050 */
     float       pos60[4];             /* +0x060 */
-    uint8_t     unk70[0x14C - 0x70];
+    uint8_t     unk70[0x128 - 0x70];
+    uint8_t     b128;                 /* +0x128 contact bits */
+    uint8_t     unk129[0x14C - 0x129];
     int32_t     i14C;                 /* +0x14C */
 } M1Pool150;
