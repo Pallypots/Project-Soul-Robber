@@ -1838,3 +1838,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x4B320 skip: name-entry grid menu with cross-jumped cursor tails (jmp into sibling blocks).
 - 0x1AF660 skip: quaternion/matrix build with unsigned->float x87 fixups and inline sqrt normalisation (long).
 - 0xB05D0 done (m1_585.c): three-lever gate sequence; same skeleton as m1_584.
+- 0x4D530 skip: HUD text-page builder, x87 loads interleaved with sprintf-style pushes and EDX regarg callees (0x4BA60), long.
+- 0x90B90 done (m1_586.c): paired-actor reveal steps; M1Actor260 gained state40/f100/h14C (m1_482/484/485/502 rechecked PASS). Inner-switch case order in source sets block order; shared state++ after the outer switch reproduces the duplicated mov/inc/mov tails.

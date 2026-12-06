@@ -23,7 +23,7 @@ typedef struct M1Actor260 {
     uint8_t unk030[4];
     float   f34;               /* +0x034 floor height */
     uint8_t unk038[8];
-    float   v40[4];            /* +0x040 */
+    union { float v40[4]; int32_t state40; }; /* +0x040 (state40: step in 0x90B90) */
     uint8_t unk050[4];
     float   angle54;           /* +0x054 */
     uint8_t unk058[8];
@@ -38,9 +38,13 @@ typedef struct M1Actor260 {
     int32_t bitD0;             /* +0x0D0 story bit set when collected */
     uint8_t unk0D4[4];
     void   *modelD8;           /* +0x0D8 */
-    uint8_t unk0DC[0x120 - 0xDC];
+    uint8_t unk0DC[0x100 - 0xDC];
+    float   f100;              /* +0x100 timer */
+    uint8_t unk104[0x120 - 0x104];
     union { int32_t id120; struct M1Pool150 *obj120; }; /* +0x120 handle, or the spawned pool object */
-    uint8_t unk124[0x15C - 0x124];
+    uint8_t unk124[0x14C - 0x124];
+    int32_t h14C;              /* +0x14C attached handle */
+    uint8_t unk150[0x15C - 0x150];
     float   box15C[8][4];      /* +0x15C local box corners */
     float   box1DC[8][4];      /* +0x1DC world box corners */
     int32_t i25C;              /* +0x25C */
