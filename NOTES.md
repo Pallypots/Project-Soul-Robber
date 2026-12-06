@@ -1855,3 +1855,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1800F0 skip: EBX/EBP/ESI/EDI saved only after the early-out checks (shrink-wrapped).
 - 0xBFDE0 done (m1_591.c): Jack launch-and-land; path at 0x3ED9E0 (x, t, z, y curves) reuses M1Curve.
 - 0xBF810 done (m1_592.c): Jack climb-out; '!(t >= 60)' gives the jb form when the arm ends in break.
+- 0x19DFD0 skip: stage start-up sequence (/GS); EBX/EBP saved mid-function (shrink-wrapped) before the name-copy block.
+- 0x615F0 done (r6i_gs1.c): shop buy page step; same page globals as r6i_MessagePageStep, passed on the first build.
