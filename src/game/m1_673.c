@@ -86,3 +86,60 @@ void m1_DebrisBurst191590(M1Ob673 *o, M1Hd673 *h)
         p++;
     } while (i < n);
 }
+
+typedef struct M1Wk673 { uint8_t unk00[0x10]; float t10; uint8_t unk14[0x32 - 0x14]; uint16_t h32; } M1Wk673;
+typedef struct M1Ai673 { uint8_t unk000[0x278]; M1Wk673 *w278; } M1Ai673;
+extern float m1_frameRate42C85C;
+
+/* 0x184CE0: twin of 0x191590 for a second debris set: clears the work half-word +0x32,
+   sets its timer +0x10 to 40 units, tumbles 1..3, 3..5 and 6..8 thirds of a degree, and
+   launches at forward 0.7..1.7 and upward -1.2..-2.8 (truncated to whole numbers), with
+   the velocity's w cleared. Stack args (o e). */
+void m1_DebrisBurst184CE0(M1Ob673 *o, M1Ai673 *e)
+{
+    M1Wk673 *w = e->w278;
+    M1Set673 *s;
+    M1Pc673 *p;
+    float *mv;
+    float dir[4], rot[4], m[16];
+    float nf, spd, up;
+    int n, i;
+
+    dir[0] = 0.0f;
+    dir[1] = 0.0f;
+    dir[3] = 0.0f;
+    dir[2] = -1.0f;
+    w->h32 = 0;
+    w->t10 = m1_frameRate42C85C * 40.0f;
+    s = o->set20;
+    if (s->ready8C != 1)
+        for (;;);
+    p = s->pcsC4 + 1;
+    n = s->countC0 - 1;
+    i = 0;
+    if (n <= 0)
+        return;
+    nf = (float)n;
+    do {
+        mv = (float *)((uint8_t *)p + 0x30);
+        p->flags90 |= 0x40;
+        sub_000F3FD0(o);
+        sub_001AD7C0(p->vel40, o->set20, p->m00);
+        r4e_MatIdentity(p->m00);
+        rot[0] = (float)((sub_001C7EE1() % 250 + 100) / 100) * 3.14159274f * 0.00555555569f * m1_frameTime42C858;
+        rot[1] = (float)((sub_001C7EE1() % 250 + 300) / 100) * 3.14159274f * 0.00555555569f * m1_frameTime42C858;
+        rot[2] = (float)((sub_001C7EE1() % 250 + 600) / 100) * 3.14159274f * 0.00555555569f * m1_frameTime42C858;
+        rot[3] = 1.0f;
+        sub_001ADBF0(p->m00, p->m00, rot);
+        spd = (float)((sub_001C7EE1() % 1000 + 700) / 1000) * m1_frameTime42C858;
+        up = (float)((sub_001C7EE1() % 1600 + 1200) / -1000) * m1_frameTime42C858;
+        r4e_MatIdentity(m);
+        sub_001AD8E0(m, m, (float)i / nf * 6.28318548f - 3.14159274f);
+        sub_001AD9B0(mv, m, dir);
+        sub_001ADB60(mv, mv, spd);
+        mv[1] = up;
+        mv[3] = 0.0f;
+        i++;
+        p++;
+    } while (i < n);
+}
