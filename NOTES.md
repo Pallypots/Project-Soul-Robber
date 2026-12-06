@@ -1787,3 +1787,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x53400 skip: all matches except call order; modern cl lays the slot-switch default (0x52EC0 path) right after the dispatch, original puts it last before the shared load tail. WIP in scratchpad r1_gs1_wip.c.
 - r1d_20: PASS 0x37910 full-screen sprite fill (regargs p=ESI b=EDI).
 - r2c_9: PASS 0x105D80 boss body set-up (regargs o=ESI).
+- 0xAA0B0 skip: GS packet builder, 64-bit shld colour packing (hard class).
+- m1_565: PASS 0x136950 rise sequence (volatile n keeps 1..4 signed range test).
