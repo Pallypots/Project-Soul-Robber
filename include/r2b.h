@@ -302,10 +302,12 @@ void r2b_PlayHint(int b);                                     /* 0x000E0E40 */
 /* Table file header ("MBTL", version 1, kind at +0x0E) and the table set filled by 0xE0940. */
 typedef struct R2bTblHdr { uint32_t magic00; int32_t ver04; uint8_t unk08[6]; uint16_t kind0E; } R2bTblHdr;
 typedef struct R2bTblSet {
-    uint8_t    unk000[0xAC];
+    int32_t    id000;               /* +0x000 stage id */
+    uint8_t    unk004[0xAC - 4];
     R2bTblHdr *k0[4];               /* +0x0AC kinds 0..3 */
     R2bTblHdr *grid[8][16];         /* +0x0BC kind 4, [a][b] */
     R2bTblHdr *k5[3];               /* +0x2BC kinds 5..7 */
+    void      *bms2C8[8];           /* +0x2C8 (0x000E0DD0) */
 } R2bTblSet;
 int  r2b_LoadTable(R2bTblSet *o, int kind, int a, int b, int c); /* 0x000E0940 */
 #endif
