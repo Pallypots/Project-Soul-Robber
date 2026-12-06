@@ -12,11 +12,16 @@ typedef struct M1Player {
     uint8_t  unkE4[4];
     float    phaseTime;     /* +0xE8  frames in the current phase */
     uint32_t ctlFlags;      /* +0xEC */
-    uint8_t  unkF0[0x12C - 0xF0];
+    float    timerF0;       /* +0xF0  hold timer (-1 = idle) */
+    uint8_t  unkF4[0x110 - 0xF4];
+    float    vel110[3];     /* +0x110 */
+    uint8_t  unk11C[0x12C - 0x11C];
     int32_t  animReq;       /* +0x12C requested animation id */
     uint8_t  unk130[0x150 - 0x130];
     uint32_t stateFlags;    /* +0x150  bit 0x800 = locked (no slot actions) */
-    uint8_t  unk154[0x1B8 - 0x154];
+    uint8_t  unk154[0x188 - 0x154];
+    int32_t  holdFrames188; /* +0x188 frames the button was held */
+    uint8_t  unk18C[0x1B8 - 0x18C];
     int32_t  costumeSet;    /* +0x1B8  which handler table set (0..2) */
     uint8_t  unk1BC[0x1C0 - 0x1BC];
     int32_t  f1C0;          /* +0x1C0 */
@@ -31,7 +36,9 @@ typedef struct M1Player {
     int32_t  lockKind[32];  /* +0x3A8 */
     struct M1Actor *lockTarget[64];   /* +0x428 */
     int32_t  lockOrder[32]; /* +0x528 */
-    uint8_t  unk5A8[0xE04 - 0x5A8];
+    uint8_t  unk5A8[0xD8C - 0x5A8];
+    int32_t  modeD8C;       /* +0xD8C */
+    uint8_t  unkD90[0xE04 - 0xD90];
     int32_t  soulPoints;    /* +0xE04 */
     uint8_t  unkE08[0xEFC - 0xE08];
     struct M1Actor *held;   /* +0xEFC  object in the player's hands, 0 = none */
