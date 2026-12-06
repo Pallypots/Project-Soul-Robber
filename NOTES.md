@@ -1937,3 +1937,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - Tooling: git-bash 'sed -i' rewrites CRLF lines as LF; edit CSVs and CRLF sources with Python (keep bytes), and check 'git diff --numstat' before shipping.
 - r2b_12 PASS: 0xE2C20, 0xE2C70, 0xE2CC0, 0xE2D10 (track-fire loops). TRICK: 'do { e = f(); if (!e) break; ... } while (go);' with volatile go = a nonzero constant already in the function stops cl rotating the loop and duplicating the header call.
 - m1_621 PASS: 0xCCC50 (was 'cl rotates the store loop'; volatile slot pointer + volatile walk pointer + volatile count-down).
+- r6f_14 PASS: 0x8B7C0 (was hard). Fold the break into the loop test (while (r == 0 && *list)) and copy r to a volatile before the shared tail call: cl can no longer thread the -1 path and duplicate the call.
