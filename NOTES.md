@@ -1781,3 +1781,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_561: PASS* 0xA8510 voice parameter table (regargs v=EDI param=EDX; imm:0x2 stride waiver, precedent a80_ModeUpdate).
 - m1_562: PASS 0xCC6E0 charge button reaction (twin of 0xCC510).
 - m1_563: PASS 0x137690 group spawn by remaining count.
+- m2_gs3: PASS 0x902A0 light-set chunk parser (/GS).
