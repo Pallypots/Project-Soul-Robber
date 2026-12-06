@@ -38,7 +38,9 @@ void m1_Chase0FB750(M1Tg676 *o, M1Ev676 *e)
         goto go;
     } else if (e->kind6C == 8) {
         t = r2_NearTarget(st);
-        if (t != 0) goto go; for (;;);
+        if (t != 0)
+            goto go;
+        for (;;);
     } else {
         sub_000F62C0(st, 0);
         st->doneBC = 1;
