@@ -1,8 +1,8 @@
 /* Area m1, file 232: actor state helpers (register-argument callers per docs/verification.md). Names inferred. */
 #include <stdint.h>
 
-typedef struct M1E232 { uint8_t unk00[0x80]; float t80; } M1E232;
-typedef struct M1S232 { uint8_t unk00[0x278]; M1E232 *ext278; } M1S232;
+typedef struct M1E232 { uint8_t unk00[4]; uint32_t flags4; uint8_t unk08[0x80 - 8]; float t80; } M1E232;
+typedef struct M1S232 { uint8_t unk00[0x20]; uint32_t flags20; uint8_t unk24[0x278 - 0x24]; M1E232 *ext278; } M1S232;
 extern float a50_frameUnits;
 int  r2_PlayerOutOfReach(M1S232 *obj, void *self);      /* regargs: obj=EAX self=ESI */
 void sub_0011F2B0(void *obj, int k, M1S232 *a);         /* regargs: obj=EDI k=EBX */
@@ -21,6 +21,32 @@ void m1_Chase125540(void *o, M1S232 *s)
         e->t80 = 0.0f;
         sub_0011F2B0(o, 0x10, s);
     }
+}
+
+typedef struct M1O232 { uint8_t unk00[0x30]; void *anim30; } M1O232;
+int  sub_000833E0(void *anim);                          /* animation finished */
+int  sub_000ED780(void *o);
+
+/* 0x00129180: with flag 0x400 destroy the object (0xED780); otherwise once its animation
+   has finished go to state 0x2F (flag 0x20), 0x11 (player out of reach) or 7/1 by flag 1
+   at +0x20 (calls 0x120820 with obj=EAX self=ESI, 0x11F2B0 with obj=EDI k=EBX). */
+void m1_AnimDone129180(M1O232 *o, M1S232 *s)
+{
+    M1E232 *e = s->ext278;
+    if (e->flags4 & 0x400) {
+        sub_000ED780(o);
+        return;
+    }
+    if (!sub_000833E0(o->anim30)) return;
+    if (e->flags4 & 0x20) {
+        sub_0011F2B0(o, 0x2F, s);
+        return;
+    }
+    if (r2_PlayerOutOfReach(s, o)) {
+        sub_0011F2B0(o, 0x11, s);
+        return;
+    }
+    sub_0011F2B0(o, (s->flags20 & 1) ? 7 : 1, s);
 }
 
 typedef struct M1P232 { uint8_t unk00[0x60]; uint8_t pos60[0x10]; } M1P232;
