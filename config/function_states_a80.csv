@@ -66,3 +66,4 @@ va,name,state,source,obj,waivers,notes
 0x000897a0,a80_Sub4CX1C,Structurally compared,src/game/a80_3.c,build/obj_a80/a80_3.obj,,
 0x00089e60,a80_Obj2E0958,Structurally compared,src/game/a80_3.c,build/obj_a80/a80_3.obj,,
 0x00089ee0,a80_Obj2E09C8,Structurally compared,src/game/a80_3.c,build/obj_a80/a80_3.obj,,
+0x00080470,sub_00080470,Structurally compared,src/game/a80_4.c,build/obj_a80/a80_4.obj,,stack args (p0 a b c q nOut hitOut); x87 returns of dot/sqrt compared as 0.0f >= len and d1*d2 >= 0.0f to keep the b/ae branch class; the unused b - p0 difference is kept
