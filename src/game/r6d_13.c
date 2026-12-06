@@ -12,7 +12,7 @@ char *r6d_CopyN(char *dst, unsigned max, const char *src)
     return dst + (n < len ? n : len);
 }
 
-/* 0x0007D630: number formatter (not decompiled yet).  regargs: pad=DL width=ECX */
+/* 0x0007D630: number formatter, in r6d_gs2.c.  regargs: pad=DL width=ECX */
 extern const char r6d_strSpace26BF24[];   /* " " */
 extern const char r6d_strPlus26F68C[];    /* "+" */
 char *r6d_FmtNumber(char *dst, unsigned v, unsigned max, int base, int upper, int prec, char pad, int width);
