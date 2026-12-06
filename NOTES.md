@@ -2023,3 +2023,9 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x0B18D0 hard: uninitialised ebx/ebp for the default selector, wait loops on uninitialised locals, case at 0xB19F8 jumps into the 0xB1A26 case body; skip.
 - 0x1B0E20 hard: ucomiss + lahf/test ah,0x44 float compare (key-time wrap); skip.
 - 0x0BA0F0 hard: two nested switch tables with cross-jumped call tails (push 0x13; jmp 0xBA382); skip.
+- 0x128290 hard: fucompi + lahf and ucomiss + lahf float compares; skip.
+- 0x061C50 hard: spline solver with ucomiss + lahf compare and 4x-unrolled stack-array loops; skip.
+- 0x04B320 hard: name-entry switch, case 0x4B471 cross-jumps into the 0x4B3FE store tail of another case; skip.
+- 0x03BE40 hard: two-bone IK solve with fucompi + lahf compare at 0x3C08C and x87 results stored into reused arg slots; skip.
+- 0x1B5C70 hard: GS packet builder with shld 64-bit fields; skip.
+- 0x1256C0 hard: ucomiss + lahf compare and a 0x125860 cross-jump into the sibling branch's store tail; skip.
