@@ -1703,3 +1703,4 @@ va,name,state,source,obj,waivers,notes
 0x0011a120,m1_FrontHit11A120,Structurally compared,src/game/m1_653.c,build/obj_m1/m1_653.obj,,front-hit check; uninitialised return kept; regargs o=EAX x=EDI
 0x0010d110,m1_AimJack10D110,Structurally compared,src/game/m1_654.c,build/obj_m1/m1_654.obj,,aim at Jack by input kind; volatile mode keeps one 0xC4250 call; regargs o=ESI
 0x000eb840,m1_BossPuffEB840,Structurally compared,src/game/m1_655.c,build/obj_m1/m1_655.obj,,boss puff spawn; angle wrap; four effect slots
+0x000eb640,m1_BossPuffEB640,Structurally compared,src/game/m1_656.c,build/obj_m1/m1_656.obj,,lasting boss puff; twin of 0xEB840
