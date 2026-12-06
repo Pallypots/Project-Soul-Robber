@@ -1967,3 +1967,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m3_45 PASS: 0xC9310 (was hard; m3_39 biased walk pointer).
 - m1_631 PASS: 0xC9790 (was hard). Biased walk pointer plus a view struct based at the record's +8 field gives the orig's displacements.
 - m3_46 PASS: 0xC7CC0 (was hard; m3_39 biased walk pointer).
+- m3_47 PASS: 0xE43D0 (was hard). Stepwise volatile index: v = i*5; v = v + 0x10E; base + v*8.

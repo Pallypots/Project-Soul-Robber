@@ -176,3 +176,4 @@ va,name,state,source,obj,waivers,notes
 0x000c7b70,m3_FxPoolSpawnC7B70,Structurally compared,src/game/m3_44.c,build/obj_m3/m3_44.obj,,effect pool spawn; signed walk pointer biased to +0x58 as in m3_39
 0x000c9310,m3_FxPoolFreeC9310,Structurally compared,src/game/m3_45.c,build/obj_m3/m3_45.obj,,effect pool release; +8 biased walk pointer as in m3_39
 0x000c7cc0,m3_FxPoolArmC7CC0,Structurally compared,src/game/m3_46.c,build/obj_m3/m3_46.obj,,effect pool arm; +8 biased walk pointer as in m3_39
+0x000e43d0,sub_000E43D0,Structurally compared,src/game/m3_47.c,build/obj_m3/m3_47.obj,,light effect slot spawn; stepwise volatile index keeps (i*5+0x10E)*8
