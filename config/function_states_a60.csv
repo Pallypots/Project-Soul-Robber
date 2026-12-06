@@ -61,3 +61,4 @@ va,name,state,source,obj,waivers,notes
 0x00079fd0,a60_LoadEntry,Structurally compared,src/game/a60_4.c,build/obj_a60/a60_4.obj,,
 0x0006cab0,a60_TitleStart,Structurally compared,src/game/a60_gs1.c,build/obj_a60/a60_gs1.obj,,Title start-up: title sprites, sub screens, save-name texts, 6-way page switch with layouts, fade; new include/a60_title.h; volatile bytes and range copy
 0x00065350,a60_MenuSetup,Structurally compared,src/game/a60_gs2.c,build/obj_a60/a60_gs2.obj,,Title menu set-up: menu sprites, layout text parse (strtok/sscanf), first layout, stage-select slot kinds, unlocked-entry grid; volatile counters keep the original loop shapes
+0x000133e0,sub_000133E0,Structurally compared,src/game/a60_gs3.c,build/obj_a60/a60_gs3.obj,,Directory part of a path rebuilt from its segments into 0x37B160 (/GS; 0x13300 regargs pp=EDX); the '/' append is a word copy from 0x25FB08
