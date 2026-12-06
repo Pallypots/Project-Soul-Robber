@@ -94,3 +94,4 @@ va,name,state,source,obj,waivers,notes
 0x000791a0,sub_000791A0,Structurally compared,src/game/r6c_15.c,build/obj_r6c/r6c_15.obj,,ending scene loop; __nop() case 5 keeps the 0..5 jump table
 0x00076490,r6c_TextWidth,Structurally compared,src/game/r6c_16.c,build/obj_r6c/r6c_16.obj,,encoded text width; _mm_cvtt_ss2si keeps the inline truncation (plain cast calls _ftol)
 0x001b74e0,sub_001B74E0,Structurally compared,src/game/r6c_17.c,build/obj_r6c/r6c_17.obj,,camera focal length (x87 temporaries)
+0x00076760,r6c_TextAppend,Structurally compared,src/game/r6c_18.c,build/obj_r6c/r6c_18.obj,,text append with substitution; inline char-end helper; __movsd/__movsb copy
