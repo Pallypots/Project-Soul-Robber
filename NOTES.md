@@ -1804,3 +1804,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x8F260 parked: three cookie exits all present, but modern cl places the shared fail exit last (original puts it right after the kind check). WIP in scratchpad m1_gs19_8f260_wip.c.
 - m1_gs14: PASS 0x1A9910 save read, twin of 0x1A9790 (volatile result keeps four /GS exits).
 - 0x19A6F0 parked (voice slot update; cl drops the inlined i>=0&&i<45 slot check the original keeps as a pointer range test; WIP in scratchpad a9c_6_wip.c).
+- 0xE7640 parked (trail draw; byte-offset jns loop matches, but cl bases every field on the record start while the original bases on record+0x88; biased pointer folds back; draft scratchpad m1_574_wip.c).
+- 0x93150 skip (byte switch with tail jumps to 0x48250 and x87 double maths). Full check after m1_573/m3_43: 6640/6640.
