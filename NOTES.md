@@ -1991,3 +1991,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x364A0: hard for now (nested loops with several biased walk pointers spilled to the stack, two rep movsd copies)
 - skip (hard) 0x173710: x87 fucompi+lahf float != test
 - 0x8BFD0: hard (ebp reused as a saved float and as the loop flag, argument slots reused as locals)
+- 0x49250: hard for now (pad-motor angle easing; callee 0x48B70 takes edi/ebx out pointers, both loop counters spilled, byte-stride outer loop)
