@@ -74,3 +74,4 @@ va,name,state,source,obj,waivers,notes
 0x0012f970,r2e_BodyReset14,Structurally compared,src/game/r2e_3.c,build/obj_r2e/r2e_3.obj,data:fconst:1.0;imm:0x3f800000,float constants stored as immediates by modern cl instead of loads from .rdata (same values)
 0x0012f9f0,r2e_BodyReset164,Structurally compared,src/game/r2e_3.c,build/obj_r2e/r2e_3.obj,data:fconst:1.0;imm:0x3f800000,float constants stored as immediates by modern cl instead of loads from .rdata (same values)
 0x0012fc30,r2e_BodyReset164e,Structurally compared,src/game/r2e_3.c,build/obj_r2e/r2e_3.obj,data:fconst:1.0;imm:0x3f800000,float constants stored as immediates by modern cl instead of loads from .rdata (same values)
+0x000e4f70,r2e_StageLeave,Structurally compared,src/game/r2e_4.c,build/obj_r2e/r2e_4.obj,,stage teardown; biased walk pointer for buffer pairs
