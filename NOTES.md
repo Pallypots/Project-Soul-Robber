@@ -1948,3 +1948,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r1j_26 PASS: 0x2C300 (was hard) with the __nop() case-0 trick.
 - r6c_15 PASS: 0x791A0 (was hard) with the __nop() extra-case trick.
 - r1b_16 PASS: 0x33130 (was hard: cl rebased the table to 1..9) with the __nop() case-0 trick.
+- 0x1AD570: still hard; forcing its 116-entry table would need ~100 dummy __nop case labels (too artificial).
+- m3_44 PASS: 0xC7B70 (effect pool spawn, first try with the m3_39 biased walk pointer).
