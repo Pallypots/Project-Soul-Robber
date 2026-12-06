@@ -1656,3 +1656,4 @@ va,name,state,source,obj,waivers,notes
 0x00037c70,m1_ChanPadSync37C70,Structurally compared,src/game/m1_24.c,build/obj_m1/m1_24.obj,,regargs: u=EDI; sync channel pause bits from u's pad slot; unrolled x5 by hand
 0x000e4950,m1_FxStartE4950,Structurally compared,src/game/m1_609.c,build/obj_m1/m1_609.obj,,start a timed effect slot; volatile steps keep (i*3+0x129)*8
 0x00018710,m1_SaveAttach18710,Structurally compared,src/game/m1_286.c,build/obj_m1/m1_286.obj,,attach save block to slot and reset keys; volatile steps keep (i*3+0x93)*4; key walk pointer biased at f08 as in the original
+0x001060b0,m1_PlaceStart1060B0,Structurally compared,src/game/m1_610.c,build/obj_m1/m1_610.obj,,place player at start and aim; alias sub_000CF330b keeps the two aim calls
