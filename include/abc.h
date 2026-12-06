@@ -97,19 +97,28 @@ typedef struct AbcPlayer {
     int32_t  i13C;          /* +0x13C area last entered */
     uint8_t  unk140[0x150 - 0x140];
     uint32_t flags150;      /* +0x150 */
-    uint8_t  unk154[0x1B8 - 0x154];
+    uint8_t  unk154[4];
+    int32_t  i158;          /* +0x158 */
+    uint8_t  unk15C[0x1B8 - 0x15C];
     int32_t  busy1B8;       /* +0x1B8 */
     int32_t  mode1BC;       /* +0x1BC */
     uint8_t  unk1C0[0x5F0 - 0x1C0];
     int32_t  sfx5F0;        /* +0x5F0 looping sound handle, -1 none */
-    uint8_t  unk5F4[0x60C - 0x5F4];
+    uint8_t  unk5F4[0x608 - 0x5F4];
+    void    *fx608;         /* +0x608 held effect */
     void    *fx60C;         /* +0x60C attached effect */
-    uint8_t  unk610[0xD48 - 0x610];
+    uint8_t  unk610[0xD44 - 0x610];
+    float    fD44;          /* +0xD44 hold timer */
     float    waitD48;       /* +0xD48 countdown */
-    uint8_t  unkD4C[0xD64 - 0xD4C];
+    float    velD4C[3];     /* +0xD4C stored velocity */
+    uint8_t  unkD58[0xD64 - 0xD58];
     int32_t  maxHealth;     /* +0xD64 */
     int32_t  health;        /* +0xD68 */
-    uint8_t  unkD6C[0xEFC - 0xD6C];
+    uint8_t  unkD6C[0xD74 - 0xD6C];
+    int32_t  iD74;          /* +0xD74 effect base id */
+    uint8_t  unkD78[0xD98 - 0xD78];
+    float    fD98;          /* +0xD98 */
+    uint8_t  unkD9C[0xEFC - 0xD9C];
     void    *actEFC;        /* +0xEFC current action */
     uint8_t  unkF00[0xFA4 - 0xF00];
     int32_t  iFA4;          /* +0xFA4 */

@@ -64,3 +64,5 @@ va,name,state,source,obj,waivers,notes
 0x000bd770,abc_StateLand,Structurally compared,src/game/abc_4.c,build/obj_abc/abc_4.obj,,regarg p=ESI; jump table steps 0,1,8,9
 0x000bcfc0,abc_ZoneGather,Structurally compared,src/game/abc_4.c,build/obj_abc/abc_4.obj,,typed AbcZoneEnt/AbcScene; AbcModel.pos60 union
 0x000c3ef0,abc_StateScript,Structurally compared,src/game/abc_5.c,build/obj_abc/abc_5.obj,,jump table steps 0,1,2,8,9,16,17,18; volatile r keeps both range tests (0x19A7E0 precedent); regarg calls C2AA0(EAX,ECX) C03E0(ESI)
+0x000bea00,abc_StateMove,Structurally compared,src/game/abc_6.c,build/obj_abc/abc_6.obj,,jump table; volatile t keeps (state-0x1B)*3+0x67 unfolded, volatile step keeps both range tests (0x19A7E0 precedent); '0 >= d' gives b/ae
+0x000c2510,abc_StateCharge,Structurally compared,src/game/abc_7.c,build/obj_abc/abc_7.obj,,jump table; volatile r keeps both range tests (0x19A7E0 precedent); regarg call C2420(EDI)
