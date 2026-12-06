@@ -3,7 +3,7 @@
 #include <xmmintrin.h>
 
 typedef struct M1Ob334 { uint8_t unk000[0x0C]; uint32_t f0C; uint32_t f10; uint8_t unk014[0x13C - 0x14]; int32_t snd13C; } M1Ob334;
-typedef struct M1St334 { uint32_t f00; uint8_t unk04[0x50 - 4]; uint32_t f50; uint8_t unk54[0x5C - 0x54]; float f5C; } M1St334;
+typedef struct M1St334 { uint32_t f00; uint8_t unk04[0x24 - 4]; float f24, f28, f2C; uint8_t unk30[0x50 - 0x30]; uint32_t f50; uint8_t unk54[0x5C - 0x54]; float f5C; } M1St334;
 typedef struct M1Ai334 {
     uint8_t unk000[0x4C]; uint32_t f4C; uint8_t unk050[0x6C - 0x50]; int32_t snd6C; void *fx70;
     uint8_t unk074[0x278 - 0x74]; M1St334 *s278;
@@ -66,7 +66,7 @@ void m1_AiStandUp14B840(M1Ob334 *o, M1Ai334 *e) {
 
 typedef struct M1Ob334b { uint8_t unk000[0x0C]; uint32_t f0C; uint32_t f10; uint8_t unk014[0x30 - 0x14]; void *anim30; uint8_t unk034[0x13C - 0x34]; int32_t snd13C; } M1Ob334b;
 typedef struct M1Ai334b {
-    uint8_t unk000[0x4C]; uint32_t f4C; uint8_t unk050[0x58 - 0x50]; int32_t n58; uint8_t unk05C[0x6C - 0x5C];
+    uint8_t unk000[0x4C]; uint32_t f4C; uint8_t unk050[0x58 - 0x50]; int32_t n58; uint8_t unk05C[0x64 - 0x5C]; int32_t n64; uint8_t unk068[0x6C - 0x68];
     int32_t snd6C; void *fx70; uint8_t unk074[0x278 - 0x74]; M1St334 *s278;
 } M1Ai334b;
 int sub_000833E0(void *a);
@@ -598,4 +598,77 @@ void m1_AiFallGetUp1504C0(M1Ob334b *ob, M1Ai334b *ai) {
         h->f2C = (1.0f - m1_frameTime42C858 * 0.05f) * h->f2C;
         h->f28 = m1_frameRate42C85C * m1_frameRate42C85C * 147.0f + h->f28;
     }
+}
+
+
+/* 0x150CB0: recover from a knock-away (states 0x34..0x39): wait for each animation, step
+   0x34/0x37 to 0x35/0x38 and then 0x36/0x39 (stopping the motion), and after the last one
+   leave by the stand-up exit: flag 0x10 -> state 0, stand-up trigger -> 0xC, flag 4 -> 0xD
+   with the down timer at 288, else state 5 or 1 at random. While in the first two steps the
+   sideways and forward speeds bleed off by 2% per frame. Flag 0x20 hands over to 0xED780. */
+void m1_AiKnockRecover150CB0(M1Ob334b *ob, M1Ai334b *ai) {
+    M1Ob334 *o = (M1Ob334 *)ob;
+    M1Ai334 *e = (M1Ai334 *)ai;
+    M1St334 *s = e->s278;
+    if (s->f50 & 0x20) {
+        sub_000ED780(ob);
+        return;
+    }
+    switch (ai->n58) {
+    case 0:
+        if (!sub_000833E0(ob->anim30))
+            break;
+        ai->n58++;
+    case 1:
+        if (ai->n64 == 0x34)
+            m1_AiSetState1456E0(ob, ai, 0x35, 0);
+        else if (ai->n64 == 0x37)
+            m1_AiSetState1456E0(ob, ai, 0x38, 0);
+        else
+            for (;;);
+        ai->n58++;
+    case 2:
+        if (!sub_000833E0(ob->anim30))
+            break;
+        ai->n58++;
+    case 3:
+        if (ai->n64 == 0x35)
+            m1_AiSetState1456E0(ob, ai, 0x36, 0);
+        else if (ai->n64 == 0x38)
+            m1_AiSetState1456E0(ob, ai, 0x39, 0);
+        else
+            for (;;);
+        sub_00156180(s, 0, 0, 0, m1_frameTime42C858 * 0.003f);
+        s->f00 &= ~7u;
+        ai->n58++;
+        break;
+    case 4:
+        if (!sub_000833E0(ob->anim30))
+            break;
+        ai->n58++;
+    case 5:
+        if (s->f50 & 0x10) {
+            M1_STANDUP_EXIT(0);
+            return;
+        }
+        if (sub_00156040()) {
+            M1_STANDUP_EXIT(0xC);
+            return;
+        }
+        if (s->f50 & 4) {
+            s->f5C = 288.0f;
+            M1_STANDUP_EXIT(0xD);
+            return;
+        }
+        if (sub_001C7EE1() & 1) {
+            M1_STANDUP_EXIT(5);
+            return;
+        }
+        M1_STANDUP_EXIT(1);
+        return;
+    }
+    if (ai->n58 > 2)
+        return;
+    s->f24 *= 1.0f - m1_frameTime42C858 * 0.02f;
+    s->f2C *= 1.0f - m1_frameTime42C858 * 0.02f;
 }
