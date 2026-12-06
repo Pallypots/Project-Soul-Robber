@@ -176,3 +176,58 @@ void m1_AiGuardTurn144800(M1Ob345 *o, M1Ai345 *e) {
         return;
     }
 }
+
+/* 0x144B20: lunge turn. Step 0 turns a little each frame inside an angle window (the guard
+   bit picks the window and the rate) and moves on after 38 / 32 units; step 1 on the
+   animation end picks 3 (table check), 8 (flag 0x100, 360-unit cooldown), 0xA / 9 for a
+   target within 30 degrees and 60 units with the cooldown over (0xA half the time when
+   health is at most half), or 5 with a 120-unit timer. */
+void m1_AiLungeTurn144B20(M1Ob345 *o, M1Ai345 *e) {
+    float lim, d, a, c;
+    int k;
+    switch (e->n58) {
+    case 0:
+        lim = 38.0f;
+        if (e->b20 & 1) {
+            if (!(e->fFC >= 0.0872664675f && 1.04719758f >= e->fFC))
+                goto wait;
+            c = 0.0130899698f;
+        } else {
+            lim = 32.0f;
+            if (!(e->fFC >= -3.14159274f && -0.0872664675f >= e->fFC)
+                && !(e->fFC >= 1.57079637f && 3.14159274f >= e->fFC))
+                goto wait;
+            c = -0.146607652f;
+        }
+        o->f54 += m1_frameTime42C858 * c;
+        e->fFC -= m1_frameTime42C858 * c;
+    wait:
+        if (!(e->f68 >= lim / m1_frameTime42C858 * m1_frameRate42C85C))
+            return;
+        e->n58++;
+        return;
+    case 1:
+        if (!sub_000833E0(o->anim30))
+            return;
+        d = e->f100;
+        a = sub_001A3F30(e->fFC);
+        if (m1_chkFn31DBBC(o, e, m1_chkTbl279848)) {
+            k = 3;
+        } else if (e->f4C & 0x100) {
+            m1_g3F7504 = 360.0f / m1_frameTime42C858 * m1_frameRate42C85C;
+            k = 8;
+        } else if (e->s278->f14 >= 30.0f && 60.0f >= d && 0.523598790f > a) {
+            if (e->f270 * 0.5f >= e->f274 && sub_001C7EE1() % 2 < 1)
+                k = 0xA;
+            else
+                k = 9;
+        } else {
+            e->f74 = 120.0f / m1_frameTime42C858 * m1_frameRate42C85C;
+            k = 5;
+        }
+        e->f4C = (e->f4C & ~0x100u) | 0x10;
+        sub_00113480(e, 2);
+        m1_AiGoto113040(o, e, k);
+        return;
+    }
+}

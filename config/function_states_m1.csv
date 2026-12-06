@@ -1716,3 +1716,4 @@ va,name,state,source,obj,waivers,notes
 0x001296d0,m1_KnockBack1296D0,Structurally compared,src/game/m1_666.c,build/obj_m1/m1_666.obj,,knock-back recovery step machine with fall-through cases and assert loops
 0x00113fb0,m1_HeadTurn113FB0,Structurally compared,src/game/m1_667.c,build/obj_m1/m1_667.obj,,head turn with partner target; twin of 0x166FF0 (within-band ease stores 0 - step as the original does)
 0x0010a7a0,m1_UnitSetup10A7A0,Structurally compared,src/game/m1_668.c,build/obj_m1/m1_668.obj,,small enemy unit setup; regargs o=ESI
+0x00144b20,m1_AiLungeTurn144B20,Structurally compared,src/game/m1_345.c,build/obj_m1/m1_345.obj,,stack args (o e); twin of 0x144D70: turn window step then target pick, check table through the 0x31DBBC pointer
