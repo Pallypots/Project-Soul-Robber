@@ -1,7 +1,7 @@
 /* Area r6g: menu page 2 step (r6g_16). Names inferred. */
 #include "r6g.h"
 
-/* Pad bit masks of the menu (pointer at 0x002C4AE8): [0] cancel, [1] accept. */
+/* Pad bit masks of the menu (pointer at 0x002C4AE8): [0] confirm, [1] back. */
 extern uint32_t *a3c_g2C4AE8;
 extern uint8_t  r6d_b428F84;            /* 0x00428F84 */
 extern uint8_t  m1_b428F85;             /* 0x00428F85 */
@@ -25,7 +25,7 @@ int   sub_00084C00(const void *p, int a);
 int   sub_001B9FC0(int handle);
 
 /* 0x00063E00: one step of menu page 2 (phase byte r6g_b428F80[2]). Phase 0 moves the
-   cursor over the four items (skipping items whose stat 8+i is negative) or accepts;
+   cursor over the four items (skipping items whose stat 8+i is negative) or leaves with button 1;
    0x10/0x11 and 0x20/0x21 fade in and out; 0x30..0x33 swap in the images of the newly
    selected item and fade them back in. */
 void r6g_MenuPage2Step(void)
@@ -366,6 +366,118 @@ void r6g_MenuPage1Step(void)
             a60_b42A025 = 0x80;
             r6g_b428F80[2] = 0;
         }
+        return;
+    }
+}
+
+extern uint8_t  a60_b42A026;            /* 0x0042A026 bit i: column i of page 0 open */
+extern int32_t  r6h_g42A014;            /* 0x0042A014 column of page 0 */
+void  sub_000150E0(R6gSprite *s, int k);
+void  sub_00064CE0(int page);
+void  r6e_SetView3(int a, int b, int c);
+
+/* 0x00064FC0: one step of menu page 0 (three columns, open ones flagged in byte
+   0x0042A026). Moving the cursor resets sprites 0 and 2; button 0 decodes the images
+   of the chosen column's page and fades out to it (0x20/0x21); button 1 leaves through
+   0x6C720 (0x30..0x32); 0x10/0x11 fade in. */
+void r6g_MenuPage0Step(void)
+{
+    uint32_t held, rep, f;
+    uint32_t k, old;
+    uint8_t c;
+
+    m1_PadHeld04ECD0(0);
+    held = sub_0004ECE0(0);
+    rep = sub_0004ECF0(0);
+    sub_0004ED00(0);
+    held |= sub_0004ED20(0);
+    rep |= sub_0004ED40(0);
+    switch (r6g_b428F80[2]) {
+    case 0:
+        if (rep & 0x1000) {
+            k = r6h_g42A014;
+            f = a60_b42A026;
+            old = k;
+            do {
+                k = k > 0 ? k - 1 : 2;
+            } while (!(f & (1 << k)));
+        } else if (rep & 0x4000) {
+            k = r6h_g42A014;
+            f = a60_b42A026;
+            old = k;
+            do {
+                k = k < 2 ? k + 1 : 0;
+            } while (!(f & (1 << k)));
+        } else {
+            if (a3c_g2C4AE8[0] & held) {
+                c = (uint8_t)(r6h_g42A014 + 1);
+                r6g_menuItem42A018 = 0;
+                r6h_g42A01C = 0;
+                r6d_b428F84 = 2;
+                m1_b428F85 = c;
+                m1_b428F86 = 0x10;
+                m1_b428F87 = 0;
+                r6g_b428F80[2] = 0x20;
+                r6g_menuBuf42A028 = 0;
+                sub_00064CE0(c);
+                sub_00048AF0(1);
+                return;
+            }
+            if (!(a3c_g2C4AE8[1] & held)) return;
+            r6d_b428F84 = 0;
+            m1_b428F85 = 0;
+            m1_b428F86 = 0x10;
+            m1_b428F87 = 0;
+            r6g_b428F80[2] = 0x30;
+            r6e_SetView3(2, 1, 0);
+            sub_00048AF0(2);
+            return;
+        }
+        r6h_g42A014 = k;
+        if (old == k) return;
+        sub_000150E0(&r6g_menuSpr42A3D4[0], 0);
+        sub_000150E0(&r6g_menuSpr42A3D4[2], 0);
+        sub_00048AF0(0);
+        return;
+    case 0x10:
+        r6g_b428F80[2]++;
+        r6g_fade42A020 = 40.0f;
+        a60_b42A024 = 0;
+    case 0x11:
+        a60_StepByFrame(&r6g_fade42A020, 0);
+        a60_b42A024 = (uint8_t)(int)(__int64)((40.0f - r6g_fade42A020) * 3.2f);
+        if (r6g_fade42A020 <= 0.0f) {
+            r6g_b428F80[2] = 0;
+            a60_b42A024 = 0x80;
+        }
+        return;
+    case 0x20:
+        r6g_b428F80[2]++;
+        r6g_fade42A020 = 30.0f;
+        a60_b42A024 = 0x80;
+    case 0x21:
+        a60_StepByFrame(&r6g_fade42A020, 0);
+        a60_b42A024 = (uint8_t)(int)(__int64)(r6g_fade42A020 * 4.2666667f);
+        if (r6g_fade42A020 <= 0.0f) {
+            a60_b42A024 = 0;
+            r6g_g428F20 = 3;
+        }
+        return;
+    case 0x30:
+        r6g_b428F80[2]++;
+        r6g_fade42A020 = 70.0f;
+        a60_b42A024 = 0x80;
+    case 0x31:
+        a60_StepByFrame(&r6g_fade42A020, 0);
+        a60_b42A024 = (uint8_t)(int)(__int64)((r6g_fade42A020 - 30.0f) * 3.2f);
+        if (r6g_fade42A020 <= 30.0f) {
+            r6g_b428F80[2]++;
+            a60_b42A024 = 0;
+        }
+        return;
+    case 0x32:
+        a60_StepByFrame(&r6g_fade42A020, 0);
+        if (r6g_fade42A020 <= 0.0f) r6g_g428F20 = 3;
         return;
     }
 }
