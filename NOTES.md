@@ -1883,3 +1883,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x83D20 skip: shrink-wrap (ebx/ebp pushed after the count <= 0 early-out).
 - 0x1B05E0 skip: animation key stepper using the old x87 unsigned-to-float fix-up (fild; jge; fadd 2^32).
 - 0x6B5E0 skip: table lookup taking ecx/eax/esi register inputs (not producible from C).
+- Finding: 0x99420 (sub esp,0x84; reads +0x120 rig) is a separate function the inventory folds into 0x990B0's listed range; not tracked, left for an inventory fix.
+- 0x970D0 m1_PartnerCarry970D0: PARKED (scratchpad m1_603_wip.c + m1_603_headers.patch). Only call order differs: cl puts the end-of-frame mark block (0x264F0) after case 51 instead of after case 99; also 4 saved regs vs 3. Case reorder, if/else, tail rewrites tried.
+- 0x99DA0 m1_PartnerRide99DA0: PARKED (scratchpad m1_604_wip.c + m1_604_headers.patch). Calls/data match; our cl turns (float)int * const into x87 fild + double constants (whole function goes x87), the original uses cvtsi2ss/mulss. Same blocker as 0xEA7D0; even _mm_cvtsi32_ss only moves the conversion.
