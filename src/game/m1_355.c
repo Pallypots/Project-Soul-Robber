@@ -293,3 +293,27 @@ void m1_FlyerCircle16C560(M1Ob355 *o, M1Ai355e *e) {
         a = 0.0f - lim;
     o->yaw54 = o->yaw54 + a;
 }
+
+/* 0x16C480: set the circling radius +0x30 to r and decide the circling side:
+   take the flat offset from the anchor at that radius, turn it 10 degrees, and
+   set flag 0x100 when the resulting point lies within 90 degrees either side of
+   the facing (clear it otherwise).  regargs: e=EAX o=EBX r=XMM0. */
+void m1_FlyerCircleSide16C480(M1Ai355e *e, M1Ob355 *o, float r) {
+    M1St355e *s = e->s74;
+    float v[4], w[4], m[16];
+    float a;
+    s->f30 = r;
+    sub_001AD9F0(v, o->p60, s->vC);
+    v[1] = 0.0f;
+    sub_001AD7E0(v, v);
+    sub_001ADBA0(v, v, s->f30);
+    sub_001AD940(m);
+    sub_001AD8E0(m, m, 0.17453294f);
+    sub_001AD9B0(w, m, v);
+    sub_001ADAF0(v, w, s->vC);
+    a = sub_00113290(o, v);
+    if (!(a > 1.5707964f) && !(-1.5707964f > a))
+        s->f00 |= 0x100;
+    else
+        s->f00 &= ~0x100;
+}
