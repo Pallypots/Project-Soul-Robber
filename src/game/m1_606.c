@@ -60,3 +60,32 @@ void m1_SlotFill0EAB00(M1Set606 *a, M1Src606 *b)
     s->w28 = *(int32_t *)((uint8_t *)a + v * 40);
     s->f2C = 1.0f;
 }
+
+/* 0x000E16E0: as 0x000EAB00 for slot i with size f; here the record field
+   +0x20 is addressed as (i * 5 + 0xFA) * 8. */
+void m1_SlotFill0E16E0(M1Set606 *a, int i, float f)
+{
+    M1Slot606 *s;
+    M1Rec606 *r;
+    volatile uint32_t v;
+    if (a == 0)
+        return;
+    s = &a->slot6D4[i];
+    r = &a->rec7B0[i];
+    s->w08 = r->w00;
+    s->w0C = r->w04;
+    s->w10 = r->w08;
+    s->w14 = r->w0C;
+    s->w18 = r->w10;
+    s->f00 = f;
+    s->f04 = f;
+    v = i * 3;
+    v = (v + 0x6F) << 4;
+    *(float *)((uint8_t *)a + v) = 1.0f;
+    s->w20 = r->w18;
+    s->w24 = r->w1C;
+    v = i * 5;
+    v = v + 0xFA;
+    s->w28 = *(int32_t *)((uint8_t *)a + v * 8);
+    s->f2C = 1.0f;
+}
