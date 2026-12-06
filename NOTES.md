@@ -1931,3 +1931,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_617 PASS: 0x5AB70 (volatile kind keeps the two-sided range test; volatile chain flag stops cl duplicating the first call).
 - m1_618 PASS: 0x17FFB0 (was 'cl folds idx 0..5 range'; volatile k copy).
 - a1a_6 PASS: 0x1A1D50 (was 'cl folds i >= 9 && i > 0'; volatile copy keeps both compares).
+- m1_619 PASS: 0x12F4C0 (random pick class). TRICK: 'volatile int alt = 0x32; f(rand()&1 ? alt : 0x31)' keeps both constants (cl folds a literal pick into 0x31 + bit). Retry 0x1373D0, 0x188390, 0x187B90.
