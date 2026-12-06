@@ -27,3 +27,6 @@ va,size,reason
 0x00101910,0x2F4,switch continues past the listed end; code ends at 0x101BEA, then jump tables 0x101BEC/0x101C04 and 0x101C28/0x101C30 (to 0x101C53)
 0x00129180,0x8C,code runs to the ret at 0x12920B (int3 padding after); inventory size 81 stops at the first ret
 0x000E9E10,0x118,ends with its 7-entry jump table at 0x0E9F0C; inventory size 583 also covers 0x0E9F30 (rtc_ScreenFinish)
+0x0010A420,0x28D,message handler cut at its jump table by recovery (table at +0x290)
+0x0009F0F0,0x406,message handler cut at its first jump table by recovery (tables at +0x408)
+0x0009FB40,0x10F3,243-way message handler cut at its first case by recovery (tables at +0x10F4)
