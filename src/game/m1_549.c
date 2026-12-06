@@ -21,6 +21,27 @@ void  sub_000F5D40(void *d, const void *s);                 /* 16-byte copy */
 int   m1_LockOn0F61D0(M1Actor *o, M1Sphere *s, int mask, float *hit);   /* -1 = no hit */
 int   a5b_ShockPlay(int a, int i);                          /* 0x0005EB10 */
 void  a1b_SetPair(int frames, float k);                     /* 0x00019350 */
+void  b10_ScrApply(int k);                                  /* 0x00101240 */
+void  rfl_ActorStep(M1Actor *o, float dist);                /* 0x000F7C70 */
+float r2c_DistTo(M1Actor *o, void *target, float step);     /* 0x000F7C40 */
+float rfl_ActorHeading(M1Actor *o);                         /* 0x000F76B0 */
+float sub_001A3EE0(float a);                                /* sin */
+float sub_001A3ED0(float a);                                /* cos */
+float m1_Atan2f1A3EC0(float y, float x);
+void  r4e_VecSub4(float *d, const float *a, const float *b);
+void  r4e_VecNormalize3(float *d, const float *s);
+float sub_001B2770(const float *a, const float *b);         /* distance */
+extern const float m1_pt3194C8[4];
+
+/* The scripted camera's +0x34 record (only the walk speed read here). */
+typedef struct M1CamDrive {
+    uint8_t  unk00[0x78];
+    float    speed;         /* +0x78 */
+} M1CamDrive;
+typedef struct M1CamActor {
+    uint8_t  unk00[0x34];
+    M1CamDrive *drive;      /* +0x34 */
+} M1CamActor;
 
 static __forceinline void m1_Add4(float *d, const float *a, const float *b)
 {
@@ -109,4 +130,91 @@ void m1_ThrowStep103C40(M1Actor *o, M1EnemyAi *e)
             b10_ScrApply1();
         return;
     }
+}
+
+/* 0x103300: walk-to phases. Phase 0 turns toward the player, walks back at the camera's speed
+   and probes a 24.2 sphere at the camera for mask 4: a hit or a caught flag goes to phase 2
+   (done), touching a wall to phase 1. Phase 1 turns toward point 0x3194C8 (1 degree per frame
+   beyond 77 degrees) and walks while within 90 degrees. Phase 2 walks; past 75 it ends; on a
+   wall it picks the side of 0x3194C8 relative to the heading and returns to phase 1. Every
+   phase adds the walked distance; a wall with the player above -30 applies 4, done applies 3,
+   past 225 or past the script time applies the next step. */
+void m1_WalkStep103300(M1Actor *o, M1EnemyAi *e)
+{
+    M1Script *s = m1_scr3F6130;
+    float step = 0.0f - ((M1CamActor *)s->cam)->drive->speed;
+    int hitFlag;
+    M1Sphere sp;
+    float hit[4];
+    float w[4];
+    float v[4];
+    float d;
+    switch (s->phase) {
+    case 0:
+        hitFlag = 0;
+        r2c_DistTo(o, g_playerObj, m1_frameTime42C858 * 0.0183259565f);
+        rfl_ActorStep(o, step);
+        sub_000F5D40(sp.c, ((M1Actor *)s->cam)->pos);
+        sp.r = 24.2049980f;
+        if (m1_LockOn0F61D0((M1Actor *)s->cam, &sp, 4, hit) != -1)
+            hitFlag = 1;
+        if (s->caught || hitFlag) {
+            s->phase = 2;
+            s->done = 1;
+        } else if (o->contact & 6) {
+            s->phase = 1;
+        }
+        break;
+    case 1:
+        d = rfl_TurnDelta(o, m1_pt3194C8);
+        if (d > 1.34390354f)
+            o->yaw += m1_frameTime42C858 * 0.0174532924f;
+        else if (-1.34390354f > d)
+            o->yaw = o->yaw - m1_frameTime42C858 * 0.0174532924f;
+        afc_WrapAngle(&o->yaw);
+        if (1.57079637f > d && d > -1.57079637f)
+            rfl_ActorStep(o, step);
+        break;
+    case 2:
+        rfl_ActorStep(o, step);
+        if (s->dist > 75.0f) {
+            b10_ScrApply1();
+            return;
+        }
+        if (o->contact & 6) {
+            d = rfl_ActorHeading(o);
+            v[0] = sub_001A3EE0(d);
+            v[2] = sub_001A3ED0(d);
+            r4e_VecSub4(w, o->pos, m1_pt3194C8);
+            w[3] = 0.0f;
+            w[1] = 0.0f;
+            r4e_VecNormalize3(w, w);
+            step = m1_Atan2f1A3EC0(w[0], w[2]);
+            d = step - m1_Atan2f1A3EC0(v[0], v[2]);
+            afc_WrapAngle(&d);
+            if (0.0f > d) {
+                s->dir = 0;
+                s->phase = 1;
+            } else {
+                s->dir = 1;
+                s->phase = 1;
+            }
+        }
+        break;
+    default:
+        b10_ScrApply1();
+        return;
+    }
+    step = sub_001B2770(o->pos, s->home) + s->dist;
+    s->dist = step;
+    if ((o->contact & 6) && !(((M1Actor *)g_playerObj)->pos[1] > -30.0f)) {
+        b10_ScrApply(4);
+        return;
+    }
+    if (!s->done) {
+        if (step > 225.0f || e->holdTime > s->timer)
+            b10_ScrApply1();
+        return;
+    }
+    b10_ScrApply(3);
 }

@@ -156,7 +156,8 @@ typedef struct M1EnemyAi {
 
 /* A spin/sway channel returned by 0x113400. */
 typedef struct M1Spin {
-    uint8_t  unk00[0x10];
+    int32_t  mode;          /* +0x00  non-zero modes are reset to 2 when re-armed */
+    uint8_t  unk04[0x10 - 0x04];
     float    a, b, c, d;    /* +0x10 .. +0x1C */
 } M1Spin;
 
