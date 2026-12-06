@@ -199,12 +199,35 @@ typedef struct AfcSingleton {
     int16_t  wBC;              /* +0xBC */
     uint8_t  unkBE[0xE8 - 0xBE];
     int32_t  vE8;              /* +0xE8 */
-    uint8_t  unkEC[0x1B0 - 0xEC];
+    uint8_t  unkEC[0x158 - 0xEC];
+    AfcVec4  vec158;           /* +0x158 */
+    float    f168, f16C, f170; /* +0x168 */
+    uint8_t  unk174[4];
+    float    f178;             /* +0x178 */
+    uint8_t  unk17C[0x188 - 0x17C];
+    float    f188;             /* +0x188 */
+    uint8_t  unk18C[0x198 - 0x18C];
+    float    f198;             /* +0x198 */
+    uint8_t  unk19C[0x1A8 - 0x19C];
+    struct AfcMinionObj *tgt1A8; /* +0x1A8 */
+    int16_t  w1AC;             /* +0x1AC */
+    uint8_t  unk1AE[0x1B0 - 0x1AE];
     int32_t  v1B0;             /* +0x1B0 */
     uint8_t  unk1B4[0x1B8 - 0x1B4];
     float    f1B8;             /* +0x1B8 */
     int16_t  w1BC;             /* +0x1BC */
 } AfcSingleton;
+/* Object moved by 0x000FF710 (only the touched fields). */
+typedef struct AfcMinionObj {
+    uint8_t  unk00[0x10];
+    uint32_t flags10;          /* +0x010 */
+    uint8_t  unk14[0x60 - 0x14];
+    float    pos60[4];         /* +0x060 */
+    uint8_t  unk70[0x128 - 0x70];
+    uint32_t flags128;         /* +0x128 */
+    uint8_t  unk12C[4];
+    int32_t  i130;             /* +0x130 */
+} AfcMinionObj;
 typedef struct AfcMsg {
     uint8_t  unk00[0x0C];
     int16_t  w0C;              /* +0x0C */
