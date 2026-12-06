@@ -1732,3 +1732,4 @@ va,name,state,source,obj,waivers,notes
 0x00120fc0,m1_HitStep120FC0,Structurally compared,src/game/m1_680.c,build/obj_m1/m1_680.obj,,stack args (a b); calls 0x0011EDE0 with EAX=idx EBX=a EDI=b, 0x0011FB90 with EAX=mask ECX=a, 0x0011F2B0 with EDI=a EBX=step and b on the stack; negative rate constants kept with SSE intrinsics
 0x000caf80,m1_CarryFollow0CAF80,Structurally compared,src/game/m1_681.c,build/obj_m1/m1_681.obj,,stack arg c; rig global 0x0042C8EC; bone 14/15 copies share one call (pointer select + goto)
 0x000fdd70,m1_HelperStep0FDD70,Structurally compared,src/game/m1_682.c,build/obj_m1/m1_682.obj,,stack arg o; helper global 0x003F611C; switch on 0x000F3B50 (table 0xFE02C)
+0x000f37b0,m1_SpawnKind0F37B0,Structurally compared,src/game/m1_683.c,build/obj_m1/m1_683.obj,,stack args (kind a b c); hang loop when the pool is missing; 0x000F3140 inlined as a static switch for the copy count; kinds 12/13 call 0x00104C90 under two names
