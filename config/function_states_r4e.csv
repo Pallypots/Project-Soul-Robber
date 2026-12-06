@@ -58,3 +58,4 @@ va,name,state,source,obj,waivers,notes
 0x001a72c0,r4e_SetGammaDefault,Structurally compared,src/game/r4e_gs2.c,build/obj_r4e/r4e_gs2.obj,,default gamma ramp (/GS); fenv_access keeps per-iteration x87 constant loads and pow(x,1.0)
 0x001a0320,r4e_MovieSceneInit,Structurally compared,src/game/r4e_gs3.c,build/obj_r4e/r4e_gs3.obj,,movie scene init (/GS; volatile byte pointers keep the four colour byte stores apart)
 0x001afff0,r4e_BoneSample,Structurally compared,src/game/r4e_27.c,build/obj_r4e/r4e_27.obj,,bone key sampler (new R4eBoneAnim/R4eTrack in r4e.h); regarg callees 0x1AFAF0 (out=EAX), 0x1AF3F0 (EBX EDI ESI), 0x1AEAF0 (ESI EDI EBX) written as plain calls; volatile 2.0 keeps the quaternion doubling a multiply; uint-to-float via (float)(uint32_t)
+0x00038fa0,sub_00038FA0,Structurally compared,src/game/r4e_28.c,build/obj_r4e/r4e_28.obj,,render view reset; volatile band keeps 0xF000 - w, volatile zero keeps the 16-bit clears, volatile x6 steps keep (x+2w-2)<<3
