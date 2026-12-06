@@ -1951,3 +1951,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1AD570: still hard; forcing its 116-entry table would need ~100 dummy __nop case labels (too artificial).
 - m3_44 PASS: 0xC7B70 (effect pool spawn, first try with the m3_39 biased walk pointer).
 - r6c_16 PASS: 0x76490 text width (ours 150 vs 104 insns, x87 temporaries). _mm_cvtt_ss2si(_mm_set_ss(e)) avoids the _ftol call.
+- 0x1B7E90 GS setup packet: hard (orig keeps the add esi,0x10 steps with scheduled -0x20..0x1C displacements; cl folds every entry to a fixed offset).
+- acb_5 PASS: 0xF4B40 boss hit (first try).

@@ -54,3 +54,4 @@ va,name,state,source,obj,waivers,notes
 0x000f2a60,acb_BossStepF2A60,Structurally compared,src/game/acb_4.c,build/obj_acb/acb_4.obj,,Boss step by phase: 0 places boss and Jack, shows it; 2 runs the fight (state, hits, shake, flag by player check); 3 lerps the tint over the intro clip and ends on clip 0x1A; 4/5 back to 0.
 0x000f8c50,acb_DamageTick0F8C50,Structurally compared,src/game/acb_4.c,build/obj_acb/acb_4.obj,,boss damage tick: pending damage via _ftol idiom (int)(__int64), death mode switch, half-health clear
 0x0018f7b0,acb_AimProbe18F7B0,Structurally compared,src/game/acb_4.c,build/obj_acb/acb_4.obj,,probe 120 units ahead of the 0x3F6128 actor's facing; copy hit point; x87 sin/cos returns tolerated
+0x000f4b40,acb_BossHitF4B40,Structurally compared,src/game/acb_5.c,build/obj_acb/acb_5.obj,,boss takes a hit; hangs on a missing manager/body as in the orig
