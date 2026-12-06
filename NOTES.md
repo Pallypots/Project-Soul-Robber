@@ -1840,3 +1840,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0xB05D0 done (m1_585.c): three-lever gate sequence; same skeleton as m1_584.
 - 0x4D530 skip: HUD text-page builder, x87 loads interleaved with sprintf-style pushes and EDX regarg callees (0x4BA60), long.
 - 0x90B90 done (m1_586.c): paired-actor reveal steps; M1Actor260 gained state40/f100/h14C (m1_482/484/485/502 rechecked PASS). Inner-switch case order in source sets block order; shared state++ after the outer switch reproduces the duplicated mov/inc/mov tails.
+- 0xAFF40 done (m1_587.c, 3 waivers, loop base precedent a50_BlobRebase): steam vents. Tricks: by-value union param reuses the msg arg slot as a float temp; 'if (r <= 0.0f)' (not '!(0 < r)') gives the orig fld r/fld 0/jb order.
