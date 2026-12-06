@@ -58,3 +58,4 @@ va,name,state,source,obj,waivers,notes
 0x000ab9c0,aab_GetTable2E4A48,Structurally compared,src/game/aab_3.c,build/obj_aab/aab_3.obj,,
 0x000b5c00,aab_GetTable2E5700,Structurally compared,src/game/aab_3.c,build/obj_aab/aab_3.obj,,
 0x000b7e90,aab_MsgHandlerB7E90,Structurally compared,src/game/aab_3.c,build/obj_aab/aab_3.obj,,
+0x000a71f0,aab_FloaterStep,Structurally compared,src/game/aab_4.c,build/obj_aab/aab_4.obj,,Floater: state 0 random heading speed, target distance, speed and swing direction, sound 0x3D, state 4; state 4 swings +0xB0 within +-pi/2, moves along the target direction turned by the swing, ends after +0x90 frames; heading +0x94 wraps to +-pi

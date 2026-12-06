@@ -1749,3 +1749,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - skip 0x9F0F0 (m2 message handler, real size 0x406): x87 fcompi + cross-case shared tails; size override + fragments recorded
 - skip 0x9FB40 (4.3 KB 243-way handler): too large for now; size override + fragments recorded
 - skip 0x1A1720: fade loop with __ftol (0x1C7D38) on x87 return (hard class)
+- aab_4 PASS: 0xA71F0 floater step (state order: state 4 block first, so test != 0 then == 4)
