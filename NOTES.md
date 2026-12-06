@@ -1906,3 +1906,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_605 PASS: 0xFE3E0 m1_PlIdleA0FE3E0 (was 'cl merges'; goto reproduces the shared A8 tail). TRICK: volatile uint32_t k; r % (k = 11, k) keeps an unsigned modulo a real div (cl otherwise uses a magic multiply).
 - m1_606 PASS: 0xEAB00 (index-folding class solved). TRICK: volatile v = i*3; *(a + ((v + 0x6F) << 4)) and v = i + 0x32; *(a + v*40) keep the original's re-derived addressing. Retry 0xE16E0 with it.
 - m1_606 PASS: 0xE16E0 (twin of 0xEAB00). Store each step into the volatile (v = i*3; v = (v+0x6F)<<4) or cl folds the shift into scaling and the constant into the displacement.
+- m1_607 PASS: 0xA2FB0 (was 'cl merges twin branches'; alias call name sub_001ADBA0b fixes it).
