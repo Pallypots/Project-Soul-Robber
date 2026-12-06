@@ -1930,3 +1930,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r4d_20 PASS: 0x1A9CE0 (weighted-sum loops: volatile count-down counter 'do {...} while (--c != 0)' stops the x2 unroll; 'n > zero' with volatile zero gives the unsigned jbe guard).
 - m1_617 PASS: 0x5AB70 (volatile kind keeps the two-sided range test; volatile chain flag stops cl duplicating the first call).
 - m1_618 PASS: 0x17FFB0 (was 'cl folds idx 0..5 range'; volatile k copy).
+- a1a_6 PASS: 0x1A1D50 (was 'cl folds i >= 9 && i > 0'; volatile copy keeps both compares).
