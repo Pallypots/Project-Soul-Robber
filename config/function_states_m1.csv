@@ -1688,3 +1688,4 @@ va,name,state,source,obj,waivers,notes
 0x0012e040,m1_WalkPickNext12E040,Structurally compared,src/game/m1_638.c,build/obj_m1/m1_638.obj,,walker next waypoint; volatile 0x38 size; regargs o=EAX
 0x00135ac0,m1_WalkPickNext135AC0,Structurally compared,src/game/m1_639.c,build/obj_m1/m1_639.obj,,walker next waypoint, table 0x31C878; twin of 0x12E040
 0x00171670,m1_HitReact171670,Structurally compared,src/game/m1_640.c,build/obj_m1/m1_640.obj,,hit message reaction; 42-case byte-indexed switch
+0x00111ad0,m1_FaceCheck111AD0,Structurally compared,src/game/m1_641.c,build/obj_m1/m1_641.obj,,turn-to-face hit check; per-case tails via 0x1D960/0xF3D10 aliases; 0x10A140 regargs as normal param
