@@ -1919,3 +1919,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - a9c_7 PASS: 0x19A040 (was 'always-true pointer range checks cl drops'). TRICK: int32_t *volatile sp = &arr[j].field; if ((intptr_t)sp >= (intptr_t)&arr[0].field && (intptr_t)sp < (intptr_t)&arr[N].field ...) keeps the original's inlined pointer bounds test. Retry 0x19A6F0 with it.
 - a9c_6 PASS: 0x19A6F0 (parked voice update; a9c_Slot38 gains linkC/f34 in a9c.h, includers rechecked 28/28).
 - m1_614 PASS: 0x188FD0 (biased dual-array walk with null tests). TRICK: make the walk pointers themselves volatile (int32_t *volatile a = &arr[0].f44) and copy to a plain p per iteration; cl cannot rebase them, and the null test on p - 0x44 stays.
+- r4d_3 PASS: 0x1AA200 r4d_SemInit (was 'orig biases loop pointer to +0x1C'; volatile walk pointer trick).

@@ -146,3 +146,27 @@ int r4d_SemGetInfo(int i, R4dSemInfo *out)
     *out = s->info;
     return i;
 }
+
+void *OOG_STDCALL sub_001BCF9A(void *attr, int owned, const char *name);   /* CreateMutex */
+extern const char r4d_strXbsema27B6A4[];         /* 0x0027B6A4 "xbsema" */
+
+/* 0x001AA200: clear the 64 semaphore slots and create the table mutex. The
+   original walks the slots with a pointer biased to open1C (+0x1C); a
+   volatile walk pointer keeps that bias (cl would pick +0x14). */
+void r4d_SemInit(void)
+{
+    int32_t *volatile w;
+    int32_t *p;
+    for (w = &r4d_sems40C058[0].open1C; (intptr_t)w < (intptr_t)&r4d_sems40C058[64].open1C; w += sizeof(R4dSem) / 4) {
+        p = w;
+        p[-7] = 0;                      /* h */
+        p[0] = 0;                       /* open1C */
+        p[-2] = 0;                      /* info.f14 */
+        p[-6] = 0;                      /* info +0x00 */
+        p[-4] = 0;                      /* info.init */
+        p[-5] = 0;                      /* info.max */
+        p[-3] = 0;                      /* info.waiters */
+        p[-1] = 0;                      /* info +0x18 */
+    }
+    r4d_semLock40C858 = sub_001BCF9A(0, 0, r4d_strXbsema27B6A4);
+}
