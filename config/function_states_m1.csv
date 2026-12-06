@@ -1663,3 +1663,4 @@ va,name,state,source,obj,waivers,notes
 0x000d2cc0,m1_ChargeDropD2CC0,Structurally compared,src/game/m1_613.c,build/obj_m1/m1_613.obj,,charge drop by 10 or 1; alias sub_00171CD0b, volatile pointer null test, volatile 10 keeps sub
 0x00188fd0,m1_AiSlotsClear188FD0,Structurally compared,src/game/m1_614.c,build/obj_m1/m1_614.obj,,clear AI slots and timers; volatile biased walk pointers keep the original's offsets and null tests
 0x00062080,m1_CurveEval62080,Structurally compared,src/game/m1_615.c,build/obj_m1/m1_615.obj,,cubic spline evaluate; hand x4 unroll with volatile biased walk pointers, volatile zero gives jl/jge
+0x00188d00,m1_RigRebuild188D00,Structurally compared,src/game/m1_616.c,build/obj_m1/m1_616.obj,,rig matrix rebuild; volatile row count + do-while keeps the 3-row loop
