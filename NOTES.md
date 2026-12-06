@@ -2032,3 +2032,11 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1230A0 hard: all calls/immediates match except block order: cl sinks the stunned (rand&3)!=0 event-2 block (0x1232F1) below the 0x135E10 checks; the shared event-0 block (0x123290) needs goto. Tried both branch orders.
 - 0x035320 hard: 4x-unrolled record init loop (stride 0x60 with remainder loop); skip.
 - 0x12BF30 hard: 100-entry step switch; case at 0x12C26A cross-jumps into another case's 0x147710 call setup (jmp 0x12C11C); skip.
+- 0x069D90 hard: menu state machine with x87 __ftol (0x1C7D38) results, EDX/ESI register args to 0x65DB0/0x65E50 and many cross-jumped selector tails; skip.
+- 0x044B90 hard: menu fade state machine; float-to-int via x87 __ftol call 0x1C7D38 (modern cl inlines cvttss2si, so the call list cannot match); same family as 0x069D90/0x04B320.
+- 0x1083E0 hard: case 3 copies an uninitialised local matrix (esp+0x24) into each slot, arg slot reused as loop pointer, several EBX/EDI/EAX register-arg callees with an XMM0 result; skip.
+- 0x131420 hard: waypoint pick with a 4x-unrolled selection-sort loop over stack arrays (0x131672) and regargs ECX/EAX; skip.
+- 0x040F00 hard: digit/number text draw (rep stos, div-by-3600/60/10 split, 4x-unrolled width sum at 0x410B0); skip.
+- 0x01AB00 hard: anim set with a cross-jumped condition web sharing push/call 0x1A6D60 (0x1AB89/0x1AB78/0x1AC4A), tail jmps 0x39650; skip.
+- 0x030010 hard: menu message handler, two cases cross-jump into one push/call 0x3E610 tail (0x301B9), regarg callees 0x2EBC0/0x2EF30, jump table 0x3039C; skip.
+- 0x04F0B0 PASS (m1_686): pad poll. Trick: a signed intptr_t walk over the record address reproduces the jl end test when cl keeps the index compare; volatile byte local stops cmov on the direction bits.
