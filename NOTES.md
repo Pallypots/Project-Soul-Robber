@@ -1988,3 +1988,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - hard/skip list (so the candidate tool hides them): 0x1A5210 0x118DC0 0x166750 0x30720 0x934B0 0x8C770 0xA2630 0x875E0 0x1151A0 0x113670 0x11C030 0x081100 0x036860
 - skip (hard) 0x72280: GS packet with x87 _ftol calls (0x1C7D38) cl will not emit
 - skip (hard) 0x150000: fragment (no prologue, pops esi/edi/ebx it never pushed); 0x1023A0: XMM float arg
+- 0x364A0: hard for now (nested loops with several biased walk pointers spilled to the stack, two rep movsd copies)
