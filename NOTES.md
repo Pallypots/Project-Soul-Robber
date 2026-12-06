@@ -1848,3 +1848,9 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x2D790 skip: logo/intro screen step; float == 0 via ucomiss+lahf (cl will not emit lahf).
 - 0x1243C0 done (m1_589.c): enemy leap-and-slam state; union param keeps a pointer in the s arg slot.
 - 0x9A580 done (m1_590.c, waiver imm:0x401 merged bit tests): homing hazard; explicit goto labels reproduce the cross-case shared tail (any:/end:).
+- 0x44B90 skip: menu step with two switches where only the low-state path saves EBX (shrink-wrapped push), plus a cross-case jmp; cl will not reproduce the partial save.
+- 0xEFE90 skip: camera/mode switch with partial EBX save inside one case, x87 fld st(0) sin/cos reuse and angle wrap loops.
+- 0x15D930, 0x15EF10, 0x15F490, 0x160C00 skip (same blocker as 0x15E5D0): inline stand-up checks (3x 0x1558F0) whose 0x15A270 call block cl moves to the function end.
+- 0xD9180 skip: 5 KB frame (_chkstk), shrink-wrapped EBX/EBP saves before the triangle loop.
+- 0x1800F0 skip: EBX/EBP/ESI/EDI saved only after the early-out checks (shrink-wrapped).
+- 0xBFDE0 done (m1_591.c): Jack launch-and-land; path at 0x3ED9E0 (x, t, z, y curves) reuses M1Curve.
