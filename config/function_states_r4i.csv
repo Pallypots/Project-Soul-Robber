@@ -15,4 +15,4 @@ va,name,state,source,obj,waivers,notes
 0x001964f0,r4i_FxBolt2Update,Structurally compared,src/game/r4i_12.c,build/obj_r4i/r4i_12.obj,,stack args (o a); r4i_BoltProbe regargs; aliases r1c_ListPlayMotion and sub_00033880b keep the floor flash apart (orig shares only the 0x34DD0 tail)
 0x001ac9c0,r4i_CueSet,Structurally compared,src/game/r4i_13.c,build/obj_r4i/r4i_13.obj,imm:0x3a;imm:0x39;imm:0x3c;jcc:l/ge;jcc:be/a,music cue setup; signed 0<=i<0x3A emitted as unsigned i<=0x39 by modern cl; x0x3C stride by shl/sub instead of imul
 0x001ab880,sub_001AB880,Structurally compared,src/game/r4i_gs1.c,build/obj_r4i/r4i_gs1.obj,,XACT stream bank loader: .xwb stream + .xsb sound bank (/GS)
-0x001ab9b0,r4i_LoadBgmBanks,Structurally compared,r4i_gs2.c,build/obj_r4i/r4i_gs2.obj,,BGM loader: four streaming .xwb banks + BGM.xsb (/GS)
+0x001ab9b0,r4i_LoadBgmBanks,Structurally compared,src/game/r4i_gs2.c,build/obj_r4i/r4i_gs2.obj,,BGM loader: four streaming .xwb banks + BGM.xsb (/GS)

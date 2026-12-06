@@ -235,12 +235,16 @@ typedef struct R1hSndTest {
     void    *p18;               /* +0x18 */
 } R1hSndTest;
 typedef struct R1hWorld {
-    uint8_t  u000[0x1EC];
+    uint8_t  u000[0x44];
+    void    *p44;               /* +0x44 */
+    uint8_t  u048[0x1EC - 0x48];
     struct { uint8_t u[0x10]; void *p10; } *p1EC;   /* +0x1EC */
     struct R1hSndTest *p1F0;   /* +0x1F0 */
     void    *p1F4;              /* +0x1F4 */
     uint8_t  u1F8[0x10];
     int32_t  snd208;            /* +0x208 */
+    int32_t  area20C;           /* +0x20C */
+    int32_t  stage210;          /* +0x210 */
 } R1hWorld;
 extern R1hWorld *r1h_world42C8E4;               /* 0x0042C8E4 */
 extern uint8_t   r1h_list3E1270[];              /* 0x003E1270 */
