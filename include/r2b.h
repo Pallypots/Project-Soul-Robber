@@ -89,8 +89,8 @@ extern const char r2b_str277288[];     /* 0x00277288 */
 extern const int32_t r2b_tab2772F0[];  /* 0x002772F0 */
 extern const int32_t r2b_tab300D80[];  /* 0x00300D80 */
 /* Stage record table at 0x002E7D58 (0x314 bytes each, indexed by r2_modes3EDB60.unk08). */
-typedef struct R2bStageEnt { uint8_t unk00[0xC]; int32_t kind0C; int32_t v10; int32_t unk14; } R2bStageEnt;
-typedef struct R2bStage { uint32_t flags00; uint8_t unk04[0x10]; R2bStageEnt ent14[32]; } R2bStage;
+typedef struct R2bStageEnt { int32_t i00, i04, i08; int32_t kind0C; int32_t v10; float f14; } R2bStageEnt;
+typedef struct R2bStage { uint32_t flags00; int32_t unk04; int32_t id08, i0C, i10; R2bStageEnt ent14[32]; } R2bStage;
 extern const R2bStage r2b_stages2E7D58[]; /* 0x002E7D58 */
 
 void  sub_000D9AB0(int id);

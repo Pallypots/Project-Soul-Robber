@@ -213,6 +213,7 @@ typedef struct R2Modes {
     int32_t unk60[11];
     int32_t i8C, i90, i94;     /* 0x3EDBEC */
     float   f98;               /* 0x3EDBF8 */
+    int32_t i9C;               /* 0x3EDBFC */
 } R2Modes;
 extern R2Modes r2_modes3EDB60;        /* 0x003EDB60 */
 /* Block at 0x003EDC00 (reset by 0x0D8F80). */
