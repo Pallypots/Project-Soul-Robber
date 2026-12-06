@@ -93,3 +93,4 @@ va,name,state,source,obj,waivers,notes
 0x00079910,r6c_LookupVec,Structurally compared,src/game/r6c_14.c,build/obj_r6c/r6c_14.obj,imm:0x2,"Copy the vector stored for an id from the 0x2DFFB8 table (fast row check, then scan to the -1 terminator; regargs id=EDX d=EDI); waiver: row stride 0x14 as lea*5/shl 2 byte offset in original vs scaled index (precedent a80_ModeUpdate)"
 0x000791a0,sub_000791A0,Structurally compared,src/game/r6c_15.c,build/obj_r6c/r6c_15.obj,,ending scene loop; __nop() case 5 keeps the 0..5 jump table
 0x00076490,r6c_TextWidth,Structurally compared,src/game/r6c_16.c,build/obj_r6c/r6c_16.obj,,encoded text width; _mm_cvtt_ss2si keeps the inline truncation (plain cast calls _ftol)
+0x001b74e0,sub_001B74E0,Structurally compared,src/game/r6c_17.c,build/obj_r6c/r6c_17.obj,,camera focal length (x87 temporaries)
