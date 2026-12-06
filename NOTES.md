@@ -1782,3 +1782,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_562: PASS 0xCC6E0 charge button reaction (twin of 0xCC510).
 - m1_563: PASS 0x137690 group spawn by remaining count.
 - m2_gs3: PASS 0x902A0 light-set chunk parser (/GS).
+- m1_gs18: PASS 0x5CD00 .sel sound-bank loader (twin of 0x5CEB0).

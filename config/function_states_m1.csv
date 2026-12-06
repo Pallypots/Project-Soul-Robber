@@ -1596,3 +1596,4 @@ va,name,state,source,obj,waivers,notes
 0x000a8510,sub_000A8510,Structurally compared,src/game/m1_561.c,build/obj_m1/m1_561.obj,imm:0x2,"Voice parameter setup from a 16-row {mode,flags,spin} table (regargs v=EDI param=EDX); waiver: row stride 12 as lea*3/shl 2 byte offset in original vs scaled index (precedent a80_ModeUpdate)"
 0x000cc6e0,sub_000CC6E0,Structurally compared,src/game/m1_562.c,build/obj_m1/m1_562.obj,,Charge button reaction, twin of 0xCC510 (regargs a=ESI held=EDX pressed=EDI)
 0x00137690,sub_00137690,Structurally compared,src/game/m1_563.c,build/obj_m1/m1_563.obj,,Spawn a group sized by spawns left, facing the player (0x1374E0 regargs o=EAX pos=ECX)
+0x0005cd00,m1_SeLoadSel5CD00,Structurally compared,src/game/m1_gs18.c,build/obj_m1/m1_gs18.obj,,Load the sound banks named by a .sel file into the owner's bank table (/GS; 0x5C000/0x5BF00 register inputs)
