@@ -160,13 +160,18 @@ typedef struct RblRec54 {
     void    *obj00;            /* +0x00 */
     void    *act04;            /* +0x04 */
     int32_t  i08;              /* +0x08 */
-    uint8_t  unk0C[0x18 - 0x0C];
+    uint8_t  unk0C[0x10 - 0x0C];
+    float    t10;              /* +0x10 timer */
+    int32_t  phase14;          /* +0x14 */
     int32_t  i18;              /* +0x18 */
     int32_t  slot1C;           /* +0x1C */
     float    size20;           /* +0x20 */
     int16_t  w24;              /* +0x24 */
     int16_t  w26;              /* +0x26 */
-    uint8_t  unk28[0x50 - 0x28];
+    uint8_t  unk28[0x44 - 0x28];
+    float    dist44;           /* +0x44 distance travelled */
+    float    speed48;          /* +0x48 */
+    uint8_t  unk4C[0x50 - 0x4C];
     int16_t  w50;              /* +0x50 */
     uint8_t  unk52[2];
 } RblRec54;
