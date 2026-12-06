@@ -172,7 +172,8 @@ typedef struct RflAiState {
     float    timerB4;          /* +0xB4 */
     float    waitB8;           /* +0xB8 */
     int16_t  doneBC;           /* +0xBC */
-    uint8_t  unkBE[0xF0 - 0xBE];
+    uint8_t  unkBE[0xEE - 0xBE];
+    int16_t  sideEE;           /* +0xEE 0 none, 1 or 2: side being steered around */
     float    distF0;           /* +0xF0 */
     uint8_t  unkF4[0x144 - 0xF4];
     int16_t  on144;            /* +0x144 */

@@ -1,8 +1,9 @@
 /* Area m1, file 286: overlap tests. Names inferred. */
 #include <stdint.h>
 
-typedef struct M1Bd286 { uint8_t unk00[0x60]; float pos60[4]; uint8_t unk70[0x30]; float offA0[3]; uint8_t unkAC[4];
-    float rB0, hB4; } M1Bd286;
+typedef struct M1Bd286 { uint8_t unk00[0xC]; uint32_t flagsC; uint8_t unk10[0x50]; float pos60[4]; uint8_t unk70[0x30];
+    float offA0[3]; uint8_t unkAC[4]; float rB0, hB4; float pivotB8[4]; uint8_t unkC8[0xC];
+    void (*onPushD4)(struct M1Bd286 *self, struct M1Bd286 *other, int moved); uint8_t unkD8[0x50]; uint32_t flags128; } M1Bd286;
 void sub_000F5D40(float *d, const float *s);
 void sub_001AD9F0(float *d, const float *a, const float *b);   /* d = a - b */
 float sub_00082D70(const float *v);                           /* length */
@@ -10,7 +11,7 @@ float sub_00082D70(const float *v);                           /* length */
 /* 0x0001BDC0: gap between bodies a and b: -1 when their height ranges do not overlap; otherwise store both
    centres (pos + offset) and the flat direction from a to b, and return the sum of radii minus the flat
    distance (positive when they overlap). regargs: a=EDI, b=ESI, ca=ECX, dir=EBX; stack arg (cb). */
-float m1_BodyGap1BDC0(M1Bd286 *a, M1Bd286 *b, float *ca, float *dir, float *cb)
+__declspec(noinline) float m1_BodyGap1BDC0(M1Bd286 *a, M1Bd286 *b, float *ca, float *dir, float *cb)
 {
     float pa[4], pb[4];
     pa[0] = a->pos60[0] + a->offA0[0];
@@ -29,6 +30,66 @@ float m1_BodyGap1BDC0(M1Bd286 *a, M1Bd286 *b, float *ca, float *dir, float *cb)
     pb[1] = 0.0f;
     sub_001AD9F0(dir, pb, pa);
     return (a->rB0 + b->rB0) - sub_00082D70(dir);
+}
+
+extern float a50_frameUnits;   /* 0x0042C858 */
+extern float m1_pushMax2807A0;  /* 0x002807A0 (0.8) */
+void sub_001AD7E0(float *out, const float *in);               /* normalise */
+void sub_001ADBA0(float *d, const float *s, float k);         /* d = s * k */
+float sub_001AD9D0(const float *a, const float *b);           /* dot */
+/* second names for the same two routines: keeps cl from merging the one-sided pushes
+   into the shared one (documented idiom) */
+void r4e_VecScale4(float *d, const float *s, float k);        /* 0x001ADBA0 */
+void r4e_VecSub4(float *d, const float *a, const float *b);   /* 0x001AD9F0 */
+
+/* 0x0001BEE0: push overlapping bodies a and b apart: the overlap (capped at 0.8 per frame unit) moves
+   whichever bodies face the contact (their centre is on the near side of their pivot), shared by those
+   facing amounts when both do; moved bodies get pos w = 1. Unless either has flag 0x400, both get flag 1
+   of +0x128 and their +0xD4 callback (self, other, moved). Stack args (a b). */
+void m1_BodyPush1BEE0(M1Bd286 *a, M1Bd286 *b)
+{
+    float ca[4], cb[4], d[4], n[4], m[4];
+    float g, sa, sb;
+    int ma, mb;
+    g = m1_BodyGap1BDC0(a, b, ca, d, cb);
+    if (0.0f >= g) return;
+    if (g > a50_frameUnits * m1_pushMax2807A0) g = a50_frameUnits * m1_pushMax2807A0;
+    ma = 0;
+    mb = 0;
+    if (!(a->flagsC & 0x400) && !(b->flagsC & 0x400)) {
+        sub_001AD7E0(n, d);
+        sub_001ADBA0(m, n, -1.0f);
+        sb = 0.0f;
+        sa = 0.0f;
+        sub_001AD9F0(d, ca, a->pivotB8);
+        if (sub_00082D70(d) > 0.0f) sa = sub_001AD9D0(d, n);
+        sub_001AD9F0(d, cb, b->pivotB8);
+        if (sub_00082D70(d) > 0.0f) sb = sub_001AD9D0(d, m);
+        if (sa <= 0.0f) {
+            if (sb <= 0.0f) return;
+            r4e_VecScale4(d, m, g);
+            r4e_VecSub4(b->pos60, b->pos60, d);
+            mb = 1;
+        } else if (sb <= 0.0f) {
+            r4e_VecScale4(d, n, g);
+            r4e_VecSub4(a->pos60, a->pos60, d);
+            ma = 1;
+        } else {
+            sa = sa / (sa + sb);
+            sub_001ADBA0(d, n, sa * g);
+            sub_001AD9F0(a->pos60, a->pos60, d);
+            sub_001ADBA0(d, m, (1.0f - sa) * g);
+            sub_001AD9F0(b->pos60, b->pos60, d);
+            ma = 1;
+            mb = 1;
+        }
+        a->pos60[3] = 1.0f;
+        b->pos60[3] = 1.0f;
+    }
+    a->flags128 |= 1;
+    b->flags128 |= 1;
+    a->onPushD4(a, b, ma);
+    b->onPushD4(b, a, mb);
 }
 
 typedef struct M1Sv286 { uint8_t unk00[4]; int32_t ver4; uint32_t n8; uint8_t unkC[4]; uint8_t data10[1]; } M1Sv286;

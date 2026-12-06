@@ -105,3 +105,4 @@ va,name,state,source,obj,waivers,notes
 0x00181090,r3c_HeadEase181090,Structurally compared,src/game/r3c_5.c,build/obj_r3c/r3c_5.obj,,regargs: w=EAX; ease head tilt and yaw to zero, re-pose the bone
 0x001732f0,r3c_IdleEnter1732F0,Structurally compared,src/game/r3c_5.c,build/obj_r3c/r3c_5.obj,,idle-state entry: turn mode, clip and hold time
 0x00173bc0,r3c_GrowWalk173BC0,Structurally compared,src/game/r3c_5.c,build/obj_r3c/r3c_5.obj,,grow in, walk to the spot, enter state 1; hang kept as while(0<t)
+0x001896a0,r3c_GlowStep1896A0,Structurally compared,src/game/r3c_6.c,build/obj_r3c/r3c_6.obj,,Glow fade sequence on o (steps at 0x3FEAB8: wait, fade in 0.7 s, spin 80 pi, fade out, finish via 0x188F90 tail call); scale = level (min 0.05); kind-2 followers moved to o. Stack arg o.
