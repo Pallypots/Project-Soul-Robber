@@ -1609,3 +1609,4 @@ va,name,state,source,obj,waivers,notes
 0x0011fcc0,m1_ChainTint11FCC0,Structurally compared,src/game/m1_570.c,build/obj_m1/m1_570.obj,,show/hide chain then bright or dark tint on model and tint block; regargs o=ECX h=EAX mode=EDI
 0x000ceae0,m1_BoneEntStartCEAE0,Structurally compared,src/game/m1_571.c,build/obj_m1/m1_571.obj,,take a free bone entry, save and clear bone values; regargs src=EDX
 0x000cebb0,m1_BoneEntBlendCEBB0,Structurally compared,src/game/m1_571.c,build/obj_m1/m1_571.obj,,take a free bone entry for a timed blend (rate 3.2/time), save bone values; regargs src=EDX
+0x000fce30,m1_HelperWalk0FCE30,Structurally compared,src/game/m1_572.c,build/obj_m1/m1_572.obj,,helper turn toward player and walk along yaw, then next state; our cl keeps the angle maths in x87 where the original used SSE (fp-equivalent per xcompare)
