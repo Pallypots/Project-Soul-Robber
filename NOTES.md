@@ -1892,3 +1892,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x9BC30 skip: (float)rand() * const chains (cvtsi2ss+mulss); our cl goes x87 (see 0x99DA0).
 - 0x9C500 skip: ucomiss+lahf (jp) tests.
 - 0x2DBC0 r1b_BonusStep2DBC0: PARKED (scratchpad r1b_16_wip.c). Everything matches except call order: cl merges case 7's and case 0x49's identical [fmul, _ftol, color store] blocks (case 7 jumps into 0x49's copy); orig keeps both and 0x49 jumps to case 7's close test. Tried call alias, volatile load/store, operand swap, optimize s/t. Fixes that worked here: separate symbol for adjacent byte stores (stops word merge), volatile voice id (stops sel+K arithmetic), volatile mask for setne/dec/and select.
+- abc_9 PASS: 0xC2FF0 abc_StateGuard (player guard state). TRICKS: alias name sub_000BD4D0 stops cl merging two abc_SetState calls into one computed arg; (x <= 0) gives the original test/je/jge; volatile stores keep the 0x19/0x1B branch.

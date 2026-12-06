@@ -61,6 +61,15 @@ typedef struct AbcQueue {
 /* The player object at 0x0041FEC0 (g_stats in oogie.h), with the fields the
  * code near 0x000BC000..0x000BE000 touches. Hypothesis: the same type as
  * PlayerStats and PlayerObj (offsets +0xD4, +0x128.., +0x150, +0xD64 agree). */
+/* The player's current action (AbcPlayer.actEFC). */
+typedef struct AbcAction {
+    uint8_t  unk00[4];
+    int32_t  kind04;        /* +0x04 */
+    int32_t  i08;           /* +0x08 */
+    uint32_t flags0C;       /* +0x0C */
+    uint32_t flags10;       /* +0x10 bit 0x800 = can cancel */
+} AbcAction;
+
 typedef struct AbcPlayer {
     uint8_t  unk000[0x10];
     float    pos10[3];      /* +0x010 */
@@ -102,10 +111,18 @@ typedef struct AbcPlayer {
     uint8_t  unk15C[0x164 - 0x15C];
     int32_t  i164;          /* +0x164 */
     float    f168;          /* +0x168 countdown */
-    uint8_t  unk16C[0x1B8 - 0x16C];
+    uint8_t  unk16C[0x174 - 0x16C];
+    int32_t  i174;          /* +0x174 hit count */
+    uint8_t  unk178[0x18C - 0x178];
+    int32_t  i18C;          /* +0x18C */
+    uint8_t  unk190[0x1B8 - 0x190];
     int32_t  busy1B8;       /* +0x1B8 */
     int32_t  mode1BC;       /* +0x1BC */
-    uint8_t  unk1C0[0x5F0 - 0x1C0];
+    uint8_t  unk1C0[0x204 - 0x1C0];
+    int32_t  i204;          /* +0x204 sign picks state 0x2A/0x2B */
+    uint8_t  unk208[0x290 - 0x208];
+    int32_t  i290;          /* +0x290 hits taken this frame */
+    uint8_t  unk294[0x5F0 - 0x294];
     int32_t  sfx5F0;        /* +0x5F0 looping sound handle, -1 none */
     uint8_t  unk5F4[0x608 - 0x5F4];
     void    *fx608;         /* +0x608 held effect */
@@ -125,10 +142,12 @@ typedef struct AbcPlayer {
     uint8_t  unkD78[0xD98 - 0xD78];
     float    fD98;          /* +0xD98 */
     uint8_t  unkD9C[0xEFC - 0xD9C];
-    void    *actEFC;        /* +0xEFC current action */
-    uint8_t  unkF00[0xFA4 - 0xF00];
+    struct AbcAction *actEFC; /* +0xEFC current action */
+    float    vF00[4];       /* +0xF00 */
+    uint8_t  unkF10[0xFA4 - 0xF10];
     int32_t  iFA4;          /* +0xFA4 */
-    uint8_t  unkFA8[0xFD8 - 0xFA8];
+    int32_t  iFA8;          /* +0xFA8 */
+    uint8_t  unkFAC[0xFD8 - 0xFAC];
     struct AbcModel *modelFD8; /* +0xFD8 Jack's model */
 } AbcPlayer;
 

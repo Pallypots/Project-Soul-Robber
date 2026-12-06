@@ -67,3 +67,4 @@ va,name,state,source,obj,waivers,notes
 0x000bea00,abc_StateMove,Structurally compared,src/game/abc_6.c,build/obj_abc/abc_6.obj,,jump table; volatile t keeps (state-0x1B)*3+0x67 unfolded, volatile step keeps both range tests (0x19A7E0 precedent); '0 >= d' gives b/ae
 0x000c2510,abc_StateCharge,Structurally compared,src/game/abc_7.c,build/obj_abc/abc_7.obj,,jump table; volatile r keeps both range tests (0x19A7E0 precedent); regarg call C2420(EDI)
 0x000d2f60,abc_PlayerFrame,Structurally compared,src/game/abc_8.c,build/obj_abc/abc_8.obj,,player per-frame update (timers, root-motion velocity, pad input gating, pre/post steps); second callee name for the merged 0xD0A50 call and an SSE compare intrinsic (documented idioms)
+0x000c2ff0,abc_StateGuard,Structurally compared,src/game/abc_9.c,build/obj_abc/abc_9.obj,,player guard/counter state step; AbcAction typed; volatile anim stores stop setcc select; volatile mask for setne/dec/and step pick
