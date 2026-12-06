@@ -23,3 +23,4 @@ va,name,state,source,obj,waivers,notes
 0x0001a710,r1i_CamBlendTarget,Structurally compared,src/game/r1i_20.c,build/obj_r1i/r1i_20.obj,,"Set the camera blend target: curve value at t (0x18F60, EAX/ESI inputs and an XMM0 float result, written as an ordinary call) or advance by speed per frame unit and wrap (flag 0x10) or clamp at 1."
 0x00028cb0,r1i_LifePopup28CB0,Structurally compared,src/game/r1i_21.c,build/obj_r1i/r1i_21.obj,,"Life gain popup: when the gauge is full shift the queue and drop pending gains, else pulse a popup at the next gauge slot (sound 0x5D); when the pulse ends add two life and start the next pulse or pop the queue (0x268D0, q=EAX). (unsigned) cast keeps _ftol2 for the alpha."
 0x00023d80,r1i_LifeCmd23D80,Structurally compared,src/game/r1i_22.c,build/obj_r1i/r1i_22.obj,,Life gauge command state machine
+0x000243b0,r1i_SoulCmd243B0,Structurally compared,src/game/r1i_23.c,build/obj_r1i/r1i_23.obj,,soul gauge command

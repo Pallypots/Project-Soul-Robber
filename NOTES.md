@@ -1880,3 +1880,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1BA990 skip: shrink-wrap (ebx/ebp pushed after the +0xC0 early-out).
 - 0x253D0 skip: life gauge timing with the old x87 unsigned-to-float fix-up (fild; jge; fadd 2^32) in every case.
 - 0xA6C80 park: hopping actor, all passes but the shared vanish block (0xA9930) which cl sinks to the end; WIP scratchpad m1_600_wip.c. Size override 0x540 added (0xA71F0 is its own function).
+- 0x83D20 skip: shrink-wrap (ebx/ebp pushed after the count <= 0 early-out).
+- 0x1B05E0 skip: animation key stepper using the old x87 unsigned-to-float fix-up (fild; jge; fadd 2^32).
+- 0x6B5E0 skip: table lookup taking ecx/eax/esi register inputs (not producible from C).
