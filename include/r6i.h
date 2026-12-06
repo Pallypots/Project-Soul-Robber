@@ -86,7 +86,8 @@ void  a60_TextClear(void *t);
 /* Screen adjustment settings at 0x00413140 (16 bytes; also saved in the
    work block at +0xB7B80). */
 typedef struct R6iScreenCfg {
-    int32_t  a, b, c;         /* +0x0 */
+    int32_t  a, b;            /* +0x0 */
+    union { int32_t c; struct { uint8_t c0, c1; int8_t x0A, y0B; }; }; /* +0x8, bytes 2/3: screen offset x/y */
     int16_t  x;               /* +0xC horizontal offset -75..75 */
     int16_t  xhi;             /* +0xE */
 } R6iScreenCfg;
