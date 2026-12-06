@@ -54,3 +54,36 @@ int m1_SaveWrite1A9790(const char *name, const void *data, uint32_t size)
     return result;
 }
 
+
+uint32_t OOG_STDCALL sub_001BCCD2(void *h, uint32_t *high);          /* GetFileSize */
+int  OOG_STDCALL sub_001BC813(void *h, void *buf, uint32_t n, uint32_t *got, void *ov); /* ReadFile */
+
+/* 0x001A9910: open the existing save game named name and read all of data.sav into
+   buf.  Returns 0 on success, 1 when the save game does not exist (error 3), -1 on
+   any other error or when the file cannot be opened. */
+int m1_SaveRead1A9910(const char *name, void *buf)
+{
+    volatile int result;
+    uint32_t got;
+    char path[0x100];
+    void *h;
+    int err;
+    result = 0;
+    sub_001BDF37(0, 0, name, -1, m1_saveName40BF28, 0x80);
+    err = sub_001BEB15(m1_saveRoot40C040, m1_saveName40BF28, 3, 0, m1_saveDir40BE20, 0xFF);
+    if (err == 0) {
+        sub_001C7FDE(path, m1_fmtSS2780E0, m1_saveDir40BE20, m1_strDataSav27B688);
+        h = sub_001BCD0D(path, 0x80000000, 0, 0, 4, 0x80, 0);
+        if (h == (void *)-1)
+            return (int)h;
+        sub_001BC813(h, buf, sub_001BCCD2(h, 0), &got, 0);
+        sub_001BC6FD(h);
+        return result;
+    }
+    if (err == 3) {
+        result = 1;
+        return result;
+    }
+    result = -1;
+    return result;
+}

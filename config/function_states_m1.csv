@@ -1603,3 +1603,4 @@ va,name,state,source,obj,waivers,notes
 0x00023330,sub_00023330,Structurally compared,src/game/m1_567.c,build/obj_m1/m1_567.obj,,Text block sprite draw: place each sprite at its position plus the block offset, set block alpha, add to the display list (regargs dl=EAX)
 0x0017cf40,sub_0017CF40,Structurally compared,src/game/m1_568.c,build/obj_m1/m1_568.obj,,Grab-range test: target set, power >= 0.07, entity (3,7) of kind 0x23-0x25/0x27, joint 12 within 10 of the target (regargs g=ESI; float-return compare gives the x87 fcompi)
 0x00102e30,sub_00102E30,Structurally compared,src/game/m1_569.c,build/obj_m1/m1_569.obj,,Boss edge-to-player distance clamped at 0, returned in XMM0 (__m128); double subtract keeps the x87 fsub/fcompi
+0x001a9910,m1_SaveRead1A9910,Structurally compared,src/game/m1_gs14.c,build/obj_m1/m1_gs14.obj,,Read data.sav of an existing save game into buf; 0 ok, 1 no save game (error 3), -1 otherwise (/GS; volatile result keeps the four cookie exits)

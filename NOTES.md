@@ -1801,3 +1801,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1056B0 deferred (855 bytes, x87 fdiv/fmulp mixes; callee 0x102E30 now done).
 - a60_gs3: PASS 0x133E0 path directory part (/GS; strcat '/' written as a word copy from the 0x25FB08 literal).
 - r1b_gs1: PASS 0x1DF10 named-record link (/GS; volatile ret on the item path + goto out keeps both cookie exits in order).
+- 0x8F260 parked: three cookie exits all present, but modern cl places the shared fail exit last (original puts it right after the kind check). WIP in scratchpad m1_gs19_8f260_wip.c.
+- m1_gs14: PASS 0x1A9910 save read, twin of 0x1A9790 (volatile result keeps four /GS exits).
