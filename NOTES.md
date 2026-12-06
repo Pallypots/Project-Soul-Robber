@@ -1927,3 +1927,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_615 PASS: 0x62080 (spline search unrolled x4 by hand; volatile walk pointers; TRICK: 'volatile int zero; i >= zero' gives jl/jge where cl would test the sign bit (js/jns)).
 - r3c_7 PASS: 0x18C6B0 (10x unrolled count; a volatile counter stops cl re-rolling and the first-test cmov).
 - m1_616 PASS: 0x188D00 (was 'cl unrolls the 3-row loop'; volatile bound in a do-while).
+- r4d_20 PASS: 0x1A9CE0 (weighted-sum loops: volatile count-down counter 'do {...} while (--c != 0)' stops the x2 unroll; 'n > zero' with volatile zero gives the unsigned jbe guard).
