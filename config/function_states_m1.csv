@@ -1719,3 +1719,4 @@ va,name,state,source,obj,waivers,notes
 0x00144b20,m1_AiLungeTurn144B20,Structurally compared,src/game/m1_345.c,build/obj_m1/m1_345.obj,,stack args (o e); twin of 0x144D70: turn window step then target pick, check table through the 0x31DBBC pointer
 0x0017a440,m1_RingFly17A440,Structurally compared,src/game/m1_669.c,build/obj_m1/m1_669.obj,,stack args (o e); fall-through switch 0->1->2; rand()%2 == 1 keeps the signed-remainder fixup; x87 return of 0x113290 compared as K > a
 0x001286b0,m1_Thrown1286B0,Structurally compared,src/game/m1_670.c,build/obj_m1/m1_670.obj,,stack args (o b); twin of 0x1296D0; second name b4c_Enter1456E0 for the 0x37/0x38 act calls keeps cl from merging them; 0x11FA60 b=EAX kind=EBX, 0x11F2B0 obj=EDI k=EBX
+0x00176f00,m1_SpinOut176F00,Structurally compared,src/game/m1_671.c,build/obj_m1/m1_671.obj,,stack args (o e); three-step spin-out; e->w278 re-read for the final flag clear as in the original
