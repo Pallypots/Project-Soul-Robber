@@ -355,3 +355,64 @@ void m1_FlyerCircleStart16CC00(M1Ob355 *o, M1Ai355 *e) {
         return;
     }
 }
+
+typedef struct M1St355f { uint32_t f00; uint8_t unk04[8]; float vC[4]; uint8_t unk1C[4]; float f20, f24, f28, f2C; uint8_t unk30[0x10]; float f40; } M1St355f;
+typedef struct M1Ai355f { uint8_t unk00[0x54]; int32_t n54; int32_t n58; float f5C; uint8_t unk60[0x74 - 0x60]; M1St355f *s74; } M1Ai355f;
+typedef struct M1Ob355f { uint8_t unk00[0x50]; float f50; uint8_t unk54[0x84 - 0x54]; float f84; } M1Ob355f;
+int  sub_0002C810(void);
+
+/* 0x16D730: orbit the boss arena.  Step 0 heads for the arena centre
+   (-4.024, -47.431, -5.576), waits 120-239 frames, circles at radius 25-34 on
+   the side picked by 0x16C480 with a 20/s hover (flag 0x80000 in screen mode 2);
+   step 1 dives (step 2, 0x167200 kind 3) in screen mode 4, leaves (state 10) in
+   mode 5 or when the wait runs out on its first pass; step 2 climbs at 2/s. */
+void m1_FlyerOrbit16D730(M1Ob355f *o, M1Ai355f *e) {
+    M1St355f *s = e->s74;
+    M1St355f *t;
+    int k = sub_0002C810();
+    float v[4];
+    switch (e->n54) {
+    case 0:
+        v[0] = -4.0240002f;
+        v[1] = -47.431f;
+        v[2] = -5.5760002f;
+        v[3] = 1.0f;
+        s->f00 |= 0x410;
+        sub_000F5D40(s->vC, v);
+        e->f5C = ((float)(sub_001C7EE1() % 120) + 120.0f) / m1_frameTime42C858 * m1_frameRate42C85C;
+        m1_FlyerCircleSide16C480((M1Ai355e *)e, (M1Ob355 *)o, (float)(sub_001C7EE1() % 10) + 25.0f);
+        s->f00 |= 4;
+        t = e->s74;
+        t->f24 = 0.0f;
+        t->f2C = 0.0f;
+        t->f20 = 0.0f;
+        t->f28 = 20.0f;
+        t->f00 |= 0x1000;
+        *(int32_t *)&s->f40 = *(int32_t *)&s->vC[1];
+        if (k == 2)
+            s->f00 |= 0x80000;
+        e->n54++;
+        return;
+    case 1:
+        if (k == 4) {
+            s->f00 &= ~0x10;
+            o->f50 = -0.34906587f;
+            sub_00167200(o, e, 3);
+            e->n54 = 2;
+            return;
+        }
+        if (k == 5) {
+            s->f00 = s->f00 & ~0x14 | 0x8000;
+            r3_SetState16C820((M1Ai355 *)e, 10);
+            return;
+        }
+        if (0.0f > e->f5C && e->n58 == 1) {
+            s->f00 &= ~0x14;
+            r3_SetState16C820((M1Ai355 *)e, 10);
+        }
+        return;
+    case 2:
+        o->f84 = o->f84 - _mm_cvtss_f32(_mm_mul_ss(_mm_set_ss(m1_frameRate42C85C), _mm_set_ss(2.0f)));
+        return;
+    }
+}
