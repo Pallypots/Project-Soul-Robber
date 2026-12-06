@@ -1970,3 +1970,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m3_47 PASS: 0xE43D0 (was hard). Stepwise volatile index: v = i*5; v = v + 0x10E; base + v*8.
 - m1_632 PASS: 0x182310 (was hard). volatile six in the 6/7 pose ternary.
 - r4e_28 PASS: 0x38FA0 (was hard). volatile band = 0xF000 keeps the subtraction; a volatile zero copied to a local stops cl merging two 16-bit clears; x6 = a + b; x6 = x6 - 2; then << 3 keeps the orig's lea -2/shl.
+- m1_633 PASS: 0x140C20 (was hard). Volatile t steps (t = r >= 1; t = t - 1; t = t & -7; st = t + 0x12) keep the orig's setge/dec/and; !(*w <= 20) gives the jb test.
