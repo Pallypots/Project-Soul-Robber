@@ -1957,3 +1957,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_626 PASS: 0x13DF90 (was skip, cross-jumped). Gotos into a shared reset/go tail plus a volatile copy of the state argument.
 - 0x14CDE0 retried (alias for the second SetState call stops merging): cl still places the weak-hit block before the common tail (goto form) or between (if/else + goto); orig puts it last.
 - m1_627 PASS: 0x18C7A0 (was skip). Case layout follows source order; table indices follow case values.
+- 0x18C2D0 retried: everything matches except layout; cl moves the shared step-2 block (first test's then-body, later tests goto it) to the end, orig keeps it right after the first test.
