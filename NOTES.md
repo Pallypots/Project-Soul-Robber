@@ -1809,3 +1809,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x27C90 done (m1_574.c): _udiv64 intrinsic reproduces a real div with quotient+remainder; register-arg callees are fine (xcompare matches call targets).
 - 0x104070 done (m1_575.c, _udiv64/_div64 for the real div/idiv).
 - 0x110230 done (m1_576.c); XMM0-returning callee declared __m128.
+- 0x1056B0 done (m1_577.c).
