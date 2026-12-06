@@ -84,6 +84,7 @@ typedef struct RblEWork {
     uint8_t  unk08[0x14 - 0x08];
     float    f14;              /* +0x14 */
     float    f18;              /* +0x18 */
+    int32_t  i1C;              /* +0x1C counter */
 } RblEWork;
 /* Enemy record (second argument of the state handlers). */
 typedef struct RblEnemy {

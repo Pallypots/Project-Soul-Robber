@@ -125,3 +125,77 @@ void rbl_Stagger1440B0(RblOwner *o, RblEnemy *e)
     }
 }
 
+
+extern float b10_f3F7504;               /* 0x003F7504 shared cooldown */
+int sub_000CF560(void *p, int a);
+
+/* 0x001441E0: pick the next state. 3 when check 0 holds; 4 for a side-0 enemy with work
+   bit 2; otherwise the work value +0x14 rises by 0.17 per frame (cap 255) and, once the
+   timer is out, 7 without +0x20 bit 16. A side-1 enemy goes to 6 below 20, 8 at 180 or
+   more, and near the player with the cooldown over (unless 0x000CF560(7) holds) to 8 at
+   130 or more while facing 30-150 degrees or when hurt past half, else after check 4.
+   Otherwise checks 3, 4 and 5 lead to 8 (marking work bit 1; check 5 only when hurt past
+   half), and none to 6. A side-0 enemy at 180 or more counts to 10 between visits of 4
+   and 8; below that checks 1, 2 and 5 lead to 8 (bit 1), none to 6. Stack args (o e). */
+void rbl_Choose1441E0(RblOwner *o, RblEnemy *e)
+{
+    RblEWork *w;
+    float *v;
+    int st;
+
+    if (r3b_disp31DBBC[0](o, e, r3b_recs279848)) {
+        sub_00113040(o, e, 3);
+        return;
+    }
+    w = e->work;
+    if ((w->flags04 & 4) && !(e->u20.b[0] & 1)) {
+        sub_00113040(o, e, 4);
+        return;
+    }
+    v = &w->f14;
+    sub_00113C60(v, a50_frameUnits * 0.17f, 255.0f);
+    if (!(0.0f >= e->f74))
+        return;
+    if (!(e->u20.w & 0x10000)) {
+        st = 7;
+    } else if (e->u20.w & 1) {
+        if (20.0f > *v) {
+            st = 6;
+        } else if (*v >= 180.0f) {
+            st = 8;
+        } else if (30.0f > e->f100 && 0.0f >= b10_f3F7504 && !sub_000CF560(&g_stats, 7)) {
+            if (*v >= 130.0f && e->angFC >= 0.523598790f && 2.61799383f >= e->angFC) {
+                st = 8;
+            } else if (e->maxHp270 * 0.5f >= e->hp274 || r3b_Dispatch143740(4, e, o)) {
+                w->flags04 |= 2;
+                st = 8;
+            } else {
+                st = 6;
+            }
+        } else if (r3b_Dispatch143740(3, e, o) || r3b_Dispatch143740(4, e, o)) {
+            w->flags04 |= 2;
+            st = 8;
+        } else if (!r3b_Dispatch143740(5, e, o)) {
+            st = 6;
+        } else {
+            if (e->maxHp270 * 0.5f >= e->hp274)
+                w->flags04 |= 2;
+            st = 8;
+        }
+    } else if (*v >= 180.0f) {
+        if (w->i1C >= 10) {
+            w->i1C = 0;
+            st = 4;
+        } else {
+            w->i1C++;
+            st = 8;
+        }
+    } else if (r3b_Dispatch143740(1, e, o) || r3b_Dispatch143740(2, e, o)
+               || r3b_Dispatch143740(5, e, o)) {
+        w->flags04 |= 2;
+        st = 8;
+    } else {
+        st = 6;
+    }
+    sub_00113040(o, e, st);
+}

@@ -1995,3 +1995,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0xD9FE0: hard (script pair test; three paths share one 0xD9000 call site after different pushes)
 - skip (hard) 0x38380: x87 fisub/fild text layout math with a double constant
 - 0x2FDD0: hard (debug menu proc; callees 0x2EF30/0x2EBC0 take eax/ecx/edx and ebx/esi/edi register args, loop vars spilled)
+- 0x1BBDE0: hard (key track length sum; cl-unrolled loops with fild + 2^32 fixup chains)
+- 0x1B7FF0: hard (GS packet builder; 64-bit shld/shrd register packing, unrolled 8-row loop)
+- 0x1AF3F0: hard (quaternion slerp; float != test via ucomiss/lahf, x87 sqrt/sin chains)
+- 0x2A950: hard (fade/menu timer; float != via ucomiss/lahf and x87 _ftol calls)
