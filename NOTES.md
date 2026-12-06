@@ -1902,3 +1902,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - r4e_27 PASS: 0x1AFFF0 r4e_BoneSample (bone key sampler, 1507 bytes; new R4eBoneAnim/R4eTrack in r4e.h, includers rechecked 123/123). TRICK: a volatile local 'two = 2.0f' keeps x*2.0 a multiply with the 2.0 constant (cl turns a literal x*2.0f into x+x) - retry the old 'hard (x*2.0)' list: 0x156B10 0x156F90 0x156770 0x156CF0 0x156E50 0x157880 0x157F80 0x17B7A0 0x1789E0 0x14E0A0 0x14CDE0 0x14C6C0.
 - m1_91 PASS: 0x156B10, 0x156F90, 0x156770 (sway variants; the volatile 2.0 trick from r4e_27 works).
 - m1_91 PASS: 0x156CF0, 0x156E50 (more sway variants).
+- m1_91 PASS: 0x157880 m1_Sway157880 and 0x157F80 m1_Sway157F80 (volatile two; M1Rig91 gains f04/f08). All m1_91 functions rechecked 10/10.
