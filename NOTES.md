@@ -1773,3 +1773,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x8E240 sub_0008E240 PASS (r6e_gs1.c): effect file loader, /GS single exit, ECX/EDX inputs. Skip 0x51020 (/GS, two exits, recursive).
 - skip 0x18C2D0 (grab step): shared fallback call placed after the first test in the original; cl moves it to the end (goto/inverted forms tried). Draft scratchpad m1_374_try.c.
 - 0x18FF50 m1_CamSwing18FF50 PASS (m1_559.c).
+- skip 0x37DD0 (pad flag loop unrolled x5 by the original compiler).
+- 0x5CEB0 m1_SeLoadBanks5CEB0 PASS (m1_gs17.c): /GS, optimize("s") keeps the single cookie exit.
