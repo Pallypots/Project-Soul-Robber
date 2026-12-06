@@ -1611,3 +1611,4 @@ va,name,state,source,obj,waivers,notes
 0x000cebb0,m1_BoneEntBlendCEBB0,Structurally compared,src/game/m1_571.c,build/obj_m1/m1_571.obj,,take a free bone entry for a timed blend (rate 3.2/time), save bone values; regargs src=EDX
 0x000fce30,m1_HelperWalk0FCE30,Structurally compared,src/game/m1_572.c,build/obj_m1/m1_572.obj,,helper turn toward player and walk along yaw, then next state; our cl keeps the angle maths in x87 where the original used SSE (fp-equivalent per xcompare)
 0x000fd9d0,m1_HelperCircle0FD9D0,Structurally compared,src/game/m1_573.c,build/obj_m1/m1_573.obj,,helper approach/back off to range then circle the player, face camera, range check; += on the camera yaw keeps one exit
+0x00027c90,m1_TimerHud27C90,Structurally compared,src/game/m1_574.c,build/obj_m1/m1_574.obj,,regargs: dl=EAX; 0x26910 takes EDX=value ECX=2 EBX=3; _udiv64 keeps the div pairs for /3600 and /60, volatile seconds keeps the 59 store

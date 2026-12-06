@@ -1806,3 +1806,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x19A6F0 parked (voice slot update; cl drops the inlined i>=0&&i<45 slot check the original keeps as a pointer range test; WIP in scratchpad a9c_6_wip.c).
 - 0xE7640 parked (trail draw; byte-offset jns loop matches, but cl bases every field on the record start while the original bases on record+0x88; biased pointer folds back; draft scratchpad m1_574_wip.c).
 - 0x93150 skip (byte switch with tail jumps to 0x48250 and x87 double maths). Full check after m1_573/m3_43: 6640/6640.
+- 0x27C90 done (m1_574.c): _udiv64 intrinsic reproduces a real div with quotient+remainder; register-arg callees are fine (xcompare matches call targets).
