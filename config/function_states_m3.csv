@@ -175,3 +175,4 @@ va,name,state,source,obj,waivers,notes
 0x00102ac0,m3_RingUpdate102AC0,Structurally compared,src/game/m3_43.c,build/obj_m3/m3_43.obj,,hero ring per-frame update: place 12 segments, retire on arena edge or player hit, grow 80/s, off past 85; volatile walk pointer
 0x000c7b70,m3_FxPoolSpawnC7B70,Structurally compared,src/game/m3_44.c,build/obj_m3/m3_44.obj,,effect pool spawn; signed walk pointer biased to +0x58 as in m3_39
 0x000c9310,m3_FxPoolFreeC9310,Structurally compared,src/game/m3_45.c,build/obj_m3/m3_45.obj,,effect pool release; +8 biased walk pointer as in m3_39
+0x000c7cc0,m3_FxPoolArmC7CC0,Structurally compared,src/game/m3_46.c,build/obj_m3/m3_46.obj,,effect pool arm; +8 biased walk pointer as in m3_39
