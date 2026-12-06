@@ -1847,3 +1847,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x69D90 skip: name-entry grid (5x4) menu like 0x4B320: cross-jumped cursor/sound tails, regarg callees 0x65DB0 (EDX) / 0x65E50 (ESI).
 - 0x2D790 skip: logo/intro screen step; float == 0 via ucomiss+lahf (cl will not emit lahf).
 - 0x1243C0 done (m1_589.c): enemy leap-and-slam state; union param keeps a pointer in the s arg slot.
+- 0x9A580 done (m1_590.c, waiver imm:0x401 merged bit tests): homing hazard; explicit goto labels reproduce the cross-case shared tail (any:/end:).
