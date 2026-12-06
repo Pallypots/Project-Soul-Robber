@@ -49,3 +49,4 @@ va,name,state,source,obj,waivers,notes
 0x0013D2F0,r3e_Release13D2F0,Structurally compared,src/game/r3e_6.c,build/obj_r3e/r3e_6.obj,,
 0x001597D0,r3e_Move1597D0,Structurally compared,src/game/r3e_6.c,build/obj_r3e/r3e_6.obj,data:fconst:1.0;data:fconst:-10.0;imm:0x3f800000;imm:0xc1200000,constants 1.0 and -10.0 stored as immediates by modern cl instead of loads from .rdata (same values)
 0x00189610,r3e_Holds189610,Structurally compared,src/game/r3e_4.c,build/obj_r3e/r3e_4.obj,data:fconst:118.0;imm:0x42ec0000,float argument 118.0f pushed as an immediate by the original but loaded from .rdata by modern cl (same value)
+0x00171270,r3e_Spawn171270,Structurally compared,src/game/r3e_8.c,build/obj_r3e/r3e_8.obj,,Spawn a 0x150-byte record of kind 0..4 / 10..14 from its slot template into the first free pool record, set up its kind-10 component. Volatile id copy keeps the signed range tests; volatile pool read keeps the hang loop; scale tables declared as arrays.

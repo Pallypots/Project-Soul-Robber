@@ -205,9 +205,56 @@ void     sub_000A7950(int h);
 typedef struct R3ePool20 { uint32_t flags; uint8_t unk04[0x20 - 4]; } R3ePool20;
 extern R3ePool20 b16_pool20[16];
 /* 0x003F92E8 / 0x003F92EC: count pointer and base of the 0x150-byte task records (area b16). */
-typedef struct R3eRec150 { int32_t unk00, unk04, kind08; uint8_t unk0C[0x150 - 0x0C]; } R3eRec150;
+typedef struct R3eRec150 {
+    int32_t  unk00, unk04, kind08;  /* +0x00, +0x04 mode, +0x08 kind */
+    uint32_t flags0C;               /* +0x0C bit 0: in use */
+    uint32_t flags10;               /* +0x10 */
+    uint8_t  unk14[0x30 - 0x14];
+    struct R3eRecAnim *anim30;      /* +0x30 */
+    uint8_t  unk34[0x50 - 0x34];
+    float    rot50[4];              /* +0x50 */
+    float    pos60[4];              /* +0x60 */
+    float    f70, f74, f78, f7C;    /* +0x70 scale */
+    float    vel80[4];              /* +0x80 */
+    uint8_t  unk90[0xB0 - 0x90];
+    float    fB0, fB4;              /* +0xB0 */
+    uint8_t  unkB8[0xD0 - 0xB8];
+    int32_t  iD0;                   /* +0xD0 class */
+    uint8_t  unkD4[0xDC - 0xD4];
+    float    fDC;                   /* +0xDC */
+    uint8_t  unkE0[0xE8 - 0xE0];
+    float    fE8;                   /* +0xE8 */
+    uint8_t  unkEC[4];
+    int32_t  iF0;                   /* +0xF0 */
+    uint8_t  unkF4[0xFC - 0xF4];
+    float    fFC;                   /* +0xFC */
+    uint8_t  unk100[0x11C - 0x100];
+    int32_t  i11C;                  /* +0x11C */
+    uint8_t  unk120[0x128 - 0x120];
+    uint32_t flags128;              /* +0x128 */
+    uint8_t  unk12C[0x150 - 0x12C];
+} R3eRec150;
 extern int32_t   *b16_task3F92E8;
 extern R3eRec150 *b16_taskId3F92EC;
+typedef struct R3eRecMesh { uint8_t unk00[0xB8]; uint32_t flagsB8; } R3eRecMesh;
+typedef struct R3eRecAnim { uint8_t unk00[0x14]; R3eRecMesh *mesh14; } R3eRecAnim;
+/* Component returned by 0x0001D960 for a 0x150-byte record (kind 10). */
+typedef struct R3eRecTask {
+    uint8_t  unk00[0x10];
+    uint8_t  cb10[0x24 - 0x10];     /* +0x10 callback block (0x000EE270) */
+    int32_t  i24;                   /* +0x24 */
+    float    f28, f2C;              /* +0x28 */
+    uint8_t  unk30[4];
+    void    *fn34, *fn38, *fn3C;    /* +0x34 handlers */
+    uint8_t  unk40[0x4C - 0x40];
+    int32_t  i4C;                   /* +0x4C */
+    int32_t  state50;               /* +0x50 */
+    int32_t  i54;                   /* +0x54 */
+    float    f58;                   /* +0x58 */
+    float    v5C[4];                /* +0x5C */
+    int32_t  arg6C;                 /* +0x6C */
+    float    f70, f74;              /* +0x70 */
+} R3eRecTask;
 
 
 void     sub_0016FE00(R3eRec150 *rec);
