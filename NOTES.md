@@ -2031,3 +2031,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1256C0 hard: ucomiss + lahf compare and a 0x125860 cross-jump into the sibling branch's store tail; skip.
 - 0x1230A0 hard: all calls/immediates match except block order: cl sinks the stunned (rand&3)!=0 event-2 block (0x1232F1) below the 0x135E10 checks; the shared event-0 block (0x123290) needs goto. Tried both branch orders.
 - 0x035320 hard: 4x-unrolled record init loop (stride 0x60 with remainder loop); skip.
+- 0x12BF30 hard: 100-entry step switch; case at 0x12C26A cross-jumps into another case's 0x147710 call setup (jmp 0x12C11C); skip.
