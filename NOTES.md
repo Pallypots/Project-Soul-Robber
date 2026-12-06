@@ -1903,3 +1903,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_91 PASS: 0x156B10, 0x156F90, 0x156770 (sway variants; the volatile 2.0 trick from r4e_27 works).
 - m1_91 PASS: 0x156CF0, 0x156E50 (more sway variants).
 - m1_91 PASS: 0x157880 m1_Sway157880 and 0x157F80 m1_Sway157F80 (volatile two; M1Rig91 gains f04/f08). All m1_91 functions rechecked 10/10.
+- m1_605 PASS: 0xFE3E0 m1_PlIdleA0FE3E0 (was 'cl merges'; goto reproduces the shared A8 tail). TRICK: volatile uint32_t k; r % (k = 11, k) keeps an unsigned modulo a real div (cl otherwise uses a magic multiply).

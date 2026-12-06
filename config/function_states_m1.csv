@@ -1647,3 +1647,4 @@ va,name,state,source,obj,waivers,notes
 0x00156e50,m1_Sway156E50,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,double-rate twin of 0x156CF0; volatile 2.0 keeps the doubling a multiply
 0x00157880,m1_Sway157880,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,sway variant, volatile 2.0
 0x00157f80,m1_Sway157F80,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,sway variant, volatile 2.0
+0x000fe3e0,m1_PlIdleA0FE3E0,Structurally compared,src/game/m1_605.c,build/obj_m1/m1_605.obj,,idle reaction pick by distance from six tables; goto copies the original's shared tail, volatile divisor keeps div
