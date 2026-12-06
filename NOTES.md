@@ -1913,3 +1913,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - m1_286 PASS: 0x18710 (index-folding + loop-bias class). Walk the inner loop with a float* at the original's bias (q = &key[0].f08; q[1], q[0], q[-2], q[-1]) and cl keeps it; call a same-file function by its sub_ address name to stop inlining.
 - a1a_5 PASS: 0x1A64F0 (was 'cl tail-merges the two Leave calls'; an alias kthunk name RtlLeaveCriticalSectionB at 0x25F8E4 keeps them apart, same as alias call names).
 - m1_610 PASS: 0x1060B0 (alias sub_000CF330b; was 'cl joins the two tail calls').
+- m1_611 PASS: 0xEB3A0 (aliases sub_000CF490b/sub_000D0200b on one branch keep cl from sharing the tail pair).
