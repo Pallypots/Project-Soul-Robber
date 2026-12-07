@@ -2044,3 +2044,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x03B550 hard (recheck of the old EAX-regarg skip): the bit-4-clear path reads an uninitialised local (0x3B651) and xmm0 (0x3B67E). 0x053400 stays parked (see line on the slot-switch default).
 - 0x11BA10, 0x110230 hard (recheck of regarg skips): x87 fcompi compare on a float return; skip.
 - 0x01CA10 PASS (m1_688): body world step, first try (old 'eax input' skip was the ESI/EDI regarg call 0x1C280, which the compare ignores).
+- 0x14F880 hard: six copies of the phase-exit macro; the original merges one code-12 exit only from the 0x5BE30 call on and keeps state 0x28 first; cl places 0x1E first and merges whole exits (aliases tried). WIP in scratchpad m1_689_wip.c.
+- 0x1B2DA0 still deferred: helper 0x1B2C80 (EBX/ECX regargs) advances two caller locals through pointers, and the two inner loops are identical copies (argument dropped by LTCG).
