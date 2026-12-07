@@ -1738,3 +1738,4 @@ va,name,state,source,obj,waivers,notes
 0x0004f0b0,m1_PadPoll04F0B0,Structurally compared,src/game/m1_686.c,build/obj_m1/m1_686.obj,,controller poll; volatile lx stops cmov, address loop gives signed end test
 0x000d1930,sub_000D1930,Structurally compared,src/game/m1_687.c,build/obj_m1/m1_687.obj,,player reset; forceinline part-follow helper twice
 0x0001ca10,m1_BodyWorldStep01CA10,Structurally compared,src/game/m1_688.c,build/obj_m1/m1_688.obj,,physics body world step; per-file body view
+0x000373a0,m1_FileLoad0373A0,Structurally compared,src/game/m1_689.c,build/obj_m1/m1_689.obj,,whole-file loader; goto shares the seek call
