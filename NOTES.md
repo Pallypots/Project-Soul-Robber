@@ -2047,3 +2047,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x14F880 hard: six copies of the phase-exit macro; the original merges one code-12 exit only from the 0x5BE30 call on and keeps state 0x28 first; cl places 0x1E first and merges whole exits (aliases tried). WIP in scratchpad m1_689_wip.c.
 - 0x1B2DA0 still deferred: helper 0x1B2C80 (EBX/ECX regargs) advances two caller locals through pointers, and the two inner loops are identical copies (argument dropped by LTCG).
 - 0x0373A0 PASS (m1_689): file loader; goto into the shared seek call. Screen of the remaining pool found 3 more marker-free: 0x1AF660, 0x04A6A0, 0x0AA500.
+- 0x148290 deferred: phase-exit macro family (like 0x14F880/0x15FAA0) with 13 chained 0x147270 checks each ending in its own 0x147580 call; expect the same exit-merging fight. Pool under 2600 bytes is now only known-hard functions.
