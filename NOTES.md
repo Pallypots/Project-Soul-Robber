@@ -2042,3 +2042,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x04F0B0 PASS (m1_686): pad poll. Trick: a signed intptr_t walk over the record address reproduces the jl end test when cl keeps the index compare; volatile byte local stops cmov on the direction bits.
 - 0x0D1930 PASS (m1_687): player reset (earlier skip list was wrong: no x87). AbcPlayer gains w1C/w11C/f148/f14C/f15C/f160/helperD5C/sfx5F0s/res600/res620; AbcModel gains flags0C/obj20/next3C/v90.
 - 0x03B550 hard (recheck of the old EAX-regarg skip): the bit-4-clear path reads an uninitialised local (0x3B651) and xmm0 (0x3B67E). 0x053400 stays parked (see line on the slot-switch default).
+- 0x11BA10, 0x110230 hard (recheck of regarg skips): x87 fcompi compare on a float return; skip.
+- 0x01CA10 PASS (m1_688): body world step, first try (old 'eax input' skip was the ESI/EDI regarg call 0x1C280, which the compare ignores).
