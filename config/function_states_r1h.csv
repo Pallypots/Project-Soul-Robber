@@ -25,3 +25,4 @@ va,name,state,source,obj,waivers,notes
 0x00039440,r1h_FiltDrawBase,Structurally compared,src/game/r1h_18.c,build/obj_r1h/r1h_18.obj,,screen-filter base pass; volatile word stores and 0xF000 base keep the original's 16-bit stores and constants; regargs ch=EAX
 0x00030d60,r1h_LightMenuProc,Structurally compared,src/game/r1h_19.c,build/obj_r1h/r1h_19.obj,,debug menu handler: count/load items, cursor, draw rows (item 10 prints a float vector); regarg callee 0x2EBC0 as a plain prototype; i != 10 order keeps the call order
 0x0002f8f0,r1h_NodeMenu3Proc,Structurally compared,src/game/r1h_21.c,build/obj_r1h/r1h_21.obj,,debug node menu (rows 12..21): load/edit/draw; link cases 15/16 written last to keep the call order; float rows via a union view
+0x000308a0,r1h_NodeMenu5Proc,Structurally compared,src/game/r1h_23.c,build/obj_r1h/r1h_23.obj,,debug node menu (rows 12..22): load/edit/draw, row 17 opens the light submenu 0x2835D0; link case 14 written last keeps the call order
