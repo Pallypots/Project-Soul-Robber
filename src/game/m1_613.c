@@ -1,4 +1,4 @@
-/* Area m1, file 613: player charge counter drain (0x000D2C40, 0x000D2CC0). Names inferred. */
+/* Area m1, file 613: player charge counter drain (0x000D2CC0; 0x000D2C40 lives in m1_121.c). Names inferred. */
 #include <stdint.h>
 
 typedef struct M1Pl613 {
@@ -12,31 +12,6 @@ extern uint8_t m1_stats41FEC0[];                 /* 0x0041FEC0 player stats */
 int sub_000D9A70(int flag);                      /* event flag test */
 int sub_00171CD0(void *s);                       /* charge capacity (in tens) */
 int sub_00171CD0b(void *s);                      /* alias: keeps the two capacity calls apart */
-
-/* 0x000D2C40: unless flag 0xF8 is set (which zeroes the timer), once the
-   timer reaches 8 drop the charge by 1 (kept within 0..capacity * 10) and
-   restart the timer. The original keeps an always-true null test on the
-   counter's address; a volatile pointer keeps it. */
-void m1_ChargeTickD2C40(M1Pl613 *p)
-{
-    int32_t *volatile c;
-    int n, m;
-    if (sub_000D9A70(0xF8))
-        p->tD98 = 0.0f;
-    if (!(p->tD98 >= 8.0f))
-        return;
-    n = p->chargeE04;
-    c = &p->chargeE04;
-    m = sub_00171CD0(m1_stats41FEC0) * 10;
-    n = n - 1;
-    if (n >= m)
-        n = m;
-    if (n <= 0)
-        n = 0;
-    if (c)
-        *c = n;
-    p->tD98 = 0.0f;
-}
 
 /* 0x000D2CC0: unless flag 0xF8 is set, drop the charge by 10 (big) or 1,
    kept within 0..capacity * 10. */

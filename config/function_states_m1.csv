@@ -1612,7 +1612,6 @@ va,name,state,source,obj,waivers,notes
 0x000fce30,m1_HelperWalk0FCE30,Structurally compared,src/game/m1_572.c,build/obj_m1/m1_572.obj,,helper turn toward player and walk along yaw, then next state; our cl keeps the angle maths in x87 where the original used SSE (fp-equivalent per xcompare)
 0x000fd9d0,m1_HelperCircle0FD9D0,Structurally compared,src/game/m1_573.c,build/obj_m1/m1_573.obj,,helper approach/back off to range then circle the player, face camera, range check; += on the camera yaw keeps one exit
 0x00027c90,m1_TimerHud27C90,Structurally compared,src/game/m1_574.c,build/obj_m1/m1_574.obj,,regargs: dl=EAX; 0x26910 takes EDX=value ECX=2 EBX=3; _udiv64 keeps the div pairs for /3600 and /60, volatile seconds keeps the 59 store
-0x00104070,m1_DeckShuffle104070,Structurally compared,src/game/m1_575.c,build/obj_m1/m1_575.obj,,deal 0..8 twice, 100 random swaps, copy first four at 50; _udiv64/_div64 keep the real div/idiv; volatile deck/first pointers keep the original bases
 0x00110230,m1_BossPlace110230,Structurally compared,src/game/m1_576.c,build/obj_m1/m1_576.obj,,stack args (o c); farthest of 4 spawn points, face the player (0x10A140 regargs o=ESI p=EAX, XMM0 result as __m128), size from hp steps, scale both bodies, aura effect
 0x001056b0,m1_BossLeap1056B0,Structurally compared,src/game/m1_577.c,build/obj_m1/m1_577.obj,,stack args (o ctx); three leap phases; 0x102E30 XMM0 result as __m128; aliases sub_0001D0F0L and b10_ScrApply1 keep cl from merging calls
 0x000e2480,m1_FlatYaw0E2480,Structurally compared,src/game/m1_578.c,build/obj_m1/m1_578.obj,,regargs: a=EAX b=ECX; signed flat yaw via acos of the normalised direction; XMM0 result as __m128
@@ -1640,13 +1639,7 @@ va,name,state,source,obj,waivers,notes
 0x00092730,m1_PartnerPath92730,Structurally compared,src/game/m1_601.c,build/obj_m1/m1_601.obj,,partner walking a scripted path
 0x000990b0,m1_PartnerCall990B0,Structurally compared,src/game/m1_602.c,build/obj_m1/m1_602.obj,,partner wave with a call-out sound
 0x000550f0,m1_LoadJob550F0,Structurally compared,src/game/m1_gs20.c,build/obj_m1/m1_gs20.obj,,stage loading job (never returns; cookie stored, never checked); 0x55110 is its loop head
-0x00156b10,m1_Sway156B10,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,twin of 0x156C10 (35*2 rate, +-10 deg); volatile 2.0 keeps the doubling a multiply
-0x00156f90,m1_Sway156F90,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,twin of 0x156C10 (-30*2 rate, +-20 deg, clears h +0x4C 0x70); volatile 2.0 keeps the doubling a multiply
 0x00156770,m1_Sway156770,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,still pose variant; sets h +0x58 when the rig target is at least as close as Jack and within 40
-0x00156cf0,m1_Sway156CF0,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,state 1 sway scaled by rig +0x54 around 100; 0x1561F0 sets rig flag 1
-0x00156e50,m1_Sway156E50,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,double-rate twin of 0x156CF0; volatile 2.0 keeps the doubling a multiply
-0x00157880,m1_Sway157880,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,sway variant, volatile 2.0
-0x00157f80,m1_Sway157F80,Structurally compared,src/game/m1_91.c,build/obj_m1/m1_91.obj,,sway variant, volatile 2.0
 0x000fe3e0,m1_PlIdleA0FE3E0,Structurally compared,src/game/m1_605.c,build/obj_m1/m1_605.obj,,idle reaction pick by distance from six tables; goto copies the original's shared tail, volatile divisor keeps div
 0x000eab00,m1_SlotFill0EAB00,Structurally compared,src/game/m1_606.c,build/obj_m1/m1_606.obj,,fill draw slot from source record; volatile locals keep the (i*3+0x6F)<<4 and (i+0x32)*40 addressing
 0x000e16e0,m1_SlotFill0E16E0,Structurally compared,src/game/m1_606.c,build/obj_m1/m1_606.obj,,slot fill with given index and size; volatile steps keep (i*3+0x6F)<<4 and (i*5+0xFA)*8
@@ -1659,7 +1652,6 @@ va,name,state,source,obj,waivers,notes
 0x001060b0,m1_PlaceStart1060B0,Structurally compared,src/game/m1_610.c,build/obj_m1/m1_610.obj,,place player at start and aim; alias sub_000CF330b keeps the two aim calls
 0x000eb3a0,m1_PlCmdEB3A0,Structurally compared,src/game/m1_611.c,build/obj_m1/m1_611.obj,,player anim or give from a command id; aliases keep the two call pairs
 0x000c4ab0,m1_MoveStepC4AB0,Structurally compared,src/game/m1_612.c,build/obj_m1/m1_612.obj,,velocity step and clamped timer; alias sub_001ADBA0b keeps the two scale calls
-0x000d2c40,m1_ChargeTickD2C40,Structurally compared,src/game/m1_613.c,build/obj_m1/m1_613.obj,,charge drain tick; volatile pointer keeps the always-true null test
 0x000d2cc0,m1_ChargeDropD2CC0,Structurally compared,src/game/m1_613.c,build/obj_m1/m1_613.obj,,charge drop by 10 or 1; alias sub_00171CD0b, volatile pointer null test, volatile 10 keeps sub
 0x00188fd0,m1_AiSlotsClear188FD0,Structurally compared,src/game/m1_614.c,build/obj_m1/m1_614.obj,,clear AI slots and timers; volatile biased walk pointers keep the original's offsets and null tests
 0x00062080,m1_CurveEval62080,Structurally compared,src/game/m1_615.c,build/obj_m1/m1_615.obj,,cubic spline evaluate; hand x4 unroll with volatile biased walk pointers, volatile zero gives jl/jge

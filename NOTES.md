@@ -1807,7 +1807,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0xE7640 parked (trail draw; byte-offset jns loop matches, but cl bases every field on the record start while the original bases on record+0x88; biased pointer folds back; draft scratchpad m1_574_wip.c).
 - 0x93150 skip (byte switch with tail jumps to 0x48250 and x87 double maths). Full check after m1_573/m3_43: 6640/6640.
 - 0x27C90 done (m1_574.c): _udiv64 intrinsic reproduces a real div with quotient+remainder; register-arg callees are fine (xcompare matches call targets).
-- 0x104070 done (m1_575.c, _udiv64/_div64 for the real div/idiv).
+- 0x104070 was decompiled twice (m1_175.c and m1_575.c); the later copy m1_575.c was removed.
 - 0x110230 done (m1_576.c); XMM0-returning callee declared __m128.
 - 0x1056B0 done (m1_577.c).
 - 0x1A4190 done (r4g_18.c).
@@ -2048,3 +2048,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1B2DA0 still deferred: helper 0x1B2C80 (EBX/ECX regargs) advances two caller locals through pointers, and the two inner loops are identical copies (argument dropped by LTCG).
 - 0x0373A0 PASS (m1_689): file loader; goto into the shared seek call. Screen of the remaining pool found 3 more marker-free: 0x1AF660, 0x04A6A0, 0x0AA500.
 - 0x148290 deferred: phase-exit macro family (like 0x14F880/0x15FAA0) with 13 chained 0x147270 checks each ending in its own 0x147580 call; expect the same exit-merging fight. Pool under 2600 bytes is now only known-hard functions.
+- Cleanup: 0x104070, 0xD2C40 (m1_613.c copy) and six sway variants (0x156B10, 0x156F90, 0x156CF0, 0x156E50, 0x157880, 0x157F80) had been decompiled twice. Removed the later copies (m1_575.c, and the six from m1_91.c) with their rows and symbols; the earlier files keep them.
