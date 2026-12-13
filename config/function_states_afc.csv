@@ -60,3 +60,4 @@ va,name,state,source,obj,waivers,notes
 0x000fffb0,afc_CtlCreate,Structurally compared,src/game/afc_7.c,build/obj_afc/afc_7.obj,,
 0x000ffff0,afc_CtlDestroy,Structurally compared,src/game/afc_7.c,build/obj_afc/afc_7.obj,,
 0x000ff710,afc_MinionFollowFF710,Structurally compared,src/game/afc_8.c,build/obj_afc/afc_8.obj,,Move the minion's object after its target (clamped to 105 from the origin), probe the ground; on landing play the motion and effect 0x14C, then switch to state 0x26 (landed) or 0x27 (flags 0x18).
+0x000fbb00,afc_BodyIdlePick0FBB00,Structurally compared,src/game/afc_9.c,build/obj_afc/afc_9.obj,,"Body idle state pick by distance to the player (50/100 units), pending count and alternate set, from six 16-entry state tables at 0x319018..0x319068; occasional state 0x1C. Plain if/else chains with d <= K tests; a volatile 10 keeps the div for r % 10."
