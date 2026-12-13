@@ -196,8 +196,11 @@ typedef struct R1Heap {
     R1Blk     *cur;             /* +0x08 */
     uint8_t    list0C[4];       /* +0x0C */
     R1BlkNode *nodes;           /* +0x10 */
-    uint8_t    unk14[0x2C - 0x14];
+    uint8_t    unk14[0x1C - 0x14];
+    uint8_t    list1C[4];       /* +0x1C */
+    uint8_t    unk20[0x2C - 0x20];
     int32_t    size;            /* +0x2C */
+    int32_t    lock30;          /* +0x30 lock id from 0x001AA240 */
 } R1Heap;
 
 typedef struct R1KeyRec {

@@ -60,3 +60,4 @@ va,name,state,source,obj,waivers,notes
 0x00058960,r1_ResStop,Structurally compared,src/game/r1_13.c,build/obj_r1/r1_13.obj,,calls 0x00058220 with EAX=r
 0x000535f0,r1_EntAcquire,Structurally compared,src/game/r1_12.c,build/obj_r1/r1_12.obj,,calls 0x00053400 with ECX=slot stack=a then b
 0x00053610,r1_EntAcquireLocked,Structurally compared,src/game/r1_12.c,build/obj_r1/r1_12.obj,,calls 0x00053400 with ECX=slot stack=a then b
+0x000471b0,r1_HeapSetup471B0,Structurally compared,src/game/r1_14.c,build/obj_r1/r1_14.obj,,"Heap set-up: returns 1 for 0x80 bytes or less; else aligns the first block, clears both lists, records the 64-aligned usable size, creates the lock (0x1AA240, hangs on -1) and resets the heap (0x47160 takes ECX; ordinary parameter). R1Heap gains list1C and lock30."
