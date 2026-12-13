@@ -1,62 +1,68 @@
-/* Area m1, file 605: link-5 stepper countdown. Names inferred. */
+/* Area m1, file 605: idle reaction pick (0x000FE3E0). Names inferred. */
 #include <stdint.h>
 
-typedef struct M1St605 {
-    uint8_t unk00[0x80];
-    int32_t st80;               /* +0x80 what to do when the timer runs out */
-    uint8_t unk84[4];
-    float   t88;                /* +0x88 countdown */
-    uint8_t unk8C[0xD4 - 0x8C];
-    float   fD4;                /* +0xD4 */
-    uint8_t unkD8[0xE8 - 0xD8];
-    float   rot[4];             /* +0xE8 reset to (0, 0, 0, 1) */
-} M1St605;
-extern float m1_frameRate42C85C;
-M1St605 *sub_0001D960(void *o, int link);
-int  sub_001C7EE1(void);                       /* rand */
-void sub_000F3B00(void *o, int v);
-void sub_000F3B30(void *o, int v);
-void sub_000F3B70(void *o, int v);
-void sub_000F3BB0(void *o, int a, int b);
+typedef struct M1Mn605 {
+    uint8_t  unk00[0x8C];
+    void    *obj8C;            /* +0x8C object (position at +0x60) */
+} M1Mn605;
 
-/* 0x00108BB0: count the object's link-5 stepper timer down by the frame
-   rate; when it runs out act by st80 (3: set 0x20/0x44 and reset the
-   rotation; 2: set 0xC, reset the rotation and 0xF3B70(3); 1: pick a random
-   -9..-18 value for +0xD4) and clear the timer. The object comes in EDI
-   (written as an ordinary parameter); a null object hangs. */
-void m1_StepTimer108BB0(void *o)
+extern M1Mn605 *m1_minion3F6120;
+extern uint8_t *g_playerObj;                     /* 0x00420E98 */
+extern const int8_t m1_idleNear318E98[16];       /* 0x00318E98 */
+extern const int8_t m1_idleMid318EA8[16];        /* 0x00318EA8 */
+extern const int8_t m1_idleFar318EB8[16];        /* 0x00318EB8 */
+extern const int8_t m1_idleNearS318EC8[16];      /* 0x00318EC8 */
+extern const int8_t m1_idleMidS318ED8[16];       /* 0x00318ED8 */
+extern const int8_t m1_idleFarS318EE8[16];       /* 0x00318EE8 */
+float   sub_001B2770(const void *a, const void *b);   /* distance */
+int32_t sub_001C7EE1(void);                           /* rand */
+int16_t sub_000F69C0(void);
+int     r2c_CountA6(const void *k);                   /* 0x000F5FB0 */
+void    sub_000FE2E0(int k);
+
+/* 0x000FE3E0: pick an idle reaction from a random slot of one of six tables,
+   by distance to the player (<= 40, <= 80, farther), whether 0x000F69C0
+   is set and whether the minion's kind count is 2. */
+void m1_PlIdleA0FE3E0(void)
 {
-    M1St605 *s;
-    if (o == 0) for (;;) ;
-    s = sub_0001D960(o, 5);
-    s->t88 -= m1_frameRate42C85C;
-    if (!(0.0f >= s->t88))
+    void **o = &m1_minion3F6120->obj8C;
+    float d;
+    uint32_t r;
+    int16_t s;
+    int c;
+    volatile uint32_t k;    /* keeps the modulo a div (cl would multiply) */
+    d = sub_001B2770((uint8_t *)*o + 0x60, g_playerObj + 0x60);
+    r = sub_001C7EE1() & 0xF;
+    s = sub_000F69C0();
+    c = r2c_CountA6(*o);
+    if (d <= 40.0f) {
+        if (c == 2)
+            sub_000FE2E0((int8_t)9);
+        else if (s)
+            sub_000FE2E0(m1_idleNearS318EC8[r]);
+        else
+            sub_000FE2E0(m1_idleNear318E98[r]);
         return;
-    switch (s->st80) {
-    case 3:
-        sub_000F3B00(o, 0x20);
-        sub_000F3B30(o, 0x44);
-        sub_000F3BB0(o, 0, 0);
-        s->rot[0] = 0.0f;
-        s->rot[1] = 0.0f;
-        s->rot[2] = 0.0f;
-        s->rot[3] = 1.0f;
-        s->t88 = 0.0f;
-        return;
-    case 2:
-        sub_000F3B30(o, 0xC);
-        sub_000F3BB0(o, 0, 0);
-        s->rot[0] = 0.0f;
-        s->rot[1] = 0.0f;
-        s->rot[2] = 0.0f;
-        s->rot[3] = 1.0f;
-        sub_000F3B70(o, 3);
-        s->t88 = 0.0f;
-        return;
-    case 1:
-        sub_000F3BB0(o, 0, 0);
-        s->fD4 = ((float)sub_001C7EE1() * (1.0f / 32767.0f) + 1.0f) * -9.0f;
-        break;
     }
-    s->t88 = 0.0f;
+    if (d <= 80.0f) {
+        if (c == 2) {
+            if (s) {
+                sub_000FE2E0(m1_idleMidS318ED8[r % (k = 11, k)]);
+                return;
+            }
+            r &= 7;
+            goto mid;
+        }
+        if (s) {
+            sub_000FE2E0(m1_idleMidS318ED8[r]);
+            return;
+        }
+mid:
+        sub_000FE2E0(m1_idleMid318EA8[r]);
+        return;
+    }
+    if (s)
+        sub_000FE2E0(m1_idleFarS318EE8[r % (k = 10, k)]);
+    else
+        sub_000FE2E0(m1_idleFar318EB8[r & 7]);
 }

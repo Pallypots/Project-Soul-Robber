@@ -1,52 +1,33 @@
-/* Area m1, file 610: body flag update on a hit message. Names inferred. */
+/* Area m1, file 610: place the player at the start point and aim (0x001060B0). Names inferred. */
 #include <stdint.h>
 
-typedef struct M1E610 { uint8_t unk00[0x38]; void *p38; uint8_t unk3C[4]; uint32_t f40; } M1E610;
-typedef struct M1S610 { uint8_t unk00[0x20]; uint8_t b20; uint8_t unk21[0x278 - 0x21]; M1E610 *ext278; } M1S610;
-typedef struct M1O610 { uint8_t unk00[4]; int32_t kind4; int32_t sub8; uint8_t f0C; } M1O610;
-M1S610 *sub_0001D960(void *o, int link);
-void sub_0015A270(void *obj, int st, M1S610 *act);       /* regargs: act=ESI */
+typedef struct M1Aim610 {
+    uint8_t  unk00[0x8C];
+    uint8_t *obj8C;            /* +0x8C object (position at +0x60) */
+} M1Aim610;
 
-/* 0x0015A490: for a live kind-2/6 object with a link-4 stepper: messages
-   0, 1 and 3 clear flag 0x1000; without flag 0x200, message 1 sets flag
-   0x400 unless bit 1 at +0x20; with flag 0x200 and a target, message 1
-   goes to state 0x15 unless bit 1 at +0x20; messages 2, 4 and others above
-   4 hang. */
-void m1_BodyMsg15A490(M1O610 *o, unsigned k)
+extern const float m1_start27916C[4];            /* 0x0027916C */
+extern uint8_t     m1_stats41FEC0[];             /* 0x0041FEC0 player stats */
+extern M1Aim610   *m1_aim3F6134;                 /* 0x003F6134 */
+void sub_000F5D40(void *d, const void *s);       /* 16-byte copy */
+void sub_000D1CA0(void *p, const float *pos);    /* place the player */
+void sub_000CF330(void *p, const float *pos, float s);
+void sub_000CF330b(void *p, const float *pos, float s);   /* alias: keeps the two aim calls apart */
+
+/* 0x001060B0: put the player at the start point, then aim at the target
+   object when there is one, else at (0, 0, 0, 1). */
+void m1_PlaceStart1060B0(void)
 {
-    M1S610 *s;
-    M1E610 *e;
-    uint32_t f;
-    if (o == 0 || !(o->f0C & 1) || o->kind4 != 2 || o->sub8 != 6)
-        return;
-    s = sub_0001D960(o, 4);
-    if (s == 0)
-        return;
-    e = s->ext278;
-    if (k == 3 || k == 0 || k == 1)
-        e->f40 &= ~0x1000;
-    f = e->f40;
-    if (!(f & 0x200)) {
-        if (k == 1 && !(s->b20 & 1))
-            e->f40 = f | 0x400;
+    float home[4], p[4];
+    sub_000F5D40(p, m1_start27916C);
+    sub_000D1CA0(m1_stats41FEC0, p);
+    if (m1_aim3F6134 != 0 && m1_aim3F6134->obj8C != 0) {
+        sub_000CF330(m1_stats41FEC0, (float *)(m1_aim3F6134->obj8C + 0x60), 1.0f);
         return;
     }
-    if (e->p38 == 0)
-        return;
-    switch (k) {
-    case 0:
-    case 3:
-        return;
-    case 1:
-        if (s->b20 & 1)
-            return;
-        sub_0015A270(o, 0x15, s);
-        *(volatile uint32_t *)&e->f40 = e->f40;
-        return;
-    case 2:
-    case 4:
-        for (;;) ;
-    default:
-        for (;;) ;
-    }
+    home[0] = 0.0f;
+    home[1] = 0.0f;
+    home[2] = 0.0f;
+    home[3] = 1.0f;
+    sub_000CF330b(m1_stats41FEC0, home, 1.0f);
 }
