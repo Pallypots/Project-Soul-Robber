@@ -103,7 +103,8 @@ typedef struct R1iSprite {
     float    rate;              /* +0x34 */
     float    span;              /* +0x38 */
     R1iSeqData *data;           /* +0x3C */
-    uint8_t  u40[0x48];
+    int32_t  tex[4];            /* +0x40 texture handles: [0] set by 0x00014D00, [1..3] extra layers */
+    uint8_t  u50[0x38];
     float    speed;             /* +0x88 */
     uint32_t color;             /* +0x8C */
     uint8_t  u90[0x0C];
