@@ -95,8 +95,16 @@ typedef struct Ac0Actor {
 
 /* 0x0041CEC0: three 0x68-byte companion slots. */
 typedef struct Ac0Slot {
-    uint32_t flags;           /* +0x00 */
-    uint8_t  unk04[0x64 - 4];
+    uint32_t flags;           /* +0x00 bit 0: live */
+    int32_t  i04;             /* +0x04 1 when reset */
+    int32_t  i08;             /* +0x08 */
+    float    f0C, f10;        /* +0x0C */
+    float    scale14;         /* +0x14 1.0 when reset */
+    float    f18;             /* +0x18 0.5 when reset */
+    float    f1C;             /* +0x1C */
+    int32_t  i20, i24, i28, i2C;   /* +0x20 */
+    float    f30;             /* +0x30 */
+    float    vec34[3][4];     /* +0x34 three points, w = 1 */
     Ac0Link *owner;           /* +0x64 */
 } Ac0Slot;
 extern Ac0Slot g_ac0_slots[3];          /* 0x0041CEC0 */
