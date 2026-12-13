@@ -57,7 +57,7 @@ void r4e_BoneSample(R4eBoneAnim *b)
                 n++;
         }
         k0 = b->keysBC + b->keyCC * n * 16;
-        if (b->trackC0->mode04 == 1)
+        if (b->trackC0->keys04 == 1)
             k1 = k0;
         else
             k1 = b->keysBC + (b->keyCC + 1) * n * 16;
@@ -69,7 +69,7 @@ void r4e_BoneSample(R4eBoneAnim *b)
         sub_000F5D40(aac_g40F130, pos);
         b->mask11C = mask;
     } else if (b->motionB4->flagsBC & 2) {
-        if (b->blendD4 != 0) {
+        if (b->keysD4 != 0) {
             sub_000F5D40(rot, b->rotEC);
             b->posFC[3] = 0.0f;
             sub_000F5D40(pos, b->posFC);
@@ -85,7 +85,7 @@ void r4e_BoneSample(R4eBoneAnim *b)
         sub_000F5D40(rot2, (b->trackC0->flags08 & 1) ? r4e_rest367DF8 : r4e_zero367E08);
         sub_000F5D40(pos2, r4e_zero367E08);
         sub_000F5D40(scl2, r4e_one367E18);
-        if (b->blendD4 != 0) {
+        if (b->keysD4 != 0) {
             mask = b->trackD8->flags08;
             if (mask & 0x10)
                 t = b->timeE8 / (float)*(uint16_t *)b->keyDC;

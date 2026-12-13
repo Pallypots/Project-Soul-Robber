@@ -353,32 +353,44 @@ typedef struct R4eMotion {    /* object driven by 0x001AEFD0 */
     int32_t  frameD0;         /* +0xD0 */
 } R4eMotion;
 /* Key track header (+0xC0 / +0xD8 of R4eBoneAnim). */
-typedef struct R4eTrack {
-    uint8_t  unk00[4];
-    int32_t  mode04;          /* +0x04 1: hold the current key */
+typedef struct R4eTrack {      /* 0x50 bytes, an array of them follows the clip header */
+    int32_t  keysOfs00;       /* +0x00 key data offset from the clip, 0 = none */
+    int32_t  keys04;          /* +0x04 key count (1: hold the current key) */
     uint32_t flags08;         /* +0x08 1 quaternion, 2 euler, 4/8 extra channels, 0x10 16-bit times, 0x70000 euler order */
+    uint8_t  unk0C[4];
+    uint8_t  data10[0x30];    /* +0x10 bound into the bone by 0x001ADA40 */
+    float    rest40[4];       /* +0x40 rest pose */
 } R4eTrack;
+/* Animation clip: header then trackCount R4eTrack records; key offsets are relative to it. */
+typedef struct R4eClip {
+    uint8_t  unk00[8];
+    int32_t  trackCount;      /* +0x08 */
+    uint8_t  unk0C[4];
+    R4eTrack tracks[1];       /* +0x10 */
+} R4eClip;
 /* Bone animated by 0x001AFFF0 (current local matrix and last sampled pose). */
 typedef struct R4eBoneAnim {
     float      m[4][4];       /* +0x00 local matrix */
     uint8_t    unk40[0xB4 - 0x40];
     R4eMotion *motionB4;      /* +0xB4 */
-    uint8_t    unkB8[4];
+    int32_t    activeB8;      /* +0xB8 set to 1 when a clip is bound */
     uint8_t   *keysBC;        /* +0xBC key data, 16-byte units */
     R4eTrack  *trackC0;       /* +0xC0 */
-    uint8_t    unkC4[0xCC - 0xC4];
+    uint8_t   *keyC4;         /* +0xC4 */
+    uint8_t   *keyC8;         /* +0xC8 */
     int32_t    keyCC;         /* +0xCC current key */
     float      timeD0;        /* +0xD0 */
-    int32_t    blendD4;       /* +0xD4 second track active */
+    uint8_t   *keysD4;        /* +0xD4 second track key data, non-zero = blending */
     R4eTrack  *trackD8;       /* +0xD8 */
     uint8_t   *keyDC;         /* +0xDC */
     uint8_t   *keyE0;         /* +0xE0 */
-    uint8_t    unkE4[4];
+    int32_t    keyE4;         /* +0xE4 current key of the second track */
     float      timeE8;        /* +0xE8 */
     float      rotEC[4];      /* +0xEC */
     float      posFC[4];      /* +0xFC */
     float      scl10C[4];     /* +0x10C */
     uint32_t   mask11C;       /* +0x11C track flags of the last sample */
+    float      rest120[4];    /* +0x120 rest pose copied from the track */
 } R4eBoneAnim;
 void   sub_001AD8B0(void *out, const void *in, float a);       /* rotate about X */
 void   sub_001AD910(R4dMat *out, const R4dMat *in, float a);   /* rotate about Z */
@@ -407,9 +419,13 @@ typedef struct R4eNode {      /* node set up by 0x001AE970 */
     int32_t  kind8C;          /* +0x8C */
     uint32_t flags90;         /* +0x90 */
     uint8_t  unk94[0xB0 - 0x94];
-    int32_t  iB0, iB4, iB8, iBC, iC0;   /* +0xB0 */
-    float    scaleC4;         /* +0xC4 */
-    int32_t  iC8, iCC, iD0, iD4;        /* +0xC8 */
+    int32_t  boneCount;       /* +0xB0 */
+    R4eBoneAnim *bones;       /* +0xB4 boneCount 0x130-byte bones */
+    int32_t  iB8, iBC;        /* +0xB8 */
+    R4eClip *clipC0;          /* +0xC0 bound clip */
+    float    scaleC4;         /* +0xC4 playback speed, < 0 runs backwards */
+    R4eClip *clipC8;          /* +0xC8 blend clip */
+    int32_t  iCC, iD0, iD4;   /* +0xCC */
     float    fD8, fDC;        /* +0xD8 */
 } R4eNode;
 void   sub_001A73F0(R4dMat *m);
