@@ -25,7 +25,10 @@ typedef struct Ac0ListObj {
  * PlayerStats in oogie.h (flags at +0xD60, stat3 at +0xD8C): Hypothesis that
  * they are one object. Only touched fields named. */
 typedef struct Ac0Actor {
-    uint8_t  unk000[0xD4];
+    uint8_t  unk000[0x24];
+    float    pos24[4];        /* +0x024 position */
+    float    look34[4];       /* +0x034 camera look point */
+    uint8_t  unk044[0xD4 - 0x44];
     int32_t  kindD4;          /* +0x0D4 */
     int32_t  vD8;             /* +0x0D8 */
     uint8_t  unkDC2[4];
