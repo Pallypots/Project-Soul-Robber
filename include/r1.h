@@ -68,7 +68,14 @@ typedef struct R1KindFlags {
 typedef struct R1State {
     int32_t  id;                /* +0x00 */
     int32_t  i04, i08;          /* +0x04 */
-    int32_t  w0C[13];           /* +0x0C..+0x3C */
+    union {
+        int32_t  w0C[13];       /* +0x0C..+0x3C */
+        struct {
+            int32_t  u0C[11];
+            struct R1State *parent38;   /* +0x38 record a child state hangs off */
+            struct R1State *next3C;     /* +0x3C next child state */
+        };
+    };
     int32_t  w40;               /* +0x40 */
     int32_t  i44, i48, i4C;     /* +0x44 */
     float    f50[4];            /* +0x50 */
