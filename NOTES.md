@@ -2078,3 +2078,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0xCB640 PASS (ac0_12): camera target update. New trick: a 0/1 select after a bit test that cl turns into shr/not/and is kept as a branch by passing a volatile local 1 in the else arm. ac0.h gained Ac0Actor pos24/look34; recheck 0 non-PASS.
 - 0x179EC0 PASS (rbl_11): the volatile-constant-in-else trick (from 0xCB640) fixed the 0x213/0x214 sound pick. rbl.h gained RblBossWork snd28; recheck shows only the 4 pre-waived rows.
 - 0xFBB00 PASS (afc_9): plain if/else per branch works (no volatile stores needed); d <= K form gives comiss K,d/jb; volatile divisor keeps div. Tables afc_say*319018..319068 added.
+- 0x1A9A90 PASS (r4d_gs1): /GS with three exits. Recipe: put the exit that the original lays out last in an else arm, return a volatile constant there; other exits stay plain returns.
