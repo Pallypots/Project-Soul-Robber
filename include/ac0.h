@@ -136,7 +136,13 @@ void  sub_000CB390(Ac0Actor *a, void *e);
 void  sub_000CCA40(Ac0Actor *a, int b);
 int   sub_000CD180(Ac0Actor *a, int i);
 
-typedef struct Ac0XNode { uint8_t unk00[0xC]; uint32_t flags0C; } Ac0XNode;
+typedef struct Ac0XNode {
+    uint8_t  unk00[4];
+    int32_t  kind04;          /* +0x04 object kind (6 = never reacts to hits) */
+    int32_t  sub08;           /* +0x08 sub-kind (kind 4 sub 5 also ignores hits) */
+    uint32_t flags0C;         /* +0x0C bit 0: enabled, bit 0x10000: shielded */
+    uint8_t  flags10;         /* +0x10 bit 3: hits disabled */
+} Ac0XNode;
 /* 0x0041D020: 20 0xEC-byte transform records. */
 typedef struct Ac0Xform {
     int32_t  i00;             /* +0x00 */
@@ -178,11 +184,13 @@ void  sub_000C9840(Ac0Xform *x);        /* regarg EAX */
 void  sub_0001EB80(Ac0XNode *n);
 /* Hit record passed to 0x000C5E70 (only the touched fields). */
 typedef struct Ac0Hit {
-    int32_t  unk00;
+    uint32_t flags00;         /* +0x00 bit 0x4000000: use the fixed stat at +0xDC */
     int32_t  kind04;          /* +0x04 hit kind */
     int32_t  power08;         /* +0x08 */
     uint8_t  unk0C[0x54 - 0x0C];
     int32_t  i54;             /* +0x54 */
+    uint8_t  unk58[0xDC - 0x58];
+    int32_t  statDC;          /* +0xDC */
 } Ac0Hit;
 /* Message sent to the target through 0x0009F6D0 by 0x000C5E70. */
 typedef struct Ac0HitMsg {

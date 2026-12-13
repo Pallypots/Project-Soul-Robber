@@ -2060,3 +2060,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x33F30/0x33FC0 PASS (m1_694): volatile result on one printf site. Kept alias sub_00033FC0 (used by m1_gs16). Note: _gs files must be built with tools/clto_gs.bat.
 - 0x52FD0 PASS (m1_695): case 2 is 'x = sub; break' into the shared default call; volatile results on the other sites.
 - 0xBED10 PASS (m1_696): volatile results on duplicate calls + volatile 2.0.
+- 0xC5D20 PASS (ac0_7). ac0.h: Ac0XNode gained kind04/sub08/flags10, Ac0Hit flags00/statDC (recheck 0 non-PASS). Added symbol ac0_PlayEffect (0xC5290).
