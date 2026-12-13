@@ -108,7 +108,6 @@ r3e_recPool3F92F4,0x003F92F4,data,,
 r3e_recScale2799FC,0x002799FC,data,4,6
 aec_InitCbObj,0x000EE270,func,,
 b16_Stop1EB80,0x0016FC90,func,,
-sub_001701A0,0x001701A0,func,,
 r3e_OnMsg170200,0x00170200,func,,
 m1_Damage1702B0,0x001702B0,func,,
 r3e_recRange279A14,0x00279A14,data,4,6
