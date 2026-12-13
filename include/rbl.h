@@ -186,8 +186,9 @@ typedef struct RblBossWork {
     uint32_t flags00;          /* +0x00 */
     float    v04[4];           /* +0x04 home point */
     uint8_t  unk14[0x20 - 0x14];
-    float    f20;              /* +0x20 */
-    uint8_t  unk24[0x2C - 0x24];
+    float    f20;              /* +0x20 timer */
+    uint8_t  unk24[4];
+    int32_t  snd28;            /* +0x28 playing sound */
     void    *obj2C;            /* +0x2C */
 } RblBossWork;
 extern RblBossWork r3d_blk3FDC3C;      /* 0x003FDC3C */
