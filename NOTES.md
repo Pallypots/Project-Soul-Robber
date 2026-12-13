@@ -2067,3 +2067,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0xD6F80 PASS (m3_48): volatile element pointer + volatile source pointer.
 - 0xCB540 PASS (ac0_10): volatile walk pointer keeps store-then-bump.
 - 0xEA9F0 PASS (m1_697): volatile v = i*3 then ((v+0x6F)<<4), as m1_606.
+- 0x13040 r1d_PushFile (r1b_17) shipped with waiver imm:0x8 (address folding): volatile walk pointer fixes the jg and base bias, a second volatile read keeps the copy distance at run time.
