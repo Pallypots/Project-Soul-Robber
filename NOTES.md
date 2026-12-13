@@ -2066,3 +2066,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0xC9980 PASS (ac0_9): new Ac0Fx + g_ac0_fx in ac0.h; volatile local handler table keeps the per-iteration table stores.
 - 0xD6F80 PASS (m3_48): volatile element pointer + volatile source pointer.
 - 0xCB540 PASS (ac0_10): volatile walk pointer keeps store-then-bump.
+- 0xEA9F0 PASS (m1_697): volatile v = i*3 then ((v+0x6F)<<4), as m1_606.
