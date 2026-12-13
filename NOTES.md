@@ -2071,3 +2071,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0xAA3F0 and 0xAA300 PASS (aab_6): volatile walk pointer per iteration fixes the table walk.
 - 0x845D0 PASS (m2_27): bit-15 flag test written as (int16_t)flags < 0 reproduces test ch,ch.
 - 0x1AEBF0 PASS (r4e_30): clip bind; volatile +0xD4 walk in the blend loop, rest pointer read once from a volatile. r4e.h gained R4eClip, full R4eTrack (0x50), R4eBoneAnim keyC4/keyC8/keysD4/keyE4/rest120, R4eNode bones/clipC0/clipC8.
+- 0x1BC6C0 PASS (r4b_16): __wbinvd() intrinsic.
