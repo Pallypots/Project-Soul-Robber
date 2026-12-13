@@ -2061,3 +2061,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x52FD0 PASS (m1_695): case 2 is 'x = sub; break' into the shared default call; volatile results on the other sites.
 - 0xBED10 PASS (m1_696): volatile results on duplicate calls + volatile 2.0.
 - 0xC5D20 PASS (ac0_7). ac0.h: Ac0XNode gained kind04/sub08/flags10, Ac0Hit flags00/statDC (recheck 0 non-PASS). Added symbol ac0_PlayEffect (0xC5290).
+- 0x5C8F0 PASS (a5b_8). TRICK: when cl rebases a strided walk onto another field, start from a data symbol at the original base field and make the walk pointer volatile.
