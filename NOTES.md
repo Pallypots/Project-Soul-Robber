@@ -2084,3 +2084,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x53CA0 PASS (a50_7): #pragma optimize("s", on) turns shl/add multiplies back into imul. Try it on any candidate whose only diff is a missing imul constant.
 - 0xE1060 PASS-with-waiver (m3_49): imm:0x3c + jcc:s/ns, both precedented. optimize("s") gave imul but turned /1000 into idiv, so not usable here.
 - 0x189A80 PASS (m1_gs21): multi-exit /GS recipe: every separate cookie exit returns a volatile of a DIFFERENT type (volatile int16_t / int / int8_t zero) so cl keeps each inline and unmerged; paths that share the original's final exit set r and goto out. Retry 0x112670, 0x8F260, 0x8DC90, 0xBA930, 0x16F890, 0x1A7C10 with it.
+- 0x112670 retried with the distinct-type volatile recipe: loop-fail exit now inline, but the top exit (OR of two tests) and the null/load-fail exit (two predecessors) still go after the body. cl moves exit blocks with two predecessors to the end; parked again (park/r2e_CmdStart_112670.c).
+- 0xBA930 PASS (m1_gs22): repeated /GS epilogue per early return solved by distinct-type volatile returns (int16/int8).
