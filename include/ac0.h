@@ -151,6 +151,21 @@ typedef struct Ac0XNode {
     uint32_t flags0C;         /* +0x0C bit 0: enabled, bit 0x10000: shielded */
     uint8_t  flags10;         /* +0x10 bit 3: hits disabled */
 } Ac0XNode;
+/* 0x0041CD40: four 0x5C-byte effect records (swirls around Jack). */
+typedef struct Ac0Fx {
+    uint32_t flags;           /* +0x00 bit 0: live, bit 1: release the node */
+    float    f04, f08;        /* +0x04 */
+    int32_t  kind;            /* +0x0C handler index (0..3) */
+    int32_t  i10;             /* +0x10 */
+    float    f14;             /* +0x14 */
+    float    v18[4];          /* +0x18 w = 1 */
+    float    v28[4];          /* +0x28 w = 1 */
+    float    scale38[4];      /* +0x38 0.01 when reset */
+    float    v48[4];          /* +0x48 */
+    Ac0XNode *node;           /* +0x58 */
+} Ac0Fx;
+extern Ac0Fx g_ac0_fx[4];               /* 0x0041CD40 */
+
 /* 0x0041D020: 20 0xEC-byte transform records. */
 typedef struct Ac0Xform {
     int32_t  i00;             /* +0x00 */
