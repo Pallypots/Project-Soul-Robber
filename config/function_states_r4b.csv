@@ -92,3 +92,4 @@ va,name,state,source,obj,waivers,notes
 0x001bb240,sub_001BB240,Structurally compared,src/game/r4b_10.c,build/obj_r4b/r4b_10.obj,,pages for w*h at 4 (or 2 for formats 2 and 10) bytes per pixel; byte-indexed jump table matched by a plain switch with separate 0/1 and default cases
 0x001b93e0,r4b_TexListInit,Structurally compared,src/game/r4b_14.c,build/obj_r4b/r4b_14.obj,,texture table free-list init; volatile walk pointer keeps the +0x50 bias
 0x001bc6c0,sub_001BC6C0,Structurally compared,src/game/r4b_16.c,build/obj_r4b/r4b_16.obj,,Cache write-back/invalidate (wbinvd) via the __wbinvd intrinsic.
+0x001a7c10,r4b_MovieOpen1A7C10,Structurally compared,src/game/r4b_gs2.c,build/obj_r4b/r4b_gs2.obj,,"/GS: open movie id from d:\Movie: sound tracks 0..3 mixed to bins {0,1},{2},{3},{4,5}, read summary, allocate surfaces, mark playing; movie 0x16 adds open flag 0x200000. 1 when the open fails (volatile return keeps its cookie exit), else 0. Build with clto_gs.bat."
