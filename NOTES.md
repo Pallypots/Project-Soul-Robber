@@ -2057,3 +2057,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x103030 PASS (m1_692). TRICK: an in-place hang loop (test/je to itself) comes from `while (cam == 0);` on a `void *volatile` local; a plain local is deleted, `if (!x) for(;;);` moves the following call out of line.
 - 0x163C50 retried (header macro M1_STANDUP2_EXIT fits): orig cross-jumps phase-1's 0x18 exit into phase 0's copy from the 0x5BE30 call on; modern cl either keeps three full copies or merges both phase-1 heads (volatile result on the 0x1B exit did not separate them). Draft in scratch park/.
 - 0xB24D0 PASS (m1_693): volatile result in one block + volatile range-test copy beat the old fold/merge.
+- 0x33F30/0x33FC0 PASS (m1_694): volatile result on one printf site. Kept alias sub_00033FC0 (used by m1_gs16). Note: _gs files must be built with tools/clto_gs.bat.
