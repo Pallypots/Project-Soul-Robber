@@ -1,57 +1,45 @@
-/* Area m1, file 608: drop pickups for a defeated object (0x000A95E0). Names inferred. */
+/* Area m1, file 608: actor step keyed on the current animation kind. Names inferred. */
 #include <stdint.h>
 
-typedef struct M1Obj608 {
-    uint8_t  unk00[4];
-    int32_t  type04;
-    int32_t  id08;
-    uint8_t  unk0C[4];
-    uint32_t flags10;
-    uint8_t  unk14[0x60 - 0x14];
-    float    pos60[4];
-} M1Obj608;
+typedef struct M1Anim608 { uint8_t unk00[8]; int32_t kind8; uint8_t unk0C[8]; void *h14; } M1Anim608;
+typedef struct M1O608 { uint8_t unk00[0x30]; M1Anim608 *anim30; } M1O608;
+typedef struct M1A608 { uint8_t unk00[0x68]; float t68; } M1A608;
+typedef struct M1St608 { uint8_t unk00[0xE4]; int32_t sndE4; } M1St608;
+M1St608 *sub_0001D960(void *o, int link);
+uint32_t sub_001AEE90(void *a, int32_t z);
+void sub_000F3DA0(void *o, int move, int a, int b);
+void sub_000F3B30(void *o, int v);
+void sub_0010D2B0(void *o, int v);                   /* regargs: o=EAX */
+void sub_0010FD50(void *o);                          /* regargs: o=EAX */
+void sub_00048250(int32_t h);
 
-extern uint32_t m1_gameMode41FF94;                    /* 0x0041FF94 */
-extern int32_t  m1_worldA41316C;                      /* 0x0041316C */
-extern int32_t  m1_worldB413170;                      /* 0x00413170 */
-int32_t sub_000A82C0(M1Obj608 *o);                    /* pickup count */
-void    sub_000A8ED0(int32_t n, void *pos, void *v, int32_t z);
-void    sub_000A8D10(M1Obj608 *o);
-void    sub_000A9140(int a, int b, const float *pos, const float *dir);
-
-/* 0x000A95E0: in game modes 0-1, if the object is marked (flag 8) spawn its
-   pickups (type 0xC only for ids 0xF4/0xF6/0xF8; never type 4 id 7) and
-   run 0x000A8D10; in later modes run 0x000A8D10 for type 3 (not ids
-   1/6/0xB, id 2 only when marked) and start effect a near it unless the
-   world is 9 with no B. The volatile id keeps the equality chains (cl
-   would turn them into a bit test). */
-void m1_DropPickups0A95E0(M1Obj608 *o, void *v, int a)
+/* 0x00111A20: by the kind of the object's current animation: kind 0x12 -
+   when its event bits (0x1AEE90) have bit 2 set, play move 2, raise event
+   0x1AA and clear a->t68; kind 2 - once a->t68 reaches 1.5, stop the
+   link-5 stepper's sound, set mode 5 and hand over to 0x10FD50.
+   Register-argument callees are written as ordinary parameters. */
+void m1_AnimKindStep111A20(M1O608 *o, M1A608 *a)
 {
-    volatile int32_t id;
-    if (m1_gameMode41FF94 <= 1) {
-        if (!(o->flags10 & 8))
+    M1Anim608 *an = o->anim30;
+    M1St608 *st;
+    switch (an->kind8) {
+    case 2:
+        if (!(a->t68 >= 1.5f))
             return;
-        if (o->type04 == 0xC) {
-            id = o->id08;
-            if (id == 0xF4 || id == 0xF6 || id == 0xF8)
-                sub_000A8ED0(sub_000A82C0(o), o->pos60, v, 0);
-            sub_000A8D10(o);
-            return;
+        st = sub_0001D960(o, 5);
+        if (st->sndE4 >= 0) {
+            sub_00048250(st->sndE4);
+            st->sndE4 = -1;
         }
-        if (o->type04 == 4 && o->id08 == 7)
-            return;
-        sub_000A8ED0(sub_000A82C0(o), o->pos60, v, 0);
-        sub_000A8D10(o);
+        sub_000F3B30(o, 5);
+        sub_0010FD50(o);
+        return;
+    case 0x12:
+        if (sub_001AEE90(an->h14, 0) & 2) {
+            sub_000F3DA0(o, 2, 0, 0);
+            sub_0010D2B0(o, 0x1AA);
+            a->t68 = 0.0f;
+        }
         return;
     }
-    if (o->type04 == 3) {
-        id = o->id08;
-        if (id == 1 || id == 6 || id == 0xB)
-            return;
-        if (id != 2 || (o->flags10 & 8))
-            sub_000A8D10(o);
-    }
-    if (m1_worldA41316C == 9 && m1_worldB413170 == 0)
-        return;
-    sub_000A9140(a, 0, o->pos60, v);
 }
