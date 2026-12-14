@@ -2137,3 +2137,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1A3C0 still skip: tilt-to-camera with discarded x87 trig results (fstp st(0)), fst into locals and arg-slot reuse; long.
 - 0x11BA10 PARKED (scratch park/m1_712_11BA10.c): data/imm match (fabs fcompi, signed %4); cl tail-duplicates the shared 0x113040 follow-up call into each step-1 branch (volatile m and *(volatile int*)&m do not stop it; optimize(s) drops the jump table).
 - 0x1B7580 PASS (r4b_22): long SSE + fcompi; aliases (sub_000F5D40b/c, r4c_VecAdd) stopped cl from merging branch copies.
+- 0x147780 PASS (b3b_7): 1.8 KB spark burst; volatile n restores the loop guard.
+- 0x143850 skip: 42-case byte-indexed switch, every case jumps into one shared push/call tail with unfolded (m == 12) tests (cross-jump class).
+- Batch summary (2026-12-14): PASS 0x39B50, 0x1BA170, 0x11E790, 0x17E80, 0x2A460, 0x1BAD0, 0x1726C0, 0x1B7580, 0x147780. Parked 0xCCDD0, 0x18C2D0, 0x11BA10 (block order / tail duplication). New tricks: (float)uint32 x87 fix-up, fcompi on returns, alias names against branch merging, volatile count keeps loop guard.
