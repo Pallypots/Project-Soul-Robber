@@ -96,3 +96,4 @@ va,name,state,source,obj,waivers,notes
 0x000760c0,m2_TextNext760C0,Structurally compared,src/game/m2_19.c,build/obj_m2/m2_19.obj,,regargs s=ESI i=EAX; jump table
 0x000902a0,sub_000902A0,Structurally compared,src/game/m2_gs3.c,build/obj_m2/m2_gs3.obj,,Light-set chunk parser: select set by name, add name hashes (0x90100 regargs p=EAX)
 0x000845d0,sub_000845D0,Structurally compared,src/game/m2_27.c,build/obj_m2/m2_27.obj,,"Gather a triangle strip's segment hits: each triangle whose last vertex has flag bit 15 (tested as (int16_t)flags < 0, giving test ch,ch) is copied into the next free item (odd k flips winding, w = 1) and kept if 0x80470 reports a hit; returns the count added."
+0x0009f0f0,m2_ActorMsg9F0F0,Structurally compared,src/game/m2_40.c,build/obj_m2/m2_40.obj,,"Actor message handler; shared anim tail via goto (k/x variables), case 12 placed last to match block order; float a = yaw() gives the fcompi test."
