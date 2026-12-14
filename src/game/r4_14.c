@@ -99,3 +99,39 @@ uint32_t *r4_SpriteDisc1B1850(R4Owner14 *o, R4Sprite14 *s, uint32_t *cmd)
     V(64, x, y + (a >> 1));
     return cmd + 68;
 }
+
+typedef struct R4Line14 {
+    uint8_t  unk00[4];
+    uint32_t rgba04[4];        /* +0x04 */
+    float    a14[4];           /* +0x14 first end */
+    float    b24[4];           /* +0x24 second end */
+} R4Line14;
+
+/* 0x1B1730: project both ends of the line through owner's matrix and append
+   an untextured screen line to cmd. Like the original, the first range test
+   reads the int at +0x14 of the combined matrix (the second end's depth is
+   tested properly); cmd unchanged when either is outside 1..0x1FFFD. Register
+   args (EAX=o ESI=l EDI=cmd), written as ordinary parameters. */
+uint32_t *r4_SpriteLine1B1730(R4Owner14 *o, R4Line14 *l, uint32_t *cmd)
+{
+    struct { int32_t a[4]; int32_t b[4]; float m[16]; } v;
+    uint32_t *q, *volatile vq;
+    sub_001AD7C0(v.m, o->viewB0->viewProj1F0, o->mtx40);
+    sub_001AE140(v.a, v.m, l->a14, 0);
+    sub_001AE140(v.b, v.m, l->b24, 0);
+    if (((int32_t *)v.m)[5] <= 0 || ((int32_t volatile *)v.m)[5] >= 0x1FFFE) return cmd;
+    if (v.b[2] <= 0 || ((int32_t volatile *)v.b)[2] >= 0x1FFFE) return cmd;
+    cmd[1] = 0; cmd[2] = 0; cmd[0] = 0x10000005; cmd[3] = 0x50000005;
+    cmd[5] = 0; cmd[6] = 0; cmd[4] = 0x10000000; cmd[7] = 0x11000000;
+    vq = cmd + 4; q = vq;                /* the original walks 16 bytes at a time */
+    q[7] = 0; q[6] = 0x551; q[4] = 0x8001; q[5] = 0x3000C000;
+    vq = q + 4; q = vq;
+    q[7] = l->rgba04[3]; q[6] = l->rgba04[2];
+    vq = q + 4; q = vq;
+    q[1] = l->rgba04[1]; q[0] = l->rgba04[0];
+    vq = q + 4; q = vq;
+    q[1] = v.a[1]; q[3] = 0; q[0] = v.a[0]; q[2] = 0xFFFFFFFF;
+    vq = q + 4; q = vq;
+    q[2] = 0xFFFFFFFF; q[3] = 0; q[1] = v.b[1]; q[0] = v.b[0];
+    return q + 4;
+}
