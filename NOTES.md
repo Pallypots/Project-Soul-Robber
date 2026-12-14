@@ -2107,3 +2107,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - Block-layout blocker tests on 0x18C070: duplicating the fallback call per predecessor (cl tail-merges and still places it last), optimize("s"/"g" off/"t" off): none move the block. Call order cannot be waived (xcompare waivers cover data/imm/jcc only).
 - 0x14A360 parked (park/m1_AiPhase_14A360.c): only calls differ: the top 147270(0..2)->147580(0xC) block lands last (3 predecessors; goto, if/else, prototype and alias variants tried), and the original cross-jumps the two code-5 exits from the 0x5BE30 call on.
 - Skips: 0xB4790 and 0x11C030 are fragments (pop registers never pushed / jump into 0x11BE50); 0x81100 reads XMM3/XMM4 that it never loads (caller-held maxima).
+- Rechecked regarg skips: 0x10A420 (two threaded jump tables feeding EDI into 0x108B80 and looping back), 0x101910 (self-loops on null and threaded second switch), 0x3B000 (loop-body fragment with the caller's 0x44 frame): still skip.
+- 0x11BD20 still skip: besides shrink-wrap it discards x87 results (fld/fstp st(0) after a9b_Fabs) and calls 0x11B020/0x11B140/0x11B170 register helpers.
+- 0x11FEC0 deferred: 2 KB of stack spline tables (3 kinds x 2 entries of 0xA8), default case reads an uninitialised slot, loop reuses argument/stack slots.
