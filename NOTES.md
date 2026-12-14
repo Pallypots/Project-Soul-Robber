@@ -2128,3 +2128,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x48B70 still skip: _ftol twice + x87 float return from 0x1A3F50.
 - 0x1B7580 skip: fcompi on x87 float return (0x1AD9D0) inside the loop.
 - TRICK: (float)uint32 gives the fild + fadd [2^32] fix-up (0x17E80 PASS), so fild-unsigned skips are doable.
+- TRICK 2: for the jge form (not jns) convert from memory: (float) of a volatile uint32 local or a struct field (0x2A460 PASS).
+- 0x253D0 still skip: nested jump tables with shared cross-jumped tails (jmp into other cases).
+- 0x1B05E0 still skip: fcompi x87 compares in every key branch.
