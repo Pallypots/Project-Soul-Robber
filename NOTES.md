@@ -2117,3 +2117,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1977A0 parked (park/m1_DebrisBurst_1977A0.c): signed %8 is NOT a blocker (cl emits the same and/jns/dec/or/inc). Calls and data match (2.0 kept via a volatile); only imm differs: the original addresses each part from part+0x60 (offsets -0x30/-0x2C/-0x20), cl picks part+0x40/+0x70 bases (tried a second walk pointer, volatile walk pointer).
 - 0x1B9750 still skip: six-way switch of 64-bit bitfield packers with sign-extended EAX/DX/stack inputs (per-case shld layouts).
 - Symbol repair (2026-12-13): the scratch addsym.py removed every row sharing a VA, which dropped still-used aliases (sub_0001F210, sub_000F5D40b/d, r2_eventAtr3EDC24, ...). Restored them and fixed the script to replace by name only; full xcompare --all: 6876 PASS, 0 FAIL.
+- 0x7D830 still skip: float formatter with x87 _ftol (0x1C7D38) x3.
