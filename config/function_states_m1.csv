@@ -1753,3 +1753,4 @@ va,name,state,source,obj,waivers,notes
 0x00036860,m1_FxSndLoad036860,Structurally compared,src/game/src/game/m1_gs23.c,build/obj_m1/src/game/m1_gs23.obj,,"Build the effect sound path (kind passed in EBX to 0x33F30, written as a parameter), load it and attach it to owner table entry x."
 0x001a3fb0,m1_QuadCorners1A3FB0,Structurally compared,src/game/src/game/m1_706.c,build/obj_m1/src/game/m1_706.obj,,"Quad corner positions (stride 0x30). Quad in EAX, y/x in XMM1/XMM3 written as parameters."
 0x001a40a0,m1_QuadCorners1A40A0,Structurally compared,src/game/src/game/m1_706.c,build/obj_m1/src/game/m1_706.obj,,"Quad corner positions starting at +0x20. Quad in EAX, y/x in XMM1/XMM3 written as parameters."
+0x001a5210,m1_FadeQuadMake1A5210,Structurally compared,src/game/src/game/m1_706.c,build/obj_m1/src/game/m1_706.obj,,"Rebuild the full-screen fade quad (640x480, white). Helpers marked noinline so the two calls stay (precedent a3c_PktEmit)."
