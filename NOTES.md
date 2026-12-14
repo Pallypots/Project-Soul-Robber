@@ -2110,3 +2110,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - Rechecked regarg skips: 0x10A420 (two threaded jump tables feeding EDI into 0x108B80 and looping back), 0x101910 (self-loops on null and threaded second switch), 0x3B000 (loop-body fragment with the caller's 0x44 frame): still skip.
 - 0x11BD20 still skip: besides shrink-wrap it discards x87 results (fld/fstp st(0) after a9b_Fabs) and calls 0x11B020/0x11B140/0x11B170 register helpers.
 - 0x11FEC0 deferred: 2 KB of stack spline tables (3 kinds x 2 entries of 0xA8), default case reads an uninitialised slot, loop reuses argument/stack slots.
+- 0xAA500, 0x233D0 still skip: real x87 int-to-float maths (fild/fimul, fdiv st(1)) besides the shrink-wrap.
