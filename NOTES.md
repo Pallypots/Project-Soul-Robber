@@ -2140,3 +2140,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x147780 PASS (b3b_7): 1.8 KB spark burst; volatile n restores the loop guard.
 - 0x143850 skip: 42-case byte-indexed switch, every case jumps into one shared push/call tail with unfolded (m == 12) tests (cross-jump class).
 - Batch summary (2026-12-14): PASS 0x39B50, 0x1BA170, 0x11E790, 0x17E80, 0x2A460, 0x1BAD0, 0x1726C0, 0x1B7580, 0x147780. Parked 0xCCDD0, 0x18C2D0, 0x11BA10 (block order / tail duplication). New tricks: (float)uint32 x87 fix-up, fcompi on returns, alias names against branch merging, volatile count keeps loop guard.
+- 0x55CB0 PASS (m1_713): 2.6 KB save screen. neg/sbb/and/add select with a positive add of 0x80808080: SELC form -(uint32)(*(volatile int*)&g != 0) & K + base; the setcc/dec form makes cl emit sub 0x7F7F7F80 instead; for a < 0 test store a volatile flag (x >= 0) and feed it through the != 0 form. Note: /GS files rebuild with tools/clto_gs.bat.
