@@ -2118,3 +2118,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1B9750 still skip: six-way switch of 64-bit bitfield packers with sign-extended EAX/DX/stack inputs (per-case shld layouts).
 - Symbol repair (2026-12-13): the scratch addsym.py removed every row sharing a VA, which dropped still-used aliases (sub_0001F210, sub_000F5D40b/d, r2_eventAtr3EDC24, ...). Restored them and fixed the script to replace by name only; full xcompare --all: 6876 PASS, 0 FAIL.
 - 0x7D830 still skip: float formatter with x87 _ftol (0x1C7D38) x3.
+- NEW TRICK (0x1B9EC0): GS 64-bit register bitfields match when written through a volatile pointer to a uint64_t bitfield struct (each field: and/cdq/shld/or, reload). Retry the GS bitfield class: 0x1B9750, 0x1B9CF0, 0x1B9950, 0x72280, 0xAA0B0, 0x1B2B20, 0x1B2C80, 0x1B7FF0, 0x36D70, 0x1B7C30.
