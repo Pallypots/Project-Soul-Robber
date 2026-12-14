@@ -99,3 +99,4 @@ va,name,state,source,obj,waivers,notes
 0x001b7c30,r4b_BlendPass1B7C30,Structurally compared,src/game/r4b_19.c,build/obj_r4b/r4b_19.obj,,Blend pass packet header; ESI/EAX inputs as parameters; scale chosen inside the switch.
 0x001b7ff0,r4b_FillPass1B7FF0,Structurally compared,src/game/r4b_19.c,build/obj_r4b/r4b_19.obj,,Full-screen colour fill packet; 64-bit register data; volatile strip count keeps the loop rolled.
 0x001b7e90,r4b_ClearPass1B7E90,Structurally compared,src/game/r4b_19.c,build/obj_r4b/r4b_19.obj,,Frame clear packet; EAX frame written via the 0x1BB230 call; 64-bit A+D writes.
+0x001b8870,r4b_GifTag1Set1B8870,Structurally compared,src/game/r4b_20.c,build/obj_r4b/r4b_20.obj,,One-register GIF tag; volatile bitfield struct like r4_15.c.
