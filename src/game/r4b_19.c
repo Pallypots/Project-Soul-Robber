@@ -160,3 +160,47 @@ uint32_t *r4b_FillPass1B7FF0(uint32_t *p, uint8_t r, uint8_t g, uint8_t b, uint8
     q[0] = 0x60000000;
     return q;
 }
+
+/* 0x1B7E90: build a DMA packet at p that clears the current frame to black
+   with full alpha write (frame, alpha, test, colour registers and one sprite
+   with corners 0..0xFFFF). Returns the address of the closing RET tag. */
+uint32_t *r4b_ClearPass1B7E90(uint32_t *p)
+{
+    R4bFrame19 *fr = sub_001BB230();
+    uint32_t *hdr, *q;
+    uint32_t x;
+
+    p[0] = 0x10000000;
+    p[3] = 0x11000000;
+    p[1] = 0;
+    p[2] = 0;
+    hdr = p + 4;
+    hdr[6] = 0xE;
+    hdr[7] = 0;
+    hdr[4] = 0x8004;
+    hdr[5] = 0x10000000;
+    q = p + 12;
+    R4B_AD(q, sub_001BB240(fr->c, fr->a, fr->b) | ((uint64_t)(fr->c | 0x100) << 24), 0x4E);
+    R4B_AD(q, 0x4A, 0x42);
+    R4B_AD(q, 0x30000, 0x47);
+    R4B_AD(q, 0, 1);
+    q[2] = 5;
+    q[3] = 0;
+    q[0] = 0x8004;
+    q[1] = 0x10224000;
+    q += 4;
+    R4B_AD(q, 0, 0xFFFFFFFF);
+    R4B_AD(q, 0xFFFF00000000ull, 0xFFFFFFFF);
+    R4B_AD(q, 0xFFFF, 0xFFFFFFFF);
+    R4B_AD(q, 0xFFFF0000FFFFull, 0xFFFFFFFF);
+    x = (uint32_t)((uint8_t *)q - (uint8_t *)hdr) / 16 - 1;
+    hdr[1] = 0;
+    hdr[2] = 0;
+    hdr[3] = x | 0x50000000;
+    hdr[0] = x | 0x10000000;
+    q[1] = 0;
+    q[2] = 0;
+    q[3] = 0;
+    q[0] = 0x60000000;
+    return q;
+}
