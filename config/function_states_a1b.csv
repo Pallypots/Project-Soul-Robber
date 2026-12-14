@@ -49,3 +49,4 @@ va,name,state,source,obj,waivers,notes
 0x00026840,a1b_SetByte,Structurally compared,src/game/a1b_6.c,build/obj_a1b/a1b_6.obj,,
 0x0002c790,a1b_Clear3816D0,Structurally compared,src/game/a1b_6.c,build/obj_a1b/a1b_6.obj,,
 0x0002cc00,a1b_Call2CC00,Structurally compared,src/game/a1b_6.c,build/obj_a1b/a1b_6.obj,,
+0x00017e80,a1b_SeqTick17E80,Structurally compared,src/game/a1b_7.c,build/obj_a1b/a1b_7.obj,,Step timer (regarg q=ESI); (float)uint32 gives fild/2^32 fix-up; w == 0.0f lahf test; volatile flag copy keeps the two bit tests apart.
