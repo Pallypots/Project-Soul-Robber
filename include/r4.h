@@ -216,7 +216,7 @@ int r4_TexFindByName(uint16_t group, const char *name);    /* 0x001B9BF0 stack *
 
 /* ------------------------------------------------------------ small block heaps */
 typedef struct R4Blk {        /* 0x10-byte block record */
-    uint32_t      unk0;
+    struct R4Blk *prev;       /* +0x00 */
     struct R4Blk *next;       /* +0x04 */
     uint8_t       used;       /* +0x08 */
     uint8_t       unk9;
