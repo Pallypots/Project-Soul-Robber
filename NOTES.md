@@ -2145,3 +2145,8 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x9F0F0 PASS (m2_40): previously skipped for cross-case tails; a goto into a shared tail with the differing push argument and stored value as variables (k, x) matches, and putting the case that owns the tail last in the source reproduces the block order.
 - 0xF8270 still hard (4 more tries: switch, if-chain, goto with the tail in kind 3 or kind 4, optimize s): cl always lays the shared fbaf0 tail after the kind-4 block; orig after kind 3. Parked park/m3_52_F8270.c.
 - 0x107B70 skip: ebx-regarg camera-zone step; one case jumps straight onto another case's jbe after a different comiss (merged compare branches), plus mid-push shared tails.
+- 0x4FC40 PASS (m2_gs4): 1.7 KB /GS stream-table loader. Loop base registers biased to a field (+4 / +0x10): walk a volatile pointer typed at that field (view struct or int* to the field) so cl cannot re-pick the base.
+- 0x1A4650 skip (/GS render setup): callee 0x1A4190 takes eax + an xmm0 float register arg (same class as 0x1A5210).
+- 0x7C2B0 later: 3.4 KB pack loader, and esp,-8 aligned frame, rep stosd clears, inline strcpy/strcat, one /GS exit; no x87. Best next big target.
+- 0x253D0 later: x87 gauge timer; the uint->float jge fix-ups are now reproducible, but five near-identical cases cross-jump into each other's x87 tails (jmp 0x254f7/0x254fd/0x25856); try gotos with the quotient in a variable.
+- Batch summary (2026-12-14, part 2): PASS 0x147780, 0x55CB0, 0xC8990, 0x9F0F0, 0x4FC40 (about 9 KB). Parked 0xF8270 (tail block placement). Skipped 0x107B70, 0x143850, 0x1A4650. New tricks: goto into shared case tails, case order controls tail placement, SELC select form, volatile field-typed walk pointers for biased loop bases.
