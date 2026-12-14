@@ -2131,3 +2131,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - TRICK 2: for the jge form (not jns) convert from memory: (float) of a volatile uint32 local or a struct field (0x2A460 PASS).
 - 0x253D0 still skip: nested jump tables with shared cross-jumped tails (jmp into other cases).
 - 0x1B05E0 still skip: fcompi x87 compares in every key branch.
+- 0xCCDD0 PARKED (scratch park/m3_50_CCDD0.c): calls/data/imm all match incl. the x87 fcompi abs test; only block order differs (orig puts the shared stance-2 block after case 1's first half, cl puts it after case 2). Block order in source does not move it.
+- TRICK: float v = f(); if (v > 0.0f) ... gives fstp/fld 0/fld v/fcompi/fstp st(0) (seen in 0xCCDD0), so fcompi-on-return skips are worth retrying.

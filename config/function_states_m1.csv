@@ -1759,3 +1759,4 @@ va,name,state,source,obj,waivers,notes
 0x001023a0,m1_CamBlend1023A0,Structurally compared,src/game/m1_707.c,build/obj_m1/m1_707.obj,,"Camera blend between launch setups. Inputs mode=ECX, dur=XMM1 written as parameters; the -84 height read through a volatile so cl keeps both multiplies."
 0x001374e0,m1_SpawnPick1374E0,Structurally compared,src/game/m1_708.c,build/obj_m1/m1_708.obj,,"Respawn point pick. Inputs pos=ECX, o=EAX written as parameters; signed rand()%2 compiles identically; copy aliases b/c/d keep the four fixed-point copies apart; optimize(s) for imul 0x38."
 0x00038a10,m1_CmdPushFrame038A10,Structurally compared,src/game/m1_710.c,build/obj_m1/m1_710.obj,,Frame register command; volatile 0/1 flag keeps the 64-bit shld sequence; spin like m1_61.c.
+0x0001bad0,m1_MeshSegHit1BAD0,Structurally compared,src/game/m1_711.c,build/obj_m1/m1_711.obj,,Segment vs band mesh (sibling of 0x1B9E0); x87 fcompi on the distance return matches as a plain > test.
