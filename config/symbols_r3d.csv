@@ -35,3 +35,8 @@ r3d_objs3FE050,0x003FE050,data,4,3
 r3d_f3FE05C,0x003FE05C,data,,
 r3d_i3FE0B8,0x003FE0B8,data,,
 r3d_Blend156100,0x00156100,func,,
+r3d_StageRun1800F0,0x001800F0,func,,
+r3d_pose3FE0E4,0x003FE0E4,data,,
+m1_TurretTurn17F860,0x0017F860,func,,
+r3d_ResetStage17F7E0,0x0017F7E0,func,,
+m1_StagePiece17F2A0,0x0017F2A0,func,,
