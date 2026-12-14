@@ -71,3 +71,4 @@ va,name,state,source,obj,waivers,notes
 0x00032dd0,r1e_FadeSeqC32DD0,Structurally compared,src/game/r1e_14.c,build/obj_r1e/r1e_14.obj,,no args; sine result handled on x87 in the original
 0x00032f90,r1e_SeqFadeC,Structurally compared,src/game/r1e_15.c,build/obj_r1e/r1e_15.obj,,Sequence C fade step: start a 20-unit timer, then set both fade bytes to 0x80 - 128 x progress (x87 multiply + _ftol2 via a double cast) and both levels to a half-sine ease to -512; on expiry shift the queue and reset.
 0x000331d0,sub_000331D0,Structurally compared,src/game/r1e_16.c,build/obj_r1e/r1e_16.obj,,sequence tick; __nop() in case 0 keeps the 4-entry jump table (one extra nop)
+0x0002a460,r1e_QueueStepA2A460,Structurally compared,src/game/r1e_17.c,build/obj_r1e/r1e_17.obj,,Queue A with progress bar; (float) of a volatile uint32 stack slot gives fild [esp] + test/jge + 2^32 fix-up.

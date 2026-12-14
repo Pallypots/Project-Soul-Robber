@@ -2127,3 +2127,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1BBDE0 still skip: x87 fild + 2^32 fadd unsigned conversions in the unrolled sum.
 - 0x48B70 still skip: _ftol twice + x87 float return from 0x1A3F50.
 - 0x1B7580 skip: fcompi on x87 float return (0x1AD9D0) inside the loop.
+- TRICK: (float)uint32 gives the fild + fadd [2^32] fix-up (0x17E80 PASS), so fild-unsigned skips are doable.
