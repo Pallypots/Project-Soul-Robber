@@ -52,3 +52,4 @@ va,name,state,source,obj,waivers,notes
 0x000dfe60,af0_Release3EE6A8,Structurally compared,src/game/af0_3.c,build/obj_af0/af0_3.obj,,
 0x000dfe70,af0_GetVar3EE6A8,Structurally compared,src/game/af0_3.c,build/obj_af0/af0_3.obj,,
 0x000dfe80,af0_SetVar3EE6A8,Structurally compared,src/game/af0_3.c,build/obj_af0/af0_3.obj,,
+0x000e03e0,af0_ThreadsHoldE03E0,Structurally compared,src/game/af0_4.c,build/obj_af0/af0_4.obj,,"Pick a script thread id list by kind (per world pair / room 1 / per world / second pair table, last match wins) and set flag bit 0 of each listed thread; ids end at -1."
