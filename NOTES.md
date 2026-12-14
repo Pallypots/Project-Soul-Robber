@@ -2096,3 +2096,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1BB780 PASS (r4_31): 0x1BB660 takes no register args after all; inline rep stosd/stosb = __stosd + __stosb(p + (n>>2)*4).
 - 0x1AAD40 PASS (r4f_26): 'odd arg use' was just unused args 1/3; thiscall callees via __fastcall(this, unusedEdx, ...).
 - 0x1800F0 PASS (r3d_10): 'shrink-wrapped' skip was not a blocker for a non-/GS function. Retry the other shrink-wrap skips without x87 (0x19DFD0 is /GS; 0x1BA990 has 2 float insns).
+- 0x18C070 parked (park/m1_FallStep_18C070.c, all calls match): the shared mode-2 fallback has three predecessors and modern cl lays it out after the body; the original keeps it right after the flag test.
+- 0x166A00 parked (park/m1_SndCmdStart_166A00.c): twin of 0x112670; same two-predecessor null/load-fail exit placed last by cl.
+- 0x1720B0, 0x174D10: same pack-loader family as 0x112670/0x166A00 (two-predecessor exit), skip until a layout fix exists.
