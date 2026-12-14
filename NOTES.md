@@ -2106,3 +2106,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x41730 skip: two x87 _ftol conversions (0x1C7D38) in a 4 KB menu draw.
 - Block-layout blocker tests on 0x18C070: duplicating the fallback call per predecessor (cl tail-merges and still places it last), optimize("s"/"g" off/"t" off): none move the block. Call order cannot be waived (xcompare waivers cover data/imm/jcc only).
 - 0x14A360 parked (park/m1_AiPhase_14A360.c): only calls differ: the top 147270(0..2)->147580(0xC) block lands last (3 predecessors; goto, if/else, prototype and alias variants tried), and the original cross-jumps the two code-5 exits from the 0x5BE30 call on.
+- Skips: 0xB4790 and 0x11C030 are fragments (pop registers never pushed / jump into 0x11BE50); 0x81100 reads XMM3/XMM4 that it never loads (caller-held maxima).
