@@ -67,3 +67,4 @@ va,name,state,source,obj,waivers,notes
 0x00182850,b7c_BossPlace182850,Structurally compared,src/game/b7c_5.c,build/obj_b7c/b7c_5.obj,,
 0x00182950,b7c_ResetParts182950,Structurally compared,src/game/b7c_5.c,build/obj_b7c/b7c_5.obj,,
 0x00182e40,b7c_ResetCount182E40,Structurally compared,src/game/b7c_5.c,build/obj_b7c/b7c_5.obj,,
+0x001726c0,b7c_AimAngles1726C0,Structurally compared,src/game/b7c_6.c,build/obj_b7c/b7c_6.obj,,Aim yaw/pitch toward player or camera (regarg s=ESI); x87 fcompi tests on distance and dot returns match as plain compares.

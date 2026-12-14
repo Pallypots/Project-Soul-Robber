@@ -2133,3 +2133,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1B05E0 still skip: fcompi x87 compares in every key branch.
 - 0xCCDD0 PARKED (scratch park/m3_50_CCDD0.c): calls/data/imm all match incl. the x87 fcompi abs test; only block order differs (orig puts the shared stance-2 block after case 1's first half, cl puts it after case 2). Block order in source does not move it.
 - TRICK: float v = f(); if (v > 0.0f) ... gives fstp/fld 0/fld v/fcompi/fstp st(0) (seen in 0xCCDD0), so fcompi-on-return skips are worth retrying.
+- 0x18C2D0 PARKED (scratch park/m1_712_18C2D0.c): data/imm/jcc match incl. fcompi distance test; cl sinks the shared state-2 call to the end, the original puts it right after the first flag test (tried if/else, goto, loop-break).
+- 0x1A3C0 still skip: tilt-to-camera with discarded x87 trig results (fstp st(0)), fst into locals and arg-slot reuse; long.
