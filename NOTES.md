@@ -2121,3 +2121,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - NEW TRICK (0x1B9EC0): GS 64-bit register bitfields match when written through a volatile pointer to a uint64_t bitfield struct (each field: and/cdq/shld/or, reload). Retry the GS bitfield class: 0x1B9750, 0x1B9CF0, 0x1B9950, 0x72280, 0xAA0B0, 0x1B2B20, 0x1B2C80, 0x1B7FF0, 0x36D70, 0x1B7C30.
 - 0x1B9950 skip: reads MIPTBP field at bit 40 through the _aullshr helper call (0x1C8840); modern cl inlines that shift. Also 64-bit loop compares.
 - 0x36D70 skip: _ftol x4 (0x1C7D38) for the colour bytes.
+- 0x1B2DA0 still hard: inner 0x1B2C80 loop is unswitched on the texture flag (two identical loops), plus /7 magic divisions; 0x1B2C80 itself now matched.
+- 0x1BAD0 skip: x87 fcompi + fstp st(0) on the 0x82D70 float result.
