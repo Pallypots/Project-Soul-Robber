@@ -97,3 +97,4 @@ va,name,state,source,obj,waivers,notes
 0x001b9750,r4b_MipTbpSet1B9750,Structurally compared,src/game/r4b_18.c,build/obj_r4b/r4b_18.obj,,MIPTBP1/2 level set; register inputs as parameters; volatile 64-bit bitfields.
 0x001b9cf0,r4b_TexAlloc1B9CF0,Structurally compared,src/game/r4b_17.c,build/obj_r4b/r4b_17.obj,,Texture GS memory allocation per mip level + palette; EAX/ESI inputs as parameters; volatile TEX0 bitfields; guarded do-while for the levels<=0 test.
 0x001b7c30,r4b_BlendPass1B7C30,Structurally compared,src/game/r4b_19.c,build/obj_r4b/r4b_19.obj,,Blend pass packet header; ESI/EAX inputs as parameters; scale chosen inside the switch.
+0x001b7ff0,r4b_FillPass1B7FF0,Structurally compared,src/game/r4b_19.c,build/obj_r4b/r4b_19.obj,,Full-screen colour fill packet; 64-bit register data; volatile strip count keeps the loop rolled.

@@ -84,3 +84,79 @@ uint32_t *r4b_BlendPass1B7C30(uint8_t alpha, int mode, uint32_t *p, uint32_t nex
     p[40] = 0x50000000;
     return p + 44;
 }
+
+typedef struct R4bFrame19 { uint8_t unk00[0x18]; uint32_t a, b, c; } R4bFrame19;   /* +0x18 */
+R4bFrame19 *sub_001BB230(void);
+uint32_t    sub_001BB240(uint32_t c, uint32_t a, uint32_t b);
+
+/* One A+D register write: 64-bit data then the register number. */
+#define R4B_AD(q, data, reg) (*(uint64_t *)(q) = (data), (q)[2] = (reg), (q)[3] = 0, (q) += 4)
+
+/* 0x1B7FF0: build a DMA packet at p that fills the current render target
+   with colour (r, g, b, a): frame/alpha/test/colour/texture registers, 16
+   vertical strip sprites 0x400 apart, then the frame and blend state
+   restored. Returns the address of the closing RET tag. */
+uint32_t *r4b_FillPass1B7FF0(uint32_t *p, uint8_t r, uint8_t g, uint8_t b, uint8_t a)
+{
+    R4bFrame19 *fr = sub_001BB230();
+    R4bTex19 *t;
+    uint32_t *hdr, *q;
+    uint32_t x;
+    int i;
+    int volatile strips = 8;   /* keeps the strip loop rolled */
+
+    p[0] = 0x10000000;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0x11000000;
+    hdr = p + 4;
+    q = p + 8;
+    t = sub_001B9650(-1);
+    q[2] = 0xE;
+    q[3] = 0;
+    q[0] = 0x8005;
+    q[1] = 0x10000000;
+    q += 4;
+    R4B_AD(q, sub_001BB240(fr->c, fr->a, fr->b) | ((uint64_t)(fr->c | 0x100) << 24), 0x4E);
+    R4B_AD(q, 0x54, 0x42);
+    R4B_AD(q, 0x30000, 0x47);
+    R4B_AD(q, (((((int64_t)(int)a << 8) | (int64_t)(int)b) << 8 | (int64_t)(int)g) << 8) | (int64_t)(int)r, 1);
+    R4B_AD(q, (uint64_t)(((uint32_t)t->q28 & 0x3FE0) | 0x1000000) >> 5, 0x4C);
+    q[2] = 5;
+    q[3] = 0;
+    q[0] = 0x8010;
+    q[1] = 0x10234000;
+    q += 4;
+    x = 0x6FFF;
+    for (i = strips; i != 0; i--) {
+        q[0] = x;
+        q[3] = 0;
+        q[2] = 0xFFFFFFFF;
+        q[1] = 0x71FF;
+        q += 4;
+        x += 0x400;
+        q[3] = 0;
+        q[2] = 0xFFFFFFFF;
+        q[1] = 0x8DFF;
+        q[0] = x;
+        q += 4;
+    }
+    q[2] = 0xE;
+    q[3] = 0;
+    q[0] = 0x8003;
+    q[1] = 0x10000000;
+    q += 4;
+    R4B_AD(q, sub_001BB240(fr->c, fr->a, fr->b) | ((uint64_t)fr->c << 24), 0x4E);
+    R4B_AD(q, 0x44, 0x42);
+    R4B_AD(q, 0x50000, 0x47);
+    x = (uint32_t)((uint8_t *)q - (uint8_t *)hdr) / 16 - 1;
+    hdr[1] = 0;
+    hdr[2] = 0;
+    hdr[0] = x | 0x10000000;
+    hdr[3] = x | 0x50000000;
+    q[1] = 0;
+    q[2] = 0;
+    q[3] = 0;
+    q[0] = 0x60000000;
+    return q;
+}
