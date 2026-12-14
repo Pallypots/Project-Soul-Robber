@@ -2093,3 +2093,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0xE03E0 PASS (af0_4). The REG flag was a false positive (eax zeroed before use); worth re-checking other 'skip' entries with no stated reason.
 - 0x1B1730 PASS (r4_14): regarg packet builder; volatile walk pointer for 16-byte bumps, volatile depth read keeps the signed range test (as r4_SpriteQuad1B1AF0).
 - 0x1BB2E0 PASS (r4_30): R4Blk +0 renamed prev (r4.h recheck 0 non-PASS). Unsigned-folded compare of zero-extended uint16 sums fixed by reading one side through a volatile int32.
+- 0x1BB780 PASS (r4_31): 0x1BB660 takes no register args after all; inline rep stosd/stosb = __stosd + __stosb(p + (n>>2)*4).
