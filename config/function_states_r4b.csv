@@ -94,3 +94,4 @@ va,name,state,source,obj,waivers,notes
 0x001bc6c0,sub_001BC6C0,Structurally compared,src/game/r4b_16.c,build/obj_r4b/r4b_16.obj,,Cache write-back/invalidate (wbinvd) via the __wbinvd intrinsic.
 0x001a7c10,r4b_MovieOpen1A7C10,Structurally compared,src/game/r4b_gs2.c,build/obj_r4b/r4b_gs2.obj,,"/GS: open movie id from d:\Movie: sound tracks 0..3 mixed to bins {0,1},{2},{3},{4,5}, read summary, allocate surfaces, mark playing; movie 0x16 adds open flag 0x200000. 1 when the open fails (volatile return keeps its cookie exit), else 0. Build with clto_gs.bat."
 0x001b9ec0,r4b_TexSetLevels1B9EC0,Structurally compared,src/game/r4b_17.c,build/obj_r4b/r4b_17.obj,,Mip level layout into TEX0; ESI entry written as a parameter; volatile 64-bit bitfield struct gives the per-field and/or/shld stores.
+0x001b9750,r4b_MipTbpSet1B9750,Structurally compared,src/game/r4b_18.c,build/obj_r4b/r4b_18.obj,,MIPTBP1/2 level set; register inputs as parameters; volatile 64-bit bitfields.
