@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="908" height="580" viewBox="0 0 908 580" font-family="Segoe UI,Helvetica,Arial,sans-serif">
 <rect width="908" height="580" rx="8" fill="#0d1117" stroke="#30363d"/>
-<text x="24" y="42" font-size="24" font-weight="700" fill="#e6edf3">Decompiled: 72.40% of the game&#8217;s code</text>
-<text x="24" y="66" font-size="13" fill="#8b949e">1,195,321 of 1,651,098 game code bytes. Each square is 2,048 bytes of the executable&#8217;s code, in address order. Lit: source recovered. Grey: not yet.</text>
+<text x="24" y="42" font-size="24" font-weight="700" fill="#e6edf3">Decompiled: 72.70% of the game&#8217;s code</text>
+<text x="24" y="66" font-size="13" fill="#8b949e">1,200,428 of 1,651,098 game code bytes. Each square is 2,048 bytes of the executable&#8217;s code, in address order. Lit: source recovered. Grey: not yet.</text>
 <rect x="24" y="96" width="14" height="14" rx="3" fill="#30363d"/>
 <rect x="24" y="96" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="1.00"><title>0x00012000: 1978 of 1978 bytes Structurally compared</title></rect>
 <rect x="42" y="96" width="14" height="14" rx="3" fill="#30363d"/>
@@ -140,7 +140,7 @@
 <rect x="456" y="114" width="14" height="14" rx="3" fill="#30363d"/>
 <rect x="456" y="114" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.85"><title>0x00036000: 1463 of 1908 bytes Structurally compared</title></rect>
 <rect x="474" y="114" width="14" height="14" rx="3" fill="#30363d"/>
-<rect x="474" y="114" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.80"><title>0x00036800: 1301 of 1890 bytes Structurally compared</title></rect>
+<rect x="474" y="114" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.85"><title>0x00036800: 1441 of 1890 bytes Structurally compared</title></rect>
 <rect x="492" y="114" width="14" height="14" rx="3" fill="#30363d"/>
 <rect x="492" y="114" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="1.00"><title>0x00037000: 1891 of 1891 bytes Structurally compared</title></rect>
 <rect x="510" y="114" width="14" height="14" rx="3" fill="#30363d"/>
@@ -744,7 +744,7 @@
 <rect x="222" y="240" width="14" height="14" rx="3" fill="#30363d"/>
 <rect x="222" y="240" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.40"><title>0x000d8800: 134 of 1933 bytes Structurally compared</title></rect>
 <rect x="240" y="240" width="14" height="14" rx="3" fill="#30363d"/>
-<rect x="240" y="240" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.49"><title>0x000d9000: 428 of 2003 bytes Structurally compared</title></rect>
+<rect x="240" y="240" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="1.00"><title>0x000d9000: 2003 of 2003 bytes Structurally compared</title></rect>
 <rect x="258" y="240" width="14" height="14" rx="3" fill="#30363d"/>
 <rect x="258" y="240" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.99"><title>0x000d9800: 1805 of 1837 bytes Structurally compared</title></rect>
 <rect x="276" y="240" width="14" height="14" rx="3" fill="#30363d"/>
@@ -1548,13 +1548,13 @@
 <rect x="600" y="384" width="14" height="14" rx="3" fill="#30363d"/>
 <rect x="600" y="384" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.70"><title>0x001a3000: 1060 of 1995 bytes Structurally compared</title></rect>
 <rect x="618" y="384" width="14" height="14" rx="3" fill="#30363d"/>
-<rect x="618" y="384" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.72"><title>0x001a3800: 1027 of 1828 bytes Structurally compared</title></rect>
+<rect x="618" y="384" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.74"><title>0x001a3800: 1107 of 1828 bytes Structurally compared</title></rect>
 <rect x="636" y="384" width="14" height="14" rx="3" fill="#30363d"/>
-<rect x="636" y="384" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.39"><title>0x001a4000: 132 of 2025 bytes Structurally compared</title></rect>
+<rect x="636" y="384" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.86"><title>0x001a4000: 1593 of 2025 bytes Structurally compared</title></rect>
 <rect x="654" y="384" width="14" height="14" rx="3" fill="#30363d"/>
 <rect x="654" y="384" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.56"><title>0x001a4800: 648 of 2040 bytes Structurally compared</title></rect>
 <rect x="672" y="384" width="14" height="14" rx="3" fill="#30363d"/>
-<rect x="672" y="384" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.70"><title>0x001a5000: 1056 of 1943 bytes Structurally compared</title></rect>
+<rect x="672" y="384" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.78"><title>0x001a5000: 1271 of 1943 bytes Structurally compared</title></rect>
 <rect x="690" y="384" width="14" height="14" rx="3" fill="#30363d"/>
 <rect x="690" y="384" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.81"><title>0x001a5800: 1422 of 1988 bytes Structurally compared</title></rect>
 <rect x="708" y="384" width="14" height="14" rx="3" fill="#30363d"/>
@@ -1638,7 +1638,7 @@
 <rect x="564" y="402" width="14" height="14" rx="3" fill="#30363d"/>
 <rect x="564" y="402" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.60"><title>0x001ba000: 754 of 1978 bytes Structurally compared</title></rect>
 <rect x="582" y="402" width="14" height="14" rx="3" fill="#30363d"/>
-<rect x="582" y="402" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.47"><title>0x001ba800: 374 of 2010 bytes Structurally compared</title></rect>
+<rect x="582" y="402" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="1.00"><title>0x001ba800: 2010 of 2010 bytes Structurally compared</title></rect>
 <rect x="600" y="402" width="14" height="14" rx="3" fill="#30363d"/>
 <rect x="600" y="402" width="14" height="14" rx="3" fill="#bf8700" fill-opacity="0.96"><title>0x001bb000: 1718 of 1818 bytes Structurally compared</title></rect>
 <rect x="618" y="402" width="14" height="14" rx="3" fill="#30363d"/>
