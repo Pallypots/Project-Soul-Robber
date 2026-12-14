@@ -56,3 +56,4 @@ va,name,state,source,obj,waivers,notes
 0x0019ffd0,a19_Get403940,Structurally compared,src/game/a19_4.c,build/obj_a19/a19_4.obj,,
 0x00198070,a19_Run196D30_197CE0,Structurally compared,src/game/a19_4.c,build/obj_a19/a19_4.obj,,
 0x0019ae90,a19_Run199B50_19A6F0_19AE00,Structurally compared,src/game/a19_4.c,build/obj_a19/a19_4.obj,,
+0x0019c800,a19_FixedPacket19C800,Structurally compared,src/game/a19_5.c,build/obj_a19/a19_5.obj,,Fixed DMA packet; EAX input written as a parameter.
