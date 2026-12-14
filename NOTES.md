@@ -2135,3 +2135,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - TRICK: float v = f(); if (v > 0.0f) ... gives fstp/fld 0/fld v/fcompi/fstp st(0) (seen in 0xCCDD0), so fcompi-on-return skips are worth retrying.
 - 0x18C2D0 PARKED (scratch park/m1_712_18C2D0.c): data/imm/jcc match incl. fcompi distance test; cl sinks the shared state-2 call to the end, the original puts it right after the first flag test (tried if/else, goto, loop-break).
 - 0x1A3C0 still skip: tilt-to-camera with discarded x87 trig results (fstp st(0)), fst into locals and arg-slot reuse; long.
+- 0x11BA10 PARKED (scratch park/m1_712_11BA10.c): data/imm match (fabs fcompi, signed %4); cl tail-duplicates the shared 0x113040 follow-up call into each step-1 branch (volatile m and *(volatile int*)&m do not stop it; optimize(s) drops the jump table).
