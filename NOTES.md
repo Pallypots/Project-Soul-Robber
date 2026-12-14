@@ -2124,3 +2124,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1B2DA0 still hard: inner 0x1B2C80 loop is unswitched on the texture flag (two identical loops), plus /7 magic divisions; 0x1B2C80 itself now matched.
 - 0x1BAD0 skip: x87 fcompi + fstp st(0) on the 0x82D70 float result.
 - Batch summary (2026-12-14): +16 matched (0x26CF0, 0x396E0, 0x38A10, 0x1B9EC0, 0x1B9750, 0x1B9CF0, 0x1B2B20, 0x1B2C80, 0x1B7C30, 0x1B7FF0, 0x1B7E90, 0x19C800, 0x1B8870, 0x3A2A0, 0x1B5C70, plus 0x1374E0 earlier). Tricks: volatile 64-bit bitfield structs for GS registers; volatile divisor for div/idiv; noreturn stop call; volatile loop count keeps loops rolled; setting a value inside switch cases avoids an extra cmp. Next: 0x39B50 (filter channel init, 1161 bytes, looks feasible now).
+- 0x1BBDE0 still skip: x87 fild + 2^32 fadd unsigned conversions in the unrolled sum.
+- 0x48B70 still skip: _ftol twice + x87 float return from 0x1A3F50.
+- 0x1B7580 skip: fcompi on x87 float return (0x1AD9D0) inside the loop.
