@@ -1754,3 +1754,4 @@ va,name,state,source,obj,waivers,notes
 0x001a3fb0,m1_QuadCorners1A3FB0,Structurally compared,src/game/src/game/m1_706.c,build/obj_m1/src/game/m1_706.obj,,"Quad corner positions (stride 0x30). Quad in EAX, y/x in XMM1/XMM3 written as parameters."
 0x001a40a0,m1_QuadCorners1A40A0,Structurally compared,src/game/src/game/m1_706.c,build/obj_m1/src/game/m1_706.obj,,"Quad corner positions starting at +0x20. Quad in EAX, y/x in XMM1/XMM3 written as parameters."
 0x001a5210,m1_FadeQuadMake1A5210,Structurally compared,src/game/src/game/m1_706.c,build/obj_m1/src/game/m1_706.obj,,"Rebuild the full-screen fade quad (640x480, white). Helpers marked noinline so the two calls stay (precedent a3c_PktEmit)."
+0x001a4220,m1_OverlayMake1A4220,Structurally compared,src/game/src/game/m1_706.c,build/obj_m1/src/game/m1_706.obj,,"Recreate overlay set n (two 128x128 textures, quads 8/C/10 and eight quads at 14). Quad helpers take EAX/XMM args, written as parameters."

@@ -1,4 +1,4 @@
-/* Area m1, file 706: screen quad corner setters and the fade quad (0x001A3FB0, 0x001A40A0, 0x001A5210). Names inferred. */
+/* Area m1, file 706: screen quad corner setters and the fade quad (0x001A3FB0, 0x001A40A0, 0x001A5210, 0x001A4220). Names inferred. */
 #include <stdint.h>
 
 typedef struct M1Vec706 { float x, y, z, w; } M1Vec706;
@@ -65,4 +65,110 @@ void m1_FadeQuadMake1A5210(void)
     M1_FILL706(q + 0x70, 1.0f);
     M1_FILL706(q + 0x40, 1.0f);
     M1_FILL706(q + 0x10, 1.0f);
+}
+
+#ifndef OOG_STDCALL
+#define OOG_STDCALL __stdcall
+#endif
+typedef struct M1Overlay706 {
+    void    *tex[2];      /* +0x00 render targets */
+    uint8_t *quad8;       /* +0x08 */
+    uint8_t *quadC;       /* +0x0C */
+    uint8_t *quad10;      /* +0x10 */
+    uint8_t *quads14;     /* +0x14 eight quads */
+    int32_t  frame18;     /* +0x18 current texture (r4g_14) */
+} M1Overlay706;
+extern M1Overlay706 r4g_overlays40AE1C[];
+int   OOG_STDCALL sub_001D5F50(void *p);                                                   /* D3D Release */
+void *OOG_STDCALL sub_001D60F0(int w, int h, int levels, int usage, int fmt, int pool, int c);  /* CreateTexture */
+
+#define M1_COL706(p, a, b) do {                 \
+        M1Vec706 t_;                            \
+        t_.x = (a); t_.y = (a);                 \
+        t_.z = (a); t_.w = (b);                 \
+        *(M1Vec706 *)(p) = t_;                  \
+    } while (0)
+
+/* 0x1A4220: (re)create overlay set n: two 128x128 textures (returns -1 when
+   one cannot be made), then fresh quads: C = 128x128 texture drawn over the
+   640x480 screen, 8 = 128x128 at 1/4 alpha, 10 = full screen at alpha 2,
+   and eight 128x128 white quads in 14 (the first set twice). Returns 0. */
+int m1_OverlayMake1A4220(int n)
+{
+    M1Overlay706 *o = &r4g_overlays40AE1C[n];
+    M1Vec706 white;
+    uint8_t *q;
+    int i;
+
+    for (i = 0; i < 2; i++) {
+        if (o->tex[i]) {
+            sub_001D5F50(o->tex[i]);
+            o->tex[i] = 0;
+        }
+        o->tex[i] = sub_001D60F0(0x80, 0x80, 1, 1, 1, 6, 3);
+        if (o->tex[i] == 0)
+            return -1;
+    }
+    o->frame18 = 0;
+    if (o->quad8) {
+        sub_001AA1D0(o->quad8);
+        o->quad8 = 0;
+    }
+    if (o->quadC) {
+        sub_001AA1D0(o->quadC);
+        o->quadC = 0;
+    }
+    if (o->quad10) {
+        sub_001AA1D0(o->quad10);
+        o->quad10 = 0;
+    }
+    if (o->quads14) {
+        sub_001AA1D0(o->quads14);
+        o->quads14 = 0;
+    }
+    o->quad8 = (uint8_t *)sub_001A8630(0xC0);
+    o->quadC = (uint8_t *)sub_001A8630(0xC0);
+    o->quad10 = (uint8_t *)sub_001A8630(0xC0);
+    o->quads14 = (uint8_t *)sub_001A8630(0x600);
+
+    m1_QuadCorners1A3FB0(o->quadC, 0.0f, 0.0f, 128.0f, 128.0f);
+    m1_QuadCorners1A40A0(o->quadC, 0.0f, 0.0f, 640.0f, 480.0f);
+    M1_FILL706(o->quadC + 0xA0, 1.0f);
+    M1_FILL706(o->quadC + 0x70, 1.0f);
+    M1_FILL706(o->quadC + 0x40, 1.0f);
+    M1_FILL706(o->quadC + 0x10, 1.0f);
+
+    m1_QuadCorners1A3FB0(o->quad8, 0.0f, 0.0f, 128.0f, 128.0f);
+    m1_QuadCorners1A40A0(o->quad8, 0.0f, 0.0f, 1.0f, 1.0f);
+    M1_COL706(o->quad8 + 0xA0, 1.0f, 0.25f);
+    M1_COL706(o->quad8 + 0x70, 1.0f, 0.25f);
+    M1_COL706(o->quad8 + 0x40, 1.0f, 0.25f);
+    M1_COL706(o->quad8 + 0x10, 1.0f, 0.25f);
+
+    m1_QuadCorners1A3FB0(o->quad10, 0.0f, 0.0f, 640.0f, 480.0f);
+    m1_QuadCorners1A40A0(o->quad10, 0.0f, 0.0f, 1.0f, 1.0f);
+    M1_COL706(o->quad10 + 0xA0, 1.0f, 2.0f);
+    M1_COL706(o->quad10 + 0x70, 1.0f, 2.0f);
+    M1_COL706(o->quad10 + 0x40, 1.0f, 2.0f);
+    M1_COL706(o->quad10 + 0x10, 1.0f, 2.0f);
+
+    white.x = 1.0f; white.y = 1.0f; white.z = 1.0f; white.w = 1.0f;
+    q = o->quads14;
+    for (i = 8; i != 0; i--) {
+        m1_QuadCorners1A3FB0(q, 0.0f, 0.0f, 128.0f, 128.0f);
+        m1_QuadCorners1A40A0(q, 0.0f, 0.0f, 1.0f, 1.0f);
+        *(M1Vec706 *)(q + 0xA0) = white;
+        *(M1Vec706 *)(q + 0x70) = white;
+        *(M1Vec706 *)(q + 0x40) = white;
+        *(M1Vec706 *)(q + 0x10) = white;
+        q += 0xC0;
+    }
+    m1_QuadCorners1A3FB0(o->quads14, 0.0f, 0.0f, 128.0f, 128.0f);
+    m1_QuadCorners1A40A0(o->quads14, 0.0f, 0.0f, 1.0f, 1.0f);
+    q = o->quads14;
+    M1_FILL706(q + 0xA0, 1.0f);
+    M1_FILL706(q + 0x70, 1.0f);
+    M1_FILL706(q + 0x40, 1.0f);
+    M1_FILL706(q + 0x10, 1.0f);
+    return 0;
 }
