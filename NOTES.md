@@ -2101,3 +2101,8 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1720B0, 0x174D10: same pack-loader family as 0x112670/0x166A00 (two-predecessor exit), skip until a layout fix exists.
 - 0x8CA80 skip: list merge with cross-jumped shared blocks and an EDX/ESI callee (same class as 0x8C4D0).
 - Batch summary (2026-12-13, part 2): PASS 0xE03E0, 0x1B1730, 0x1BB2E0, 0x1BB780, 0x1AAD40, 0x1800F0. Key finding: xcompare ignores how arguments travel and which registers are saved, so 'register args' and 'shrink-wrapped' skips are retryable; write regarg functions as ordinary parameters. Real remaining blocker: modern cl lays out any exit/fallback block with 2+ predecessors after the body (0x112670, 0x166A00, 0x8F260, 0x18C070, 0x1720B0, 0x174D10). 89 register-input candidates have no x87/shld/lahf (list: scratchpad regclean.txt).
+- 0x1977A0 skip: besides ECX input it uses the old signed %8 idiom (and 0x80000007) three times.
+- 0x2C920 skip: /GS digit drawer with a width loop unrolled x4 and several constant divides.
+- 0x41730 skip: two x87 _ftol conversions (0x1C7D38) in a 4 KB menu draw.
+- Block-layout blocker tests on 0x18C070: duplicating the fallback call per predecessor (cl tail-merges and still places it last), optimize("s"/"g" off/"t" off): none move the block. Call order cannot be waived (xcompare waivers cover data/imm/jcc only).
+- 0x14A360 parked (park/m1_AiPhase_14A360.c): only calls differ: the top 147270(0..2)->147580(0xC) block lands last (3 predecessors; goto, if/else, prototype and alias variants tried), and the original cross-jumps the two code-5 exits from the 0x5BE30 call on.
