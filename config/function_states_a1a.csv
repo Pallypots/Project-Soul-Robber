@@ -61,3 +61,4 @@ va,name,state,source,obj,waivers,notes
 0x001a8650,a1a_Init_1A8650,Structurally compared,src/game/a1a_4.c,build/obj_a1a/a1a_4.obj,,
 0x001a64f0,a1a_ReleaseRes1A64F0,Structurally compared,src/game/a1a_5.c,build/obj_a1a/a1a_5.obj,,release device resource under the render lock; alias import RtlLeaveCriticalSectionB keeps two leave calls
 0x001a1d50,a1a_SelectChannel1A1D50,Structurally compared,src/game/a1a_6.c,build/obj_a1a/a1a_6.obj,,output channel select; volatile i keeps both compares
+0x001a2020,a1a_PoolCopy1A2020,Structurally compared,src/game/a1a_7.c,build/obj_a1a/a1a_7.obj,,pool record copy; data alias at the rounded operand 0x406D0F (pool base Hypothesis); __movsd/__movsb with a volatile size and the byte copy continuing from the dword end reproduce the inline memcpy

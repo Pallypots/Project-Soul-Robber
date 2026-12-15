@@ -66,3 +66,4 @@ va,name,state,source,obj,waivers,notes
 0x000ec030,aec_EC030,Structurally compared,src/game/aec_2.c,build/obj_aec/aec_2.obj,,
 0x000ec1c0,aec_EC1C0,Structurally compared,src/game/aec_2.c,build/obj_aec/aec_2.obj,,
 0x000ec040,aec_EC040,Structurally compared,src/game/aec_2.c,build/obj_aec/aec_2.obj,,
+0x000ee1b0,aec_CTypeReady0EE1B0,Structurally compared,src/game/aec_3.c,build/obj_aec/aec_3.obj,,character type ready check; first row kind 2 written as a literal (the original compiler folded it from .rdata); volatile start pointer keeps the [p+0x2C] walk
