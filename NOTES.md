@@ -2180,3 +2180,9 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x126090 parked ($S/park/m1_719_126090.c): calls and data match but cl places the move-0x11 block (two predecessors) after the distance test (3 forms: ||, inverted, goto into block).
 - 0x1A2020 a1a_PoolCopy1A2020 PASS (a1a_7, was skip 'aligned symbol address math'): data alias at 0x406D0F masked with & 0xFFFFE000 at run time gives the same mov/and; inline memcpy = volatile size + __movsd(w) + __movsb from dst+w*4 (using & ~3 adds an imm).
 - 0xEE1B0 aec_CTypeReady0EE1B0 PASS (aec_3, was hard 'cannot fold first table kind 2'): write the folded first value as a literal (k = 2) and walk with k = t[1].kind; t++; a volatile copy of the table start stops cl folding the +0x2C into the base address.
+- 0x16AA00 b16_Lunge16AA00 PASS (b16_6, first try): straightforward 3-step switch; regarg ECX callee written as a parameter.
+- 0x93150 m1_LiftStep93150 PASS (m1_719, first try): x87 parts come from double-literal arithmetic ((float)(y - 6.0 / (fps + fps))); SSE parts from float literals.
+- 0xAF380 m1_LampScriptAF380 PASS (m1_720): 269-insn script step; volatile loop test and counter; angle wrap loops as do/while inside if.
+- 0x1331A0 m1_Burrow1331A0 PASS (m1_721): 22-state switch; one shared 0x131310 call via k + goto, and aliases on the second path's calls so cl does not merge their heads.
+- 0x126EF0 skip: opens with the same 0x11ede0/0x11 hand-over block as parked 0x126090 (layout blocker).
+- 0x18F150 skip: helpers 0x18E540/0x18E390 take floats in XMM2 (would need fconst/imm waivers on every call).
