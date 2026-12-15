@@ -2205,3 +2205,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1724E0 m1_CarryStep1724E0 PASS* (m1_730, was hard): volatile row pointer keeps the dead lea; SSE intrinsics as 0x172650; same indexed-table fconst waiver as 0x172650.
 - 0x1A3D60 m1_FileOpen1A3D60 PASS (m1_731, was hard): __fastcall+unused EDX for thiscall; volatile q splits >>11/<<11; volatile access word stops cl shifting bit 1 into 0x80000000.
 - 0x141820 m1_Lunge141820 PASS (m1_732, was hard): volatile f (flags) and volatile vk (0x3E/0x60 pick).
+- 0x494D0 m1_SoundAt0494D0 PASS (m1_733, was hard): (int)(double) __ftol; while (pan > 0x167) / while (pan < 0) give the original closed-form wraps.
+- 0x38380 m1_DrawGlyph038380 PASS (m1_734, was hard): double expression = x87 centring + __ftol; cvtt intrinsics for SSE truncations; (int) casts on the colour fields avoid unsigned fixups; volatile code for the signed compare.
+- 0x380A0 m1_DrawGlyphC0380A0 PASS (m1_734, was hard): unsigned->double fix-up written as an explicit if (v < 0) d += 2^32f on a volatile int (gives test/jge like the original, cl's own uses jns); volatile byte pointer for byte reads. Retry 0x1BBDE0 with this.
