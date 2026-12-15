@@ -49,3 +49,4 @@ va,name,state,source,obj,waivers,notes
 0x00145620,b13_SetPos145620,Structurally compared,src/game/b13_3.c,build/obj_b13/b13_3.obj,,
 0x00145800,b13_RandRange,Structurally compared,src/game/b13_3.c,build/obj_b13/b13_3.obj,,
 0x00145f40,b13_Lookup145F40,Structurally compared,src/game/b13_3.c,build/obj_b13/b13_3.obj,,
+0x00135550,b13_TauntVoice135550,Structurally compared,src/game/b13_4.c,build/obj_b13/b13_4.obj,,enemy taunt voice picker; volatile flags copy stops cl merging each pair of flag tests; volatile 0/1 bit keeps the neg/sbb voice selects; (int16_t)f < 0 for flag 0x8000

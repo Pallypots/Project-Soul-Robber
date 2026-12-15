@@ -69,3 +69,4 @@ va,name,state,source,obj,waivers,notes
 0x0004f7b0,a4c_LoaderOpD,Structurally compared,src/game/a4c_2.c,build/obj_a4c/a4c_2.obj,,
 0x0004f7d0,a4c_LoaderOpE,Structurally compared,src/game/a4c_2.c,build/obj_a4c/a4c_2.obj,,
 0x0004f7f0,a4c_LoaderOpF,Structurally compared,src/game/a4c_2.c,build/obj_a4c/a4c_2.obj,,
+0x00049a40,a4c_ChapUnlock49A40,Structurally compared,src/game/a4c_30.c,build/obj_a4c/a4c_30.obj,,debug chapter unlock bit; walking pointer at +4 via data alias 0x2C7E44; volatile copy loaded separately for /32 and %32 keeps both signed shift idioms (a single load gives idiv+bts)
