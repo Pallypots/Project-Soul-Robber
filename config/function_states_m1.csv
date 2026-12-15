@@ -1776,3 +1776,7 @@ va,name,state,source,obj,waivers,notes
 0x00036d70,m1_FadePacket036D70,Structurally compared,src/game/m1_726.c,build/obj_m1/m1_726.obj,,full-screen fade GS packet; volatile write pointer keeps the 16-byte steps; (int)(double) keeps the x87 __ftol calls
 0x00072280,m1_TriPacket072280,Structurally compared,src/game/m1_727.c,build/obj_m1/m1_727.obj,,Gouraud triangle GS packet; volatile write pointers keep the steps; (int64)(double) keeps the x87 __ftol calls
 0x000aa0b0,m1_TintPacket0AA0B0,Structurally compared,src/game/m1_728.c,build/obj_m1/m1_728.obj,,regargs: p=EAX. Tinted 640x480 fade quad + GS strip packet; volatile write pointer keeps the steps; (int)(double) keeps __ftol
+0x00171820,m1_FxSpawn171820,Structurally compared,src/game/m1_729.c,build/obj_m1/m1_729.obj,,flying stepper effect spawn; volatile wait read and volatile size copy keep the hang loop and the 0/1/2 tests
+0x001724e0,m1_CarryStep1724E0,Structurally compared,src/game/m1_730.c,build/obj_m1/m1_730.obj,data:fconst:-0.3;data:0x279b70,carried object follow step; volatile row pointer keeps the dropped lea; indexed table read waived as for 0x172650
+0x001a3d60,m1_FileOpen1A3D60,Structurally compared,src/game/m1_731.c,build/obj_m1/m1_731.obj,,"thiscall: f=ECX; EDX unused (as 0x1A3BC0). Open + whole-file read; volatile q keeps >>11<<11, volatile access keeps the 0x80000000 constant"
+0x00141820,m1_Lunge141820,Structurally compared,src/game/m1_732.c,build/obj_m1/m1_732.obj,,"lunge enemy state; volatile flags copy keeps the 0x10000/1 tests apart, volatile pick keeps the two add forms"

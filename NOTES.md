@@ -2200,3 +2200,8 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x72280 m1_TriPacket072280 PASS (m1_727, was ftol skip): same volatile-pointer + (int64_t)(double) recipe.
 - 0xAA0B0 m1_TintPacket0AA0B0 PASS (m1_728, was skip): regargs p=EAX; same volatile-pointer + __ftol recipe as 0x36D70.
 - 0xC93D0 ac0_FxReset0C93D0 PASS (ac0_13, was hard): 0xC87B0 recipe (pointer at +8, volatile copy, signed bound).
+- 0x16C0D0 b16_FlySpawn16C0D0 PASS (b16_7, was hard): volatile mode copy keeps the 2..3 range test.
+- 0x171820 m1_FxSpawn171820 PASS (m1_729, was hard): volatile size copy keeps 0/1/2 tests; volatile pointer read keeps the wait loop.
+- 0x1724E0 m1_CarryStep1724E0 PASS* (m1_730, was hard): volatile row pointer keeps the dead lea; SSE intrinsics as 0x172650; same indexed-table fconst waiver as 0x172650.
+- 0x1A3D60 m1_FileOpen1A3D60 PASS (m1_731, was hard): __fastcall+unused EDX for thiscall; volatile q splits >>11/<<11; volatile access word stops cl shifting bit 1 into 0x80000000.
+- 0x141820 m1_Lunge141820 PASS (m1_732, was hard): volatile f (flags) and volatile vk (0x3E/0x60 pick).
