@@ -2186,3 +2186,10 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1331A0 m1_Burrow1331A0 PASS (m1_721): 22-state switch; one shared 0x131310 call via k + goto, and aliases on the second path's calls so cl does not merge their heads.
 - 0x126EF0 skip: opens with the same 0x11ede0/0x11 hand-over block as parked 0x126090 (layout blocker).
 - 0x18F150 skip: helpers 0x18E540/0x18E390 take floats in XMM2 (would need fconst/imm waivers on every call).
+- 0x182D20 m1_ArenaStop182D20 PASS (m1_722, was skip): written like its twin 0x182C00 with array tables; first try.
+- 0xCF560 parked again ($S/park/m1_723_CF560.c): volatile flags fix the pair merges, but cl still emits bt for whichever single-bit test (0x20000/0x40000) is in the last two-test case (5 forms).
+- 0xEC770 m1_PoolsFree0EC770 PASS (m1_723, was skip 'two counted entity loops'): plain indexed loops match on retry.
+- 0x97F70 m1_PlaceStart97F70 PASS (m1_724, was skip): volatile out-values keep the hang loops (plain ints let cl delete them and fold the 6 test).
+- 0x1AC1D0 r4f_CueStart1AC1D0 PASS (r4f_30, was skip 'unnamed tables'): tables now named; four volatile fixes (range test, address null test, byte stores, slot base alias).
+- 0x104FC0 parked ($S/park/m1_725_104FC0.c): volatile int8_t fixes the signed char roll compare; cl still places the rand block after the turn path (2 more forms, layout blocker).
+- 0xF60C0 m1_WeaponHit0F60C0 PASS (m1_725, was skip): sphere/capsule locals; first try.

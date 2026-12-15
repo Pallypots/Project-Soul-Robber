@@ -1769,3 +1769,7 @@ va,name,state,source,obj,waivers,notes
 0x00093150,m1_LiftStep93150,Structurally compared,src/game/m1_719.c,build/obj_m1/m1_719.obj,,rising platform control; double literals give the original's x87 fdivr/fsubp updates; alias m1_SndStop048250b keeps the tail-jumped and called stops apart
 0x000af380,m1_LampScriptAF380,Structurally compared,src/game/m1_720.c,build/obj_m1/m1_720.obj,,seven-lamp puzzle script; data aliases for the row fields 0x2E4F3C/0x2E4F40; volatile vj keeps the i - 0x16 < 7 test; volatile vk stops cl forming the 7 counter as 0x16 - 0xF
 0x001331a0,m1_Burrow1331A0,Structurally compared,src/game/m1_721.c,build/obj_m1/m1_721.obj,,burrowing enemy state machine; shared hand-over call via variable + goto; aliases sub_0001D720b/sub_00194D30b stop cl merging the two hand-over paths; 0x147710 takes k=EAX a=ECX (written as parameters)
+0x00182d20,m1_ArenaStop182D20,Structurally compared,src/game/m1_722.c,build/obj_m1/m1_722.obj,,arena spin brake to stop; twin of 0x182C00 (time tables as arrays)
+0x000ec770,m1_PoolsFree0EC770,Structurally compared,src/game/m1_723.c,build/obj_m1/m1_723.obj,,entity pools shutdown; two counted loops over 0x150-byte entries
+0x00097f70,m1_PlaceStart97F70,Structurally compared,src/game/m1_724.c,build/obj_m1/m1_724.obj,,chapter start point; volatile chapter/part keep the original's wait (hang) loops; three constant start vectors on the stack
+0x000f60c0,m1_WeaponHit0F60C0,Structurally compared,src/game/m1_725.c,build/obj_m1/m1_725.obj,,weapon capsule vs body sphere hit; locals as sphere/capsule structs
