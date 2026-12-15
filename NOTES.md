@@ -2193,3 +2193,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x1AC1D0 r4f_CueStart1AC1D0 PASS (r4f_30, was skip 'unnamed tables'): tables now named; four volatile fixes (range test, address null test, byte stores, slot base alias).
 - 0x104FC0 parked ($S/park/m1_725_104FC0.c): volatile int8_t fixes the signed char roll compare; cl still places the rand block after the turn path (2 more forms, layout blocker).
 - 0xF60C0 m1_WeaponHit0F60C0 PASS (m1_725, was skip): sphere/capsule locals; first try.
+- 0xEC410 parked ($S/park/m1_gs25_EC410.c): volatile area/id keep the assert hang loops; blocked by the repeated /GS epilogue per early return (cl merges them, as 0xBA930).
+- 0x140E60 parked ($S/park/m1_726_140E60.c): calls/data/imm match except order; cl puts the shared go block (5 predecessors) after case 1 whichever case order (layout blocker). Volatile r read twice gives the signed %4.
+- Batch (continue): PASS 0x182D20, 0xEC770, 0x97F70, 0x1AC1D0, 0xF60C0. Parked: 0xCF560 (bt), 0x104FC0, 0x140E60 (layout), 0xEC410 (/GS epilogues). Remaining candidates are almost all layout/GS/x87-ftol/regarg blockers.
