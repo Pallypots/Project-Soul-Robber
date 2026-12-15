@@ -1773,3 +1773,6 @@ va,name,state,source,obj,waivers,notes
 0x000ec770,m1_PoolsFree0EC770,Structurally compared,src/game/m1_723.c,build/obj_m1/m1_723.obj,,entity pools shutdown; two counted loops over 0x150-byte entries
 0x00097f70,m1_PlaceStart97F70,Structurally compared,src/game/m1_724.c,build/obj_m1/m1_724.obj,,chapter start point; volatile chapter/part keep the original's wait (hang) loops; three constant start vectors on the stack
 0x000f60c0,m1_WeaponHit0F60C0,Structurally compared,src/game/m1_725.c,build/obj_m1/m1_725.obj,,weapon capsule vs body sphere hit; locals as sphere/capsule structs
+0x00036d70,m1_FadePacket036D70,Structurally compared,src/game/m1_726.c,build/obj_m1/m1_726.obj,,full-screen fade GS packet; volatile write pointer keeps the 16-byte steps; (int)(double) keeps the x87 __ftol calls
+0x00072280,m1_TriPacket072280,Structurally compared,src/game/m1_727.c,build/obj_m1/m1_727.obj,,Gouraud triangle GS packet; volatile write pointers keep the steps; (int64)(double) keeps the x87 __ftol calls
+0x000aa0b0,m1_TintPacket0AA0B0,Structurally compared,src/game/m1_728.c,build/obj_m1/m1_728.obj,,regargs: p=EAX. Tinted 640x480 fade quad + GS strip packet; volatile write pointer keeps the steps; (int)(double) keeps __ftol

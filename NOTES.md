@@ -2196,3 +2196,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0xEC410 parked ($S/park/m1_gs25_EC410.c): volatile area/id keep the assert hang loops; blocked by the repeated /GS epilogue per early return (cl merges them, as 0xBA930).
 - 0x140E60 parked ($S/park/m1_726_140E60.c): calls/data/imm match except order; cl puts the shared go block (5 predecessors) after case 1 whichever case order (layout blocker). Volatile r read twice gives the signed %4.
 - Batch (continue): PASS 0x182D20, 0xEC770, 0x97F70, 0x1AC1D0, 0xF60C0. Parked: 0xCF560 (bt), 0x104FC0, 0x140E60 (layout), 0xEC410 (/GS epilogues). Remaining candidates are almost all layout/GS/x87-ftol/regarg blockers.
+- 0x36D70 m1_FadePacket036D70 PASS (m1_726, was ftol skip): (int)(double) gives __ftol; uint32_t *volatile s keeps the per-quadword pointer steps (imm 0x10/-0xc/-8/0x110).
+- 0x72280 m1_TriPacket072280 PASS (m1_727, was ftol skip): same volatile-pointer + (int64_t)(double) recipe.
+- 0xAA0B0 m1_TintPacket0AA0B0 PASS (m1_728, was skip): regargs p=EAX; same volatile-pointer + __ftol recipe as 0x36D70.
+- 0xC93D0 ac0_FxReset0C93D0 PASS (ac0_13, was hard): 0xC87B0 recipe (pointer at +8, volatile copy, signed bound).
