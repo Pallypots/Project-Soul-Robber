@@ -1055,3 +1055,91 @@ void m1_AiSideStep164320(M1Actor *o, M1EnemyAi *e) {
     }
     e->phase++;
 }
+
+float m1_Height145B60(void *p);
+void  sub_000C7540(M1Actor *o, float k, float size, const float *pos, const float *v);
+
+/* First half of M1_STANDUP2_EXIT (m1_enemy.h), up to the loop-sound stop. */
+#define M1_EXIT_HEAD()                                       \
+    s = e->st;                                               \
+    m1_AiReset1134B0(e);                                     \
+    o->drawFlags |= 0xE0;                                    \
+    o->bodyFlags &= 0xFFFFFECAu;                             \
+    e->ctlFlags &= ~0x100u;                                  \
+    f = s->flags & 0xFFFBF579u;                              \
+    s->moveFlags &= ~0x17u;                                  \
+    s->flags = f;                                            \
+    s->moveSpeed = -10.0f;                                   \
+    s->turnSpeed = m1_frameRate42C85C * 10.0f;               \
+    if (f & M1ES_PENDING_DROP) {                             \
+        sub_00113AA0(o, e);                                  \
+        e->ctlFlags |= 0x200;                                \
+        s->flags &= ~M1ES_PENDING_DROP;                      \
+    }                                                        \
+    if (e->voice != -1) {                                    \
+        m1_SndStop048250(e->voice);                          \
+        e->voice = -1;                                       \
+    }
+
+/* 0x00163C50: phase 0 spawns the escape effect 5 above o (sized by the
+   rig height) and, once the timer has run out, advances; while it runs
+   and 0x156040 agrees, recover to state 0x18. Phase 1 drops a pending
+   release and recovers to 0x18 or 0x1B. Phase 10 frees a grabbed o. */
+void m1_GrabRecover163C50(M1Actor *o, M1EnemyAi *e)
+{
+    M1Enemy2State *s = e->st;
+    uint32_t f;
+    float v[4], pos[4];
+
+    switch (e->phase) {
+    case 0:
+        sub_000F5D40(pos, o->pos);
+        pos[1] += 5.0f;
+        v[0] = 0.0f;
+        v[1] = 0.0f;
+        v[2] = 0.0f;
+        v[3] = 1.0f;
+        v[1] = m1_Height145B60((uint8_t *)o->basis + 0x20);
+        sub_000C7540(o, 1.0f, 0.78f, pos, v);
+        if (0.0f >= e->timer) {
+            e->phase++;
+            return;
+        }
+        if (!sub_00156040())
+            return;
+        M1_EXIT_HEAD();
+    exit18:                     /* phase 1 joins here (cross-jumped tail) */
+        m1_ObjSnd05BE30(o->loopSnd);
+        if (e->fx) {
+            sub_00033A70(e->fx);
+            e->fx = 0;
+        }
+        m1_AiGoto113040(o, e, 0x18);
+        return;
+    case 1:
+        sub_00113AA0(o, e);
+        e->ctlFlags |= 0x200;
+        s->flags &= ~M1ES_PENDING_DROP;
+        if (sub_00156040()) {
+#define m1_SndStop048250 m1_SndStop048250b
+            M1_EXIT_HEAD();
+#undef m1_SndStop048250
+            goto exit18;
+        } else {
+            M1_EXIT_HEAD();
+            m1_ObjSnd05BE30(o->loopSnd);
+            if (e->fx) {
+                sub_00033A70(e->fx);
+                e->fx = 0;
+            }
+            m1_AiGoto113040(o, e, 0x1B);
+        }
+        return;
+    case 10:
+        if (s->flags & M1ES_GRABBED) {
+            sub_00185540(o);
+            sub_000ED780(o);
+        }
+        return;
+    }
+}
