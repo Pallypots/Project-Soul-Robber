@@ -2220,3 +2220,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x155D10 m1_HitFx155D10 PASS (m1_741, was branch-pushed args): write each call in a switch arm; if/else calls got merged into setne/lea kind arithmetic, switch keeps branch-pushed args.
 - 0x3C2D0 retried (if/else arms, alias callee, byte-offset address, ternary over union views): cl either merges into one unconditional call or keeps two calls; parked $S/park/m1_742_3C2D0.c.
 - 0x3B420 m1_PitchTo03B420 PASS (m1_742, was XMM0-return skip): ordinary float return per 0x183C40.
+- Batch end: 11 PASS this batch (0x72420, 0x72600, 0x157A30, 0x107330, 0x18E390, 0x98320, 0x1B6B70, 0x1ACCE0, 0x155D10, 0x3B420; 0x3C2D0 parked). 0x27130 (554-insn radial menu: 5-case jump table, float-temp swap sort, x87 ftol) is next for a long attempt. 0x1A9B90 would need inline asm (no precedent).
