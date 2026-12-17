@@ -974,3 +974,84 @@ void m1_AiSwoop165660(M1Actor *o, M1EnemyAi *e) {
         return;
     }
 }
+
+void  abc_Vec3Copy(float *dst, const float *src);
+void  r4c_VecSub(float *dst, const float *a, const float *b);
+void  r4e_VecNormalize3(float *dst, const float *src);
+void  r4c_Vec4Scale(float *dst, const float *a, float k);
+void  r4c_VecAdd(float *dst, const float *a, const float *b);
+void  r4e_VecCross3(float *dst, const float *a, const float *b);
+void  rfl_TurnFacingXZ(M1Actor *o, float x, float z, float rate);
+
+/* 0x164320: side step. Counts the step timer down by the frame rate. Phase 0: when the
+   animation ends and the timer has run out leave into state 9 or 2 (flag 0x10000, picked
+   by flag 1) or 6, otherwise go on. Phase 1: face sideways to the player (state 0x40 or
+   0x41 by which side the player is on). Phase 2: step 10 units to that side, turning
+   towards the point; when the timer runs out leave into 0x18 (stand-up trigger) or 0x1B. */
+void m1_AiSideStep164320(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s = e->st;
+    uint32_t f, g;
+    float v[4], d[4];
+    M1Basis *b;
+    s->stepTimer -= m1_frameRate42C85C;
+    switch (e->phase) {
+    case 0:
+        if (!sub_000833E0(o->anim))
+            return;
+        if (!(s->stepTimer <= 0.0f))
+            break;
+        g = e->aiFlags;
+        if (g & 0x10000) {
+            if (g & 1) {
+                sub_0015A270(o, 9);
+                return;
+            }
+            M1_STANDUP2_EXIT(2);
+            return;
+        }
+        M1_STANDUP2_EXIT(6);
+        return;
+    case 1:
+        abc_Vec3Copy(v, aab_player->pos);
+        r4c_VecSub(d, v, o->pos);
+        d[1] = 0.0f;
+        r4e_VecNormalize3(d, d);
+        b = o->basis;
+        if (rfl_FacingInRange(o, v[0], v[2], -1.5707964f, 1.5707964f)) {
+            m1_AiSetState1456E0(o, e, 0x40, 0);
+            r4c_Vec4Scale(o->basis->fwd, d, -1.0f);
+        } else {
+            m1_AiSetState1456E0(o, e, 0x41, 0);
+            abc_Vec3Copy(o->basis->fwd, d);
+        }
+        o->basis->up[3] = 0.0f;
+        o->basis->up[2] = 0.0f;
+        o->basis->up[0] = 0.0f;
+        o->basis->up[1] = 1.0f;
+        b = o->basis;
+        r4e_VecCross3(b->side, b->up, b->fwd);
+        break;
+    case 2:
+        abc_Vec3Copy(v, aab_player->pos);
+        r4c_VecSub(d, v, o->pos);
+        d[1] = 0.0f;
+        r4e_VecNormalize3(d, d);
+        if (e->animId == 0x40)
+            r4c_Vec4Scale(v, d, 10.0f);
+        else
+            r4c_Vec4Scale(v, d, _mm_cvtss_f32(_mm_set_ss(-10.0f)));
+        r4c_VecAdd(v, v, o->pos);
+        rfl_TurnFacingXZ(o, v[0], v[2], m1_frameTime42C858 * 0.06981317f);
+        if (!(s->stepTimer <= 0.0f))
+            return;
+        if (sub_00156040()) {
+            M1_STANDUP2_EXIT(0x18);
+            return;
+        }
+        M1_STANDUP2_EXIT(0x1B);
+        return;
+    default:
+        return;
+    }
+    e->phase++;
+}
