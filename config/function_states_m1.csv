@@ -1829,3 +1829,4 @@ va,name,state,source,obj,waivers,notes
 0x001218f0,m1_CirclePick1218F0,Structurally compared,src/game/m1_753.c,build/obj_m1/m1_753.obj,,circle step and attack pick; volatile flag keeps the 0x11 exit inline
 0x00124e20,m1_LeapStep124E20,Structurally compared,src/game/m1_753.c,build/obj_m1/m1_753.obj,,two-stage leap step; ucomiss/lahf != 0 test
 0x0014c850,m1_HangDrop14C850,Structurally compared,src/game/m1_753.c,build/obj_m1/m1_753.obj,,hang drop check; volatile flag exit; 048250b alias + goto keeps the original's partial tail join
+0x0015d4b0,m1_DownStep15D4B0,Structurally compared,src/game/m1_753.c,build/obj_m1/m1_753.obj,,knocked-down step; volatile wake check; t != -1 lahf test

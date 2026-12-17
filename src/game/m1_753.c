@@ -150,6 +150,7 @@ void  r2_BodySetMotionL(void *s, float a, int32_t b, int32_t c, float t);   /* 0
 void  sub_0011FA60b(M1Ba753 *a, int k, float t);       /* 0x11FA60 regargs: a=EAX k=EBX */
 void  sub_00113480(void *a, int32_t k);
 int   sub_00145780(void *o, float frame);
+void *sub_00036750(void *o, int a);
 int   sub_000833E0(void *p);
 int   r2_PlayerOutOfReachB(M1Ba753 *a, M1Bo753 *o);     /* 0x120820 regargs: a=EAX o=ESI */
 void  sub_0011F2B0b(M1Bo753 *obj, int k, M1Ba753 *a);  /* 0x11F2B0 regargs: obj=EDI k=EBX */
@@ -263,7 +264,7 @@ typedef struct {
     int32_t f54; uint8_t _58[0x6C - 0x58]; int32_t f6c; void *f70; uint8_t _74[0x278 - 0x74]; M1Cs753 *s278;
 } M1Ca753;
 typedef struct {
-    uint8_t _0[0xC]; uint32_t fc, f10; uint8_t _14[0x60 - 0x14]; float pos60[4];
+    uint8_t _0[0xC]; uint32_t fc, f10; uint8_t _14[0x30 - 0x14]; void *f30; uint8_t _34[0x60 - 0x34]; float pos60[4];
     uint8_t _70[0x13C - 0x70]; int32_t f13c;
 } M1Co753;
 
@@ -366,4 +367,120 @@ void m1_HangDrop14C850(M1Co753 *o, M1Ca753 *a)
     M1_LETGO_HEAD753(0xFFDBEEBF);
 tail6:
     M1_LETGO_TAIL753(6);
+}
+
+/* 0x15D4B0 layout. */
+typedef struct {
+    uint32_t f0; float f4, f8, fc, f10; uint8_t _14[0x24 - 0x14]; float f24, f28, f2c, f30;
+    uint8_t _34[0x40 - 0x34]; uint32_t f40; uint8_t _44[0x54 - 0x44]; float f54;
+} M1Ds753;
+typedef struct {
+    uint8_t _0[0x4C]; uint32_t f4c; uint8_t _50[8]; int32_t f58; uint8_t _5c[0x6C - 0x5C];
+    int32_t f6c; void *f70; uint8_t _74[0x278 - 0x74]; M1Ds753 *s278;
+} M1Da753;
+typedef struct { float f0, f4, f8, fc, f10, f14, f18, f1c; } M1Dq753;
+
+int   r3_CheckConds1558F0(int table, void *a, void *b);      /* regargs: table=EAX a=EBX b=EDI */
+void  sub_0015A270(void *o, int anim);                       /* regargs: a=ESI */
+int   sub_00156040(void *o);                                 /* regargs: o=ESI */
+int   m1_AiSetState1456E0(void *o, void *a, int st, int f);
+M1Dq753 *m1_Quest113400b(void *a, int slot);
+
+/* Get up: reset the AI, show the model, clear the knock-down bits, sway back, let go
+   of anything held, stop its sound and effect, go to st. */
+#define M1_GETUP753(st)                                         \
+    do {                                                        \
+        s = a->s278;                                            \
+        m1_AiReset1134B0(a);                                    \
+        o->fc |= 0xE0;                                          \
+        o->f10 &= 0xFFFFFECA;                                   \
+        a->f4c &= ~0x100u;                                      \
+        s->f40 &= 0xFFFBF579;                                   \
+        s->f0 &= ~0x17u;                                        \
+        s->f4 = -10.0f;                                         \
+        s->f8 = m1_frameRate42C85C * 10.0f;                     \
+        if (s->f40 & 0x4000) {                                  \
+            sub_00113AA0(o, a);                                 \
+            a->f4c |= 0x200;                                    \
+            s->f40 &= ~0x4000u;                                 \
+        }                                                       \
+        if (a->f6c != -1) {                                     \
+            m1_SndStop048250(a->f6c);                           \
+            a->f6c = -1;                                        \
+        }                                                       \
+        m1_ObjSnd05BE30(o->f13c);                               \
+        if (a->f70 != 0) {                                      \
+            sub_00033A70(a->f70);                               \
+            a->f70 = 0;                                         \
+        }                                                       \
+        m1_AiGoto113040(o, a, (st));                            \
+    } while (0)
+
+/* 0x15D4B0: knocked-down step. Wake checks 0..2 -> 0x18. Step 0 waits for the fall
+   motion to end; 10 starts the lying pose 0x20 (slide back at 20/s, 1/200 s blend,
+   head tilt +-5 deg); 11 plays the get-up (sound at frame 15, effect at 17.5) and when
+   it ends goes to 0x18 (special stand), 0xF (blocked: rage +10, 0..200) or 0x11. */
+void m1_DownStep15D4B0(M1Co753 *o, M1Da753 *a)
+{
+    M1Ds753 *s0 = a->s278;
+    M1Ds753 *s;
+    M1Dq753 *p;
+    float t, v;
+    volatile int r;
+
+    r = r3_CheckConds1558F0(0, o, a) || r3_CheckConds1558F0(1, o, a) ||
+        r3_CheckConds1558F0(2, o, a);
+    if (r) {
+        sub_0015A270(o, 0x18);
+        return;
+    }
+    switch (a->f58) {
+    case 0:
+        if (sub_000833E0(o->f30))
+            a->f58 = 0xA;
+        break;
+    case 10:
+        m1_AiSetState1456E0(o, a, 0x20, 0);
+        s0->f28 = 0.0f;
+        s0->f24 = 0.0f;
+        s0->f10 = 0.0f;
+        s0->f2c = 0.0f - m1_frameRate42C85C * 20.0f;
+        s0->f30 = 1.0f;
+        s0->fc = m1_frameTime42C858 * 0.005f;
+        t = m1_frameTime42C858 * 0.0174532924f;
+        p = m1_Quest113400b(a, 1);
+        p->f10 = 0.0872664675f;
+        p->f14 = -0.0872664675f;
+        if (t != -1.0f)
+            p->f18 = t;
+        p->f1c = 0.0f;
+        p = m1_Quest113400b(a, 3);
+        p->f10 = 0.0f; p->f14 = 0.0f; p->f18 = 0.0f; p->f1c = 0.0f;
+        a->f58++;
+        break;
+    case 11:
+        if (sub_00145780(o, 15.0f))
+            sub_00113480(a, 1);
+        if (sub_00145780(o, 17.5f))
+            sub_00036750(o, 2);
+        if (!sub_000833E0(o->f30))
+            break;
+        if (sub_00156040(o)) {
+            M1_GETUP753(0x18);
+            return;
+        }
+        if (a->f4c & 0x100) {
+            m1_g3F7504 = 3.0f;
+            s = a->s278;
+            v = s->f54 = s->f54 + 10.0f;
+            if (0.0f > v)
+                s->f54 = 0.0f;
+            else if (v > 200.0f)
+                s->f54 = 200.0f;
+            M1_GETUP753(0xF);
+            return;
+        }
+        M1_GETUP753(0x11);
+        return;
+    }
 }
