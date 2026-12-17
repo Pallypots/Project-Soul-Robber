@@ -15,9 +15,17 @@ typedef struct M1Enemy1State {
     uint8_t  unk24[0x40 - 0x24];
     float    knockPos[4];   /* +0x40  position when knocked back */
     uint32_t evFlags;       /* +0x50  queued reactions: 8, 0x10, 0x400000 (Hypothesis) */
-    uint8_t  unk54[0x74 - 0x54];
+    uint8_t  unk54[0x68 - 0x54];
+    float    moveSpeed;     /* +0x68  set to -10 when a move starts */
+    float    turnSpeed;     /* +0x6C  frame rate x 10 when a move starts */
+    uint8_t  unk70[0x74 - 0x70];
     float    aimDist;       /* +0x74 */
     float    aimAngle;      /* +0x78 */
+    uint8_t  unk7C[0x90 - 0x7C];
+    float    waitTime;      /* +0x90  random 1..2 s pause (0x127470) */
+    uint8_t  unk94[0x1D8 - 0x94];
+    float    dropT;         /* +0x1D8 progress 0..1 of the drop onto the target (0x126EF0) */
+    float    dropRate;      /* +0x1DC progress per frame */
 } M1Enemy1State;
 
 #endif
