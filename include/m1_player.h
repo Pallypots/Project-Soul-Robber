@@ -13,15 +13,22 @@ typedef struct M1Player {
     float    phaseTime;     /* +0xE8  frames in the current phase */
     uint32_t ctlFlags;      /* +0xEC */
     float    timerF0;       /* +0xF0  hold timer (-1 = idle) */
-    uint8_t  unkF4[0x110 - 0xF4];
+    uint8_t  unkF4[0xFC - 0xF4];
+    float    spin;          /* +0xFC  spin angle, kept in [-pi, pi] (0xC3730) */
+    uint8_t  unk100[0x10C - 0x100];
+    float    phaseTimeC;    /* +0x10C */
     float    vel110[3];     /* +0x110 */
     uint8_t  unk11C[0x12C - 0x11C];
     int32_t  animReq;       /* +0x12C requested animation id */
     uint8_t  unk130[0x150 - 0x130];
     uint32_t stateFlags;    /* +0x150  bit 0x800 = locked (no slot actions) */
-    uint8_t  unk154[0x188 - 0x154];
+    uint8_t  unk154[0x16C - 0x154];
+    float    spinRate;      /* +0x16C spin speed per frame */
+    int32_t  spinBoost;     /* +0x170 stick input gathered while spinning (0..50) */
+    uint8_t  unk174[0x188 - 0x174];
     int32_t  holdFrames188; /* +0x188 frames the button was held */
-    uint8_t  unk18C[0x1B8 - 0x18C];
+    int32_t  f18C;          /* +0x18C nonzero blocks the spin's pad checks */
+    uint8_t  unk190[0x1B8 - 0x190];
     int32_t  costumeSet;    /* +0x1B8  which handler table set (0..2) */
     uint8_t  unk1BC[0x1C0 - 0x1BC];
     int32_t  f1C0;          /* +0x1C0 */
@@ -42,6 +49,10 @@ typedef struct M1Player {
     int32_t  soulPoints;    /* +0xE04 */
     uint8_t  unkE08[0xEFC - 0xE08];
     struct M1Actor *held;   /* +0xEFC  object in the player's hands, 0 = none */
+    uint8_t  unkF00[0xFA4 - 0xF00];
+    int32_t  fxKind;        /* +0xFA4 */
+    uint8_t  unkFA8[0xFD8 - 0xFA8];
+    struct M1PlBody *body;  /* +0xFD8 model; position at +0x60 */
 } M1Player;
 
 #endif
