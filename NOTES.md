@@ -2224,3 +2224,5 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x27130 m1_ItemRing027130 PASS (m1_743, 554 insns): switch with 4/5 -> 2 -> 3 fallthrough, float temp for every sort swap (gives the cvtsi2ss/cvttss2si int swaps), 0x26910 regargs as stack args (0x27B80 precedent), volatile count for the jle guard, local n for loop bounds (cl narrows R.n474 guards to 16-bit jae/je otherwise).
 - 0x15150 r1d_DrawElem015150 PASS (r1d_21, 675 insns): the six 0x800-byte scratch buffers (quad, key, 3 matrices, corners) are one global array (orig steps src = dst - 0x800); unrolled corner x/y and colour stores; explicit unsigned fix-up for the eased time; volatile byte reads.
 - 0x15E10 r1d_DrawElemC015E10 PASS (r1d_22): copy of r1d_21 with per-corner colour scales.
+- 0x16B80 r1d_DrawElemS016B80 PASS (r1d_23): no-rotation variant of r1d_21.
+- 0x17650 r1d_DrawPlain017650 PASS (r1d_24): plain quad sibling; corner sums in double keep the x87 chain.

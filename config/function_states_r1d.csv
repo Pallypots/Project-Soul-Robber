@@ -73,3 +73,5 @@ va,name,state,source,obj,waivers,notes
 0x00037910,sub_00037910,Structurally compared,src/game/r1d_20.c,build/obj_r1d/r1d_20.obj,,Full-screen 640x480 textured colour fill with random or given scroll offset (regargs p=ESI b=EDI); volatile quad height keeps the != test
 0x00015150,r1d_DrawElem015150,Structurally compared,src/game/r1d_21.c,build/obj_r1d/r1d_21.obj,,"regargs: k=EAX. 2D anim element quad: eased tween, matrix build, flips, corners; scratch buffers are one array of 0x800-byte slots at 0x404D10 (lea esi-0x800); volatile byte reads for col8C"
 0x00015e10,r1d_DrawElemC015E10,Structurally compared,src/game/r1d_22.c,build/obj_r1d/r1d_22.obj,,regargs: k=EAX. As 0x15150 with a colour scale per corner (+0x8C..+0x9B)
+0x00016b80,r1d_DrawElemS016B80,Structurally compared,src/game/r1d_23.c,build/obj_r1d/r1d_23.obj,,"regargs: k=EAX. As 0x15150 without rotation (texels copied, scale-only matrix, corners scaled about the track position)"
+0x00017650,r1d_DrawPlain017650,Structurally compared,src/game/r1d_24.c,build/obj_r1d/r1d_24.obj,,regargs: t=ESI k=EDI (ordinary parameters). Plain axis-aligned element quad (no tween/matrix); same packet and blend setup as 0x15150
