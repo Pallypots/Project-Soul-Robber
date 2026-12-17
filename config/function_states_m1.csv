@@ -1826,3 +1826,6 @@ va,name,state,source,obj,waivers,notes
 0x00129210,m1_EnterSideTurn129210,Structurally compared,src/game/m1_752.c,build/obj_m1/m1_752.obj,,side-dependent turn enter; 11F640 regargs called plainly
 0x00128960,m1_EnterSideDash128960,Structurally compared,src/game/m1_752.c,build/obj_m1/m1_752.obj,,side-dependent dash enter; 11F480/11F640 regargs called plainly
 0x00128290,m1_EnterSideLeap128290,Structurally compared,src/game/m1_752.c,build/obj_m1/m1_752.obj,,side-dependent leap enter; 11F640 regargs called plainly
+0x001218f0,m1_CirclePick1218F0,Structurally compared,src/game/m1_753.c,build/obj_m1/m1_753.obj,,circle step and attack pick; volatile flag keeps the 0x11 exit inline
+0x00124e20,m1_LeapStep124E20,Structurally compared,src/game/m1_753.c,build/obj_m1/m1_753.obj,,two-stage leap step; ucomiss/lahf != 0 test
+0x0014c850,m1_HangDrop14C850,Structurally compared,src/game/m1_753.c,build/obj_m1/m1_753.obj,,hang drop check; volatile flag exit; 048250b alias + goto keeps the original's partial tail join
