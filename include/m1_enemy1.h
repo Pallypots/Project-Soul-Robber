@@ -12,12 +12,13 @@ typedef struct M1Enemy1State {
     };
     int32_t  bone;          /* +0x0C  bone whose height sets the hit zones (0x13AD50) */
     float    boneOfs;       /* +0x10  added to that bone height */
-    uint8_t  unk14[0x18 - 0x14];
+    float    alert;         /* +0x14  rises to 255 over time; 15 and 150 are action thresholds (0x11C160) */
     float    hitSum;        /* +0x18  damage taken since the last stagger (0x11B2F0) */
     uint8_t  unk1C[0x20 - 0x1C];
     void    *buddy;         /* +0x20  spawned companion (Hypothesis: first type; seen in 0x142270) */
     int32_t  combo;         /* +0x24  cleared when a new state is entered after a hit */
-    uint8_t  unk28[0x30 - 0x28];
+    int32_t  nextMove;      /* +0x28  follow-up move picked with flag 4 (0xA, 0xB, 0xD) */
+    uint8_t  unk2C[0x30 - 0x2C];
     float    rageWait;      /* +0x30  set to 12 when low health turns on flag 0x80 */
     uint8_t  unk34[0x40 - 0x34];
     float    knockPos[4];   /* +0x40  position when knocked back */
