@@ -1784,3 +1784,7 @@ va,name,state,source,obj,waivers,notes
 0x00038380,m1_DrawGlyph038380,Structurally compared,src/game/m1_734.c,build/obj_m1/m1_734.obj,,font glyph draw; centring math in double gives the x87 fisub/fmul/__ftol; _mm_cvtt_ss2si for the SSE truncations; volatile code keeps the signed page compare
 0x000380a0,m1_DrawGlyphC0380A0,Structurally compared,src/game/m1_734.c,build/obj_m1/m1_734.obj,,coloured glyph draw (twin of 0x38380); volatile byte reads keep the 0x2C4466/7 loads; unsigned fix-up written out (test/jge + 2^32)
 0x000a2630,m1_BodyHitA2630,Structurally compared,src/game/m1_735.c,build/obj_m1/m1_735.obj,,attacker vs body hit test (mesh sphere or capsule by kind); == 0.0f gives the ucomiss/lahf tests; capsule path as the then-block keeps the mesh path last
+0x00072420,m1_Sprite072420,Structurally compared,src/game/m1_gs26.c,build/obj_m1/m1_gs26.obj,,/GS. Textured screen sprite: four corners via (int)(double) __ftol
+0x00072600,m1_Sprite072600,Structurally compared,src/game/m1_gs26.c,build/obj_m1/m1_gs26.obj,,C:/Program Files/Git/GS. Twin of 0x72420 emitted through 0x12B50
+0x00157a30,m1_GrabEnter157A30,Structurally compared,src/game/m1_736.c,build/obj_m1/m1_736.obj,,grab enemy state entry; SSE intrinsics keep the * 2.0 multiplies (cl turns x*2 into x+x)
+0x00107330,m1_BehindAngle107330,Structurally compared,src/game/m1_737.c,build/obj_m1/m1_737.obj,,"returns its float in XMM0, written as an ordinary function (as 0x183C40); one double expression keeps the x87 side term"
