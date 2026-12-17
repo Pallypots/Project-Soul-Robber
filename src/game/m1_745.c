@@ -89,6 +89,7 @@ void m1_AiLaunchLand163650(M1Actor *o, M1EnemyAi *e) {
 int   rfl_FacingInRange(M1Actor *o, float x, float z, float lo, float hi);
 int   m1_AiGoto113040b(M1Actor *o, M1EnemyAi *e, int st);
 void  m1_SndStop048250b(int h);
+void  m1_SndStop048250c(int h);
 
 /* 0x15FAA0: turn-to-face check. Phase 0: when the timer has run out, or the enemy is
    flagged 0x100, go to phase 1; once the target is within 15 degrees either leave into
@@ -777,4 +778,199 @@ void m1_AiThrowDazed15B850(M1Actor *o, M1EnemyAi *e) {
         return;
     }
     M1_STANDUP2_EXIT(5);
+}
+
+/* 0x1600B0: dizzy. Condition lists pick a reaction first (0-2: 0x18, 0x1D: 0x24, 0x1B:
+   0x1F). When the state flag 0x100 is set leave into 5, 2 or 1 by the reaction bits. Then,
+   on animation 0x41 near the target or animation 0x40 away from it (40 units with bit 1,
+   else 30), leave into 0x23. */
+void m1_AiDizzy1600B0(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s = e->st;
+    uint32_t f;
+    float d;
+    {
+        volatile int r18;
+        r18 = r3_CheckConds1558F0(0, o, e) || r3_CheckConds1558F0(1, o, e) ||
+              r3_CheckConds1558F0(2, o, e);
+        if (!r18) {
+            if (r3_CheckConds1558F0(0x1D, o, e)) {
+                sub_0015A270(o, 0x24);
+                return;
+            }
+            if (r3_CheckConds1558F0(0x1B, o, e)) {
+                sub_0015A270(o, 0x1F);
+                return;
+            }
+        }
+        if (r18) {
+            sub_0015A270(o, 0x18);
+            return;
+        }
+    }
+    if (s->flags & 0x100) {
+        if (e->aiFlags & 0x10000) {
+            if (e->aiFlags & 1) {
+                M1_STANDUP2_EXIT(5);
+            } else {
+                M1_STANDUP2_EXIT(2);
+            }
+        } else {
+            M1_STANDUP2_EXIT(1);
+        }
+    }
+    d = r4_DistanceXZ(o->pos, e->target->pos);
+    if (e->aiFlags & 1) {
+        if (e->animId == 0x41 && d <= 40.0f)
+            goto leave;
+        if (e->animId == 0x40 && d >= 40.0f) {
+#define m1_SndStop048250 m1_SndStop048250b
+            M1_STANDUP2_EXIT(0x23);
+#undef m1_SndStop048250
+            return;
+        }
+    } else {
+        if (e->animId == 0x41 && d <= 30.0f) {
+#define m1_SndStop048250 m1_SndStop048250c
+            M1_STANDUP2_EXIT(0x23);
+#undef m1_SndStop048250
+            return;
+        }
+        if (e->animId == 0x40 && d >= 30.0f) {
+        leave:
+            M1_STANDUP2_EXIT(0x23);
+            return;
+        }
+    }
+}
+
+extern float   m1_swoopDir3E12F0[4];     /* 0x003E12F0 */
+extern float   m1_swoopBase3E1300[4];    /* 0x003E1300 */
+extern int32_t rbh_g3E14EC;              /* 0x003E14EC */
+void  sub_001AD7E0(float *d, const float *s);
+void  sub_001ADBA0(float *d, const float *s, float k);
+void  sub_001ADAF0(float *d, const float *a, const float *b);
+void  sub_001ADA60(float *d, const float *a, const float *b);
+void  sub_001ADC60(float *d, const float *a, const float *b, float t);
+float aac_Dot3(const float *a, const float *b);
+void  sub_000F5D40(float *d, const float *s);
+void  sub_000F5D40b(float *d, const float *s);    /* same 0x0F5D40; own name stops cl merging the branch tails */
+void  rfl_MtxRotateAxis(float *d, const float *s, const float *axis, float ang);
+float m1_CurveEval62080(const void *curve, float t);
+void  rbi_Curves155E70(M1EnemyAi *e, const float *a, const float *b, float *c);  /* regargs: e=EAX b=EBX c=EDI, a on the stack */
+
+/* Bit 0x8000 tested as the sign of the second byte (the original's test ah,ah / js). */
+#define M1_BIT15(x) ((int8_t)((x) >> 8) < 0)
+
+/* Follow the swoop curves: spin about the forward axis (by k per unit of progress) while the
+   test allows it, advance the progress (at most 1) and place the body on the curves.
+   Returns non-zero when the swoop is complete. */
+#define M1_SWOOP_STEP(spinTest, k)                                                   \
+    if (spinTest)                                                                    \
+        rfl_MtxRotateAxis((float *)o->basis, (float *)o->basis, o->basis->fwd,       \
+                          s->stepRate * (k));                                        \
+    s->stepTimer = s->stepRate + s->stepTimer;                                       \
+    if (s->stepTimer > 1.0f)                                                         \
+        s->stepTimer = 1.0f;                                                         \
+    o->pos[0] = m1_CurveEval62080(s->curve[0], s->stepTimer);                        \
+    o->pos[1] = m1_CurveEval62080(s->curve[1], s->stepTimer);                        \
+    o->pos[2] = m1_CurveEval62080(s->curve[2], s->stepTimer)
+
+/* 0x165660: swoop states of the second swooping enemy. Condition lists 0-2 send it to
+   reaction 0x18. A changed swoop key marks the swoop as interrupted (flag 0x8000). Phases:
+   0 wait for the animation, 1 pick the take-off state, 2 swoop in (spinning in the second
+   half), 10 aim the next pass (from the body when interrupted, else from the swoop base),
+   11 swoop again, 20 pick the landing state, 21 wait for the animation, 30 leave into 0x20. */
+void m1_AiSwoop165660(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s = e->st;
+    uint32_t f;
+    int k;
+    float up[4], from[4], dir[4], side[4], off[4], mid[4], pos[4], dirN[4], dirS[4];
+
+    up[0] = 0.0f;
+    up[1] = 1.0f;
+    up[2] = 0.0f;
+    up[3] = 0.0f;
+    {
+        volatile int r;
+        r = r3_CheckConds1558F0(0, o, e) || r3_CheckConds1558F0(1, o, e) ||
+            r3_CheckConds1558F0(2, o, e);
+        if (r) {
+            sub_0015A270(o, 0x18);
+            return;
+        }
+    }
+    if (!(M1_BIT15(s->flags)) && s->swoopKey != rbh_g3E14EC)
+        s->flags |= 0x8000;
+    switch (e->phase) {
+    case 0:
+        if (sub_000833E0(o->anim))
+            e->phase++;
+        return;
+    case 1:
+        k = (e->aiFlagByte[0] & 1) ? 2 : 1;
+        goto set;
+    case 2:
+        M1_SWOOP_STEP(s->stepTimer >= 0.5f, -6.28318548f);
+        if (!(s->stepTimer >= 1.0f))
+            return;
+        e->phase = 10;
+        return;
+    case 10:
+        m1_AiSetState1456E0(o, e, 0x11, 0);
+        if (M1_BIT15(s->flags)) {
+            sub_001ADBA0(off, o->basis->fwd, -100.0f);
+            sub_001ADAF0(e->aim, o->pos, off);
+        } else
+            sub_000F5D40(e->aim, m1_swoopBase3E1300);
+        e->targetKind = 2;
+        s->flags |= 0x80;
+        if (M1_BIT15(s->flags)) {
+            sub_000F5D40(from, o->pos);
+            from[1] = from[1] + 17.0f;
+            sub_000F5D40(dir, o->basis->fwd);
+        } else {
+            sub_001AD7E0(dirN, m1_swoopDir3E12F0);
+            sub_001ADBA0(dirS, dirN, 12.5f);
+            sub_001ADAF0(off, m1_swoopBase3E1300, dirS);
+            sub_000F5D40(from, off);
+            from[1] = from[1] + 2.0f;
+            sub_000F5D40b(dir, m1_swoopDir3E12F0);
+        }
+        dir[1] = 0.0f;
+        sub_001AD7E0(dir, dir);
+        if (0.0f >= aac_Dot3(dir, dir))
+            dir[0] = 1.0f;
+        sub_001ADA60(side, dir, up);
+        sub_001ADBA0(side, side, 3.0f);
+        sub_001ADAF0(from, from, side);
+        sub_000F5D40(pos, o->pos);
+        sub_001AD7E0(side, side);
+        sub_001ADBA0(side, side, 2.0f);
+        sub_001ADC60(mid, from, pos, 0.5f);
+        sub_001ADAF0(mid, mid, side);
+        rbi_Curves155E70(e, pos, mid, from);
+        s->stepTimer = 0.0f;
+        s->stepRate = m1_frameTime42C858 * 0.0125f;
+        e->phase++;
+        return;
+    case 11:
+        M1_SWOOP_STEP(1.0f > s->stepTimer, -3.14159274f);
+        if (!(s->stepTimer >= 1.0f))
+            return;
+        e->phase = 0x14;
+        return;
+    case 20:
+        k = (e->aiFlagByte[0] & 1) ? 0x21 : 0x10;
+    set:
+        m1_AiSetState1456E0(o, e, k, 0);
+        e->phase++;
+        return;
+    case 21:
+        if (sub_000833E0(o->anim))
+            e->phase = 0x1E;
+        return;
+    case 30:
+        M1_STANDUP2_EXIT_SND(0x20);
+        return;
+    }
 }

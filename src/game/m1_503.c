@@ -74,14 +74,22 @@ typedef struct M1Wk503 {
     uint32_t  flags50;          /* +0x50 */
     uint8_t   _54[0x74 - 0x54];
     int32_t   key74;            /* +0x74 */
-    uint8_t   _78[0xDC - 0x78];
+    uint8_t   _78[0x88 - 0x78];
+    uint8_t   curve88[3][0x1C]; /* +0x88 swoop path curves for x, y, z (read by 0x62080) */
     float     tDC;              /* +0xDC */
     float     rateE0;           /* +0xE0 */
 } M1Wk503;
 typedef struct M1Act503 {
-    uint8_t   _0[0x4C];
+    uint8_t   _0[0x20];
+    uint8_t   flags20;          /* +0x20 bit 0 picks the mirrored states */
+    uint8_t   _21[0x4C - 0x21];
     uint32_t  flags4C;          /* +0x4C */
-    uint8_t   _50[0xF8 - 0x50];
+    uint8_t   _50[0x58 - 0x50];
+    int32_t   phase58;          /* +0x58 */
+    uint8_t   _5c[0x6C - 0x5C];
+    int32_t   snd6C;            /* +0x6C sound handle, -1 = none */
+    void     *fx70;             /* +0x70 */
+    uint8_t   _74[0xF8 - 0x74];
     int32_t   modeF8;           /* +0xF8 */
     uint8_t   _fc[0x104 - 0xFC];
     float     aim104[4];        /* +0x104 */
@@ -91,7 +99,19 @@ typedef struct M1Act503 {
         struct M1Wk503b *wkb278;
     };
 } M1Act503;
-typedef struct M1Body503 { uint8_t _0[0xC]; uint32_t flagsC; uint32_t flags10; uint8_t _14[0x60 - 0x14]; float pos60[4]; } M1Body503;
+typedef struct M1Body503 {
+    uint8_t   _0[0xC];
+    uint32_t  flagsC;           /* +0x0C */
+    uint32_t  flags10;          /* +0x10 */
+    uint8_t   _14[0x20 - 0x14];
+    float   (*mtx20)[4];        /* +0x20 rows side, up, forward */
+    uint8_t   _24[0x30 - 0x24];
+    void     *anim30;           /* +0x30 */
+    uint8_t   _34[0x60 - 0x34];
+    float     pos60[4];         /* +0x60 */
+    uint8_t   _70[0x13C - 0x70];
+    int32_t   snd13C;           /* +0x13C */
+} M1Body503;
 
 extern float   m1_swoopDir3E12F0[4];     /* 0x003E12F0 */
 extern float   m1_swoopBase3E1300[4];    /* 0x003E1300 */
@@ -233,4 +253,155 @@ void m1_EnterSwoopB159EF0(M1Body503 *o, M1Act503 *a)
     a->modeF8 = 2;
     s->flags40 |= 0x80;
     s->key5C = rbh_g3E14EC;
+}
+
+int   sub_00147270(int k, M1Act503 *a);                 /* regargs: k=EAX a=EDI */
+void  sub_00147580(M1Body503 *o, int st, M1Act503 *a);  /* regargs: st=EBX a=ESI */
+int   sub_000833E0(void *anim);
+void  m1_AiReset1134B0(M1Act503 *a);
+void  sub_00113AA0(M1Body503 *o, M1Act503 *a);
+void  sub_00113190(M1Body503 *o, M1Act503 *a, int k);
+int   sub_000494D0(int id, const float *pos, int k);
+void  m1_ObjSnd05BE30(int h);
+void  sub_00033A70(void *fx);
+int   m1_AiGoto113040(M1Body503 *o, M1Act503 *a, int st);
+void  m1_AiSway1561D0(M1Wk503 *s, float a, float b);
+void  rfl_MtxRotateAxis(float *d, const float *s, const float *axis, float ang);
+float m1_CurveEval62080(const void *curve, float t);
+void  sub_000F5D40b(float *d, const float *s);    /* same 0x0F5D40; own name stops cl merging the branch tails */
+
+/* Follow the swoop curves: spin about the forward axis (by k per unit of progress) while the
+   test allows it, advance the progress (at most 1) and place the body on the curves. */
+#define M1_SWOOP503_STEP(spinTest, k)                                                \
+    if (spinTest)                                                                    \
+        rfl_MtxRotateAxis(o->mtx20[0], o->mtx20[0], o->mtx20[2], s->rateE0 * (k));   \
+    s->tDC = s->rateE0 + s->tDC;                                                     \
+    if (s->tDC > 1.0f)                                                               \
+        s->tDC = 1.0f;                                                               \
+    o->pos60[0] = m1_CurveEval62080(s->curve88[0], s->tDC);                          \
+    o->pos60[1] = m1_CurveEval62080(s->curve88[1], s->tDC);                          \
+    o->pos60[2] = m1_CurveEval62080(s->curve88[2], s->tDC)
+
+/* 0x00154600: swoop states of the first swooping enemy (twin of 0x165660). Condition lists
+   0-2 send it to state 0xC. A changed swoop key marks the swoop as interrupted (flag
+   0x20000). Phases: 0 wait for the animation, 1 pick the take-off state, 2 swoop in
+   (spinning in the second half), 10 aim the next pass (from the body when interrupted, else
+   from the swoop base, shifted the other way), 11 swoop again, 20 pick the landing state,
+   21 wait for the animation, 30 stand up into state 0x11 with sound 0x10F. */
+void m1_AiSwoop154600(M1Body503 *o, M1Act503 *a)
+{
+    M1Wk503 *s = a->wk278;
+    int k;
+    float up[4], from[4], dir[4], side[4], off[4], mid[4], pos[4], dirN[4], dirS[4];
+
+    up[0] = 0.0f;
+    up[1] = 1.0f;
+    up[2] = 0.0f;
+    up[3] = 0.0f;
+    {
+        volatile int r;
+        r = sub_00147270(0, a) || sub_00147270(1, a) || sub_00147270(2, a);
+        if (r) {
+            sub_00147580(o, 0xC, a);
+            return;
+        }
+    }
+    if (!(s->flags50 & 0x20000) && s->key74 != rbh_g3E14EC)
+        s->flags50 |= 0x20000;
+    switch (a->phase58) {
+    case 0:
+        if (sub_000833E0(o->anim30))
+            a->phase58++;
+        return;
+    case 1:
+        k = (a->flags20 & 1) ? 2 : 1;
+        goto set;
+    case 2:
+        M1_SWOOP503_STEP(s->tDC >= 0.5f, 6.28318548f);
+        if (!(s->tDC >= 1.0f))
+            return;
+        a->phase58 = 10;
+        return;
+    case 10:
+        m1_AiSetStateB(o, a, 0x11, 0);
+        if (s->flags50 & 0x20000) {
+            sub_001ADBA0(off, o->mtx20[2], -100.0f);
+            sub_001ADAF0(a->aim104, o->pos60, off);
+        } else
+            sub_000F5D40(a->aim104, m1_swoopBase3E1300);
+        a->modeF8 = 2;
+        s->flags50 |= 0x40;
+        if (s->flags50 & 0x20000) {
+            sub_000F5D40(from, o->pos60);
+            from[1] = from[1] + 17.0f;
+            sub_000F5D40(dir, o->mtx20[2]);
+        } else {
+            sub_001AD7E0(dirN, m1_swoopDir3E12F0);
+            sub_001ADBA0(dirS, dirN, 12.5f);
+            sub_001ADAF0(off, m1_swoopBase3E1300, dirS);
+            sub_000F5D40(from, off);
+            from[1] = from[1] + 2.0f;
+            sub_000F5D40b(dir, m1_swoopDir3E12F0);
+        }
+        dir[1] = 0.0f;
+        sub_001AD7E0(dir, dir);
+        if (0.0f >= sub_001AD9D0(dir, dir))
+            dir[0] = 1.0f;
+        sub_001ADA60(side, dir, up);
+        sub_001ADBA0(side, side, -3.0f);
+        sub_001ADAF0(from, from, side);
+        sub_000F5D40(pos, o->pos60);
+        sub_001AD7E0(side, side);
+        sub_001ADBA0(side, side, 2.0f);
+        sub_001ADC60(mid, from, pos, 0.5f);
+        sub_001ADAF0(mid, mid, side);
+        rbi_Curves147E90(a, pos, mid, from);
+        s->tDC = 0.0f;
+        s->rateE0 = m1_frameTime42C858 * 0.0166666675f;
+        a->phase58++;
+        return;
+    case 11:
+        M1_SWOOP503_STEP(1.0f > s->tDC, 3.14159274f);
+        if (!(s->tDC >= 1.0f))
+            return;
+        a->phase58 = 0x14;
+        return;
+    case 20:
+        k = 0x21 - (a->flags20 & 1);       /* 0x20 when mirrored, else 0x21 */
+    set:
+        m1_AiSetStateB(o, a, k, 0);
+        a->phase58++;
+        return;
+    case 21:
+        if (sub_000833E0(o->anim30))
+            a->phase58 = 0x1E;
+        return;
+    case 30:
+        s = a->wk278;
+        m1_AiReset1134B0(a);
+        o->flagsC |= 0xE0;
+        o->flags10 &= 0xFFFFFEC8u;
+        a->flags4C &= ~0x100u;
+        s->flags00 &= ~0x17u;
+        s->flags50 &= 0xFFDBEEBFu;
+        m1_AiSway1561D0(s, -10.0f, m1_frameRate42C85C * 10.0f);
+        if (s->flags50 & 0x10000) {
+            sub_00113AA0(o, a);
+            a->flags4C |= 0x200;
+            s->flags50 &= ~0x10000u;
+        }
+        if (s->flags50 & 0x100000) {
+            s->flags50 &= ~0x100000u;
+            sub_00113190(o, a, 1);
+        }
+        if (a->snd6C == -1)
+            a->snd6C = sub_000494D0(0x10F, o->pos60, 1);
+        m1_ObjSnd05BE30(o->snd13C);
+        if (a->fx70) {
+            sub_00033A70(a->fx70);
+            a->fx70 = 0;
+        }
+        m1_AiGoto113040(o, a, 0x11);
+        return;
+    }
 }

@@ -103,11 +103,15 @@ typedef struct M1Enemy2State {
     uint8_t  unk4C[0x50 - 0x4C];
     float    downTimer;     /* +0x50  0..900 */
     float    landDist;      /* +0x54 */
-    uint8_t  unk58[0x74 - 0x58];
+    uint8_t  unk58[0x5C - 0x58];
+    int32_t  swoopKey;      /* +0x5C  copy of 0x3E14EC when the swoop was set up */
+    uint8_t  unk60[0x74 - 0x60];
     float    launchPos[3];  /* +0x74 */
-    uint8_t  unk80[0xD8 - 0x80];
-    float    stepTimer;     /* +0xD8 */
-    uint8_t  unkDC[0x1B8 - 0xDC];
+    uint8_t  unk80[0x84 - 0x80];
+    uint8_t  curve[3][0x1C];  /* +0x84  swoop path curves for x, y, z (read by 0x62080) */
+    float    stepTimer;     /* +0xD8  swoop: progress 0..1 */
+    float    stepRate;      /* +0xDC  swoop: progress per frame */
+    uint8_t  unkE0[0x1B8 - 0xE0];
     M1Hit    lastHit;       /* +0x1B8 */
 } M1Enemy2State;
 
@@ -142,8 +146,11 @@ typedef struct M1EnemyAi {
     int32_t  targetKind;    /* +0xF8 */
     float    targetSide;    /* +0xFC  sign picks the turn direction (Hypothesis) */
     float    targetDist;    /* +0x100 (Hypothesis: distance to the target; < 40 = close) */
-    M1Actor *target;        /* +0x104 */
-    uint8_t  unk108[0x188 - 0x108];
+    union {                 /* +0x104 */
+        M1Actor *target;
+        float    aim[4];    /* swooping enemies: point the swoop aims at */
+    };
+    uint8_t  unk114[0x188 - 0x114];
     int32_t  shots;         /* +0x188 shots fired in the current volley (0x111280) */
     float    shotWait;      /* +0x18C hold time before the next shot */
     float    volleyEnd;     /* +0x190 hold time that ends the volley */
