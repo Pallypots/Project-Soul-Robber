@@ -72,10 +72,11 @@ typedef struct M1Actor {
 /* One received hit, copied whole into the state block (0x30 bytes). */
 typedef struct M1Hit {
     int32_t  kind;          /* +0x00 */
-    uint8_t  unk04[8];
+    int32_t  level;         /* +0x04  strength step (0x13AD50: stun time grows with it) */
+    int32_t  arg;           /* +0x08  kind-specific value */
     float    damage;        /* +0x0C */
     float    pos[4];        /* +0x10  where the hit landed */
-    uint8_t  unk20[0x10];
+    float    dir[4];        /* +0x20  direction of the blow */
 } M1Hit;
 
 /* Movement/behaviour block of the SECOND enemy type (M1EnemyAi.st). The first enemy type uses a
@@ -142,7 +143,9 @@ typedef struct M1EnemyAi {
     void    *fx;            /* +0x70 */
     float    timer;         /* +0x74 */
     float    move[4];       /* +0x78  move requested this frame (move[1] = climb) */
-    uint8_t  unk088[0xF8 - 0x88];
+    float    shove[3];      /* +0x88  blow direction kept for a push-back (0x13AD50) */
+    float    shoveScale;    /* +0x94 */
+    uint8_t  unk098[0xF8 - 0x98];
     int32_t  targetKind;    /* +0xF8 */
     float    targetSide;    /* +0xFC  sign picks the turn direction (Hypothesis) */
     float    targetDist;    /* +0x100 (Hypothesis: distance to the target; < 40 = close) */

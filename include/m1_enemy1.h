@@ -10,9 +10,12 @@ typedef struct M1Enemy1State {
         uint32_t reactFlags;
         int8_t   reactByte;
     };
-    uint8_t  unk0C[0x20 - 0x0C];
+    int32_t  bone;          /* +0x0C  bone whose height sets the hit zones (0x13AD50) */
+    float    boneOfs;       /* +0x10  added to that bone height */
+    uint8_t  unk14[0x20 - 0x14];
     void    *buddy;         /* +0x20  spawned companion (Hypothesis: first type; seen in 0x142270) */
-    uint8_t  unk24[0x40 - 0x24];
+    int32_t  combo;         /* +0x24  cleared when a new state is entered after a hit */
+    uint8_t  unk28[0x40 - 0x28];
     float    knockPos[4];   /* +0x40  position when knocked back */
     uint32_t evFlags;       /* +0x50  queued reactions: 8, 0x10, 0x400000 (Hypothesis) */
     uint8_t  unk54[0x68 - 0x54];
