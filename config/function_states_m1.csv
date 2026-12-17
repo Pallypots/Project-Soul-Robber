@@ -1788,3 +1788,6 @@ va,name,state,source,obj,waivers,notes
 0x00072600,m1_Sprite072600,Structurally compared,src/game/m1_gs26.c,build/obj_m1/m1_gs26.obj,,C:/Program Files/Git/GS. Twin of 0x72420 emitted through 0x12B50
 0x00157a30,m1_GrabEnter157A30,Structurally compared,src/game/m1_736.c,build/obj_m1/m1_736.obj,,grab enemy state entry; SSE intrinsics keep the * 2.0 multiplies (cl turns x*2 into x+x)
 0x00107330,m1_BehindAngle107330,Structurally compared,src/game/m1_737.c,build/obj_m1/m1_737.obj,,"returns its float in XMM0, written as an ordinary function (as 0x183C40); one double expression keeps the x87 side term"
+0x0018e390,m1_TangentTurn18E390,Structurally compared,src/game/m1_738.c,build/obj_m1/m1_738.obj,,regargs: from=ECX; XMM0 float return written as an ordinary function (as 0x183C40); double sum keeps the x87 length term
+0x00098320,m1_TurnToward098320,Structurally compared,src/game/m1_739.c,build/obj_m1/m1_739.obj,,regargs: o=ESI pt=ECX (ordinary parameters). Capped turn toward a point with yaw wrap
+0x001b6b70,m1_EmitInRange1B6B70,Structurally compared,src/game/m1_740.c,build/obj_m1/m1_740.obj,,emitter box + radius check; goto out keeps the shared clear-flag exit last

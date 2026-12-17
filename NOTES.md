@@ -2213,3 +2213,7 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x72420/0x72600 m1_Sprite* PASS (m1_gs26, were ftol skips): /GS build, (int)(double) __ftol per corner value.
 - 0x157A30 m1_GrabEnter157A30 PASS (m1_736, was hard x*2.0): _mm_mul_ss with _mm_set_ss(2.0f) keeps the multiply.
 - 0x107330 m1_BehindAngle107330 PASS (m1_737, was hard x87 angle math): XMM0 return as ordinary float (0x183C40 precedent); (double) products give the x87 side term.
+- 0x18E390 m1_TangentTurn18E390 PASS (m1_738, was skip ECX input + XMM0 return): both written as ordinary C per precedent.
+- 0x98320 m1_TurnToward098320 PASS (m1_739, was skip): regargs as ordinary params; wrap loops on the field match.
+- 0x98320/0x1B6B70 PASS (m1_739/740). 0x1B6B70: goto out for the shared fail exit, x87 length via (double) products.
+- 0x1ACCE0 r4f_FadeUpdate1ACCE0 PASS (r4f_31, was skip): int index outer loop (jl on the pointer), T *volatile record pointer (0x136270 precedent), stop-call arms before the fade-step arm.
