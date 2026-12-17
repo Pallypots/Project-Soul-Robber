@@ -1,5 +1,6 @@
 /* Area m1, file 745: second enemy type, launched landing (0x163650). Names inferred.
    Types come from m1_enemy.h. */
+#include <xmmintrin.h>
 #include "m1_enemy.h"
 
 float sub_001B2730(const float *a, const float *b);         /* distance */
@@ -84,3 +85,696 @@ void m1_AiLaunchLand163650(M1Actor *o, M1EnemyAi *e) {
     }
 }
 
+
+int   rfl_FacingInRange(M1Actor *o, float x, float z, float lo, float hi);
+int   m1_AiGoto113040b(M1Actor *o, M1EnemyAi *e, int st);
+void  m1_SndStop048250b(int h);
+
+/* 0x15FAA0: turn-to-face check. Phase 0: when the timer has run out, or the enemy is
+   flagged 0x100, go to phase 1; once the target is within 15 degrees either leave into
+   0x22 (flag 0x10000) or go to phase 10. Phase 1: leave into 5 or 2 (flag 0x10000, picked
+   by flag 1), else 1. Phase 10: set state 5. Phase 11: follow the player's reach; when the
+   animation ends leave into 0x18 (stand-up trigger) or 0x22. */
+void m1_AiFaceCheck15FAA0(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s;
+    uint32_t f, g;
+    switch (e->phase) {
+    case 0:
+        if (e->timer <= 0.0f || (e->st->flags & 0x100)) {
+            e->phase = 1;
+            return;
+        }
+        if (!rfl_FacingInRange(o, e->target->pos[0], e->target->pos[2], -0.2617994f, 0.2617994f))
+            return;
+        if (!(e->aiFlagByte[2] & 1)) {
+            e->phase = 10;
+            return;
+        }
+        M1_STANDUP2_EXIT_SND(0x22);
+        return;
+    case 1:
+        g = e->aiFlags;
+        if (g & 0x10000) {
+            if (g & 1) {
+                M1_STANDUP2_EXIT(5);
+                return;
+            }
+            M1_STANDUP2_EXIT(2);
+            return;
+        }
+        M1_STANDUP2_EXIT(1);
+        return;
+    case 10:
+        m1_AiSetState1456E0(o, e, 5, 0);
+        e->phase++;
+        return;
+    case 11:
+        if (sub_00145780(o, 14.0f))
+            sub_00113190(o, e, 1);
+        if (!sub_000833E0(o->anim))
+            return;
+        if (sub_00156040()) {
+            M1_STANDUP2_EXIT(0x18);
+            return;
+        }
+#define m1_AiGoto113040 m1_AiGoto113040b
+        M1_STANDUP2_EXIT_SND(0x22);
+#undef m1_AiGoto113040
+        return;
+    }
+}
+
+int   r3_CheckConds1558F0(int table, void *a, void *b);      /* regargs: table=EAX a=EBX b=EDI */
+
+/* x * 2.0f kept as a multiply by the loaded constant (cl would turn it into an add). */
+#define M1_MUL2(x) _mm_cvtss_f32(_mm_mul_ss(_mm_set_ss(x), _mm_set_ss(2.0f)))
+
+/* 0x15D930: wake from a sleep pose. Any of condition lists 0-2 passing sends the enemy to
+   reaction 0x18. Phase 0: when the animation ends pick phase 20 (3 in 4) or 10. Phases 10
+   and 20 set state 0x21, zero the speeds with a small backward push and start a slow
+   wobble (phase 20 also a second spin channel). Phase 11 leaves into 0x11 once the player
+   is within 15 units. Phase 21: follow the player's reach; when the animation ends leave
+   into 0x18 (stand-up trigger), 0xF (control flag 0x100: wake timer 3, landing distance
+   +10 kept within 0..200), reaction 9 (sleeping kind 3) or 0xD (random wake timer). */
+void m1_AiWake15D930(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s = e->st;
+    uint32_t f;
+    float v;
+    {
+        volatile int r;
+        r = r3_CheckConds1558F0(0, o, e) || r3_CheckConds1558F0(1, o, e) ||
+            r3_CheckConds1558F0(2, o, e);
+        if (r) {
+            sub_0015A270(o, 0x18);
+            return;
+        }
+    }
+    switch (e->phase) {
+    case 0:
+        if (!sub_000833E0(o->anim))
+            return;
+        e->phase = ((sub_001C7EE1() & 3) ? 10 : 0) + 10;
+        return;
+    case 10:
+        m1_AiSetState1456E0(o, e, 0x21, 0);
+        s->fall = m1_frameTime42C858 * 0.005f;
+        s->vel[2] = 0.0f - M1_MUL2(m1_frameRate42C85C * 20.0f);
+        s->vel[1] = 0.0f;
+        s->vel[0] = 0.0f;
+        s->velScale = 1.0f;
+        s->f10 = 0.0f;
+        sub_00147710(e, 1, 0.087266468f, -0.087266468f, M1_MUL2(m1_frameTime42C858 * 0.017453292f), 0);
+        e->phase++;
+        return;
+    case 11:
+        if (!sub_00145780(o, 15.0f))
+            return;
+        M1_STANDUP2_EXIT(0x11);
+        return;
+    case 20:
+        m1_AiSetState1456E0(o, e, 0x21, 0);
+        s->fall = m1_frameTime42C858 * 0.005f;
+        s->vel[2] = 0.0f - M1_MUL2(m1_frameRate42C85C * 20.0f);
+        s->vel[1] = 0.0f;
+        s->vel[0] = 0.0f;
+        s->velScale = 1.0f;
+        s->f10 = 0.0f;
+        sub_00147710(e, 1, 0.087266468f, -0.087266468f, M1_MUL2(m1_frameTime42C858 * 0.017453292f), 0);
+        sub_00147710(e, 3, 1.0f, 0.0f, 0.0f, 0);
+        e->phase++;
+        return;
+    case 21:
+        if (sub_00145780(o, 15.0f))
+            sub_00113480(e, 1);
+        if (sub_00145780(o, 17.5f))
+            sub_00036750(o, 2);
+        if (!sub_000833E0(o->anim))
+            return;
+        if (sub_00156040()) {
+            M1_STANDUP2_EXIT(0x18);
+            return;
+        }
+        if (e->ctlFlags & 0x100) {
+            m1_gF3F7504 = 3.0f;
+            v = e->st->landDist + 10.0f;
+            e->st->landDist = v;
+            if (v < 0.0f)
+                e->st->landDist = 0.0f;
+            else if (v > 200.0f)
+                e->st->landDist = 200.0f;
+            M1_STANDUP2_EXIT(0xF);
+            return;
+        }
+        m1_gF3F7504 = (float)sub_001C7EE1() * 3.0518509e-05f + 1.0f;
+        if (sub_00185420(o) == 3) {
+            sub_0015A270(o, 9);
+            return;
+        }
+        M1_STANDUP2_EXIT_SND(0xD);
+        return;
+    }
+}
+
+extern M1Actor *aab_player;
+float r4_DistanceXZ(const float *a, const float *b);
+
+/* 0x15E5D0: guard pose. Any of condition lists 0-2 passing sends the enemy to reaction
+   0x18. Phase 0: count the dash wait down (not below 0) and leave into 0x1B when it has
+   run out. Phase 10: when the timer has run out leave into 0x11; otherwise, unless the
+   player is between 35 and 75 units away (XZ), leave into 0x13 / 0x12 (by flag 1) or
+   0x11 with equal chance. */
+void m1_AiGuard15E5D0(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s = e->st;
+    uint32_t f;
+    float d;
+    {
+        volatile int r;
+        r = r3_CheckConds1558F0(0, o, e) || r3_CheckConds1558F0(1, o, e) ||
+            r3_CheckConds1558F0(2, o, e);
+        if (r) {
+            sub_0015A270(o, 0x18);
+            return;
+        }
+    }
+    if (e->phase != 0) {
+    if (e->phase != 10)
+        return;
+    if (e->timer <= 0.0f) {
+        M1_STANDUP2_EXIT(0x11);
+        return;
+    }
+    d = r4_DistanceXZ(o->pos, aab_player->pos);
+    if (d > 35.0f && d < 75.0f)
+        return;
+    if (sub_001C7EE1() & 1) {
+        if (e->aiFlags & 1) {
+            M1_STANDUP2_EXIT(0x13);
+            return;
+        }
+        M1_STANDUP2_EXIT(0x12);
+        return;
+    }
+#define m1_AiGoto113040 m1_AiGoto113040b
+    M1_STANDUP2_EXIT(0x11);
+#undef m1_AiGoto113040
+    return;
+    }
+    s->dashSpeed -= m1_frameTime42C858;
+    if (s->dashSpeed < 0.0f)
+        s->dashSpeed = 0.0f;
+    if (s->dashSpeed > 0.0f)
+        return;
+    M1_STANDUP2_EXIT(0x1B);
+    return;
+}
+
+/* 0x15EF10: down on the ground. Condition lists pick a reaction first (0-2: 0x18, 0x1D:
+   0x24, 6 or 0x13: 0x15, 0x12: 0x14, 8: 0x12, 9: 0x13). Otherwise the down timer counts
+   down (kept within 0..900); when it has run out leave into 0x13 / 0x12 (by flag 1) if
+   the player is within 30 units (XZ), else 5 (flag 1) or 4. */
+void m1_AiDown15EF10(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s = e->st;
+    uint32_t f;
+    float v;
+    {
+        volatile int r18;
+        r18 = r3_CheckConds1558F0(0, o, e) || r3_CheckConds1558F0(1, o, e) ||
+              r3_CheckConds1558F0(2, o, e);
+        if (!r18) {
+        if (r3_CheckConds1558F0(0x1D, o, e)) {
+            sub_0015A270(o, 0x24);
+            return;
+        }
+        {
+            volatile int r;
+            r = r3_CheckConds1558F0(6, o, e) || r3_CheckConds1558F0(0x13, o, e);
+            if (r) {
+                sub_0015A270(o, 0x15);
+                return;
+            }
+        }
+        if (r3_CheckConds1558F0(0x12, o, e)) {
+            sub_0015A270(o, 0x14);
+            return;
+        }
+        if (r3_CheckConds1558F0(8, o, e)) {
+            sub_0015A270(o, 0x12);
+            return;
+        }
+        if (r3_CheckConds1558F0(9, o, e)) {
+            sub_0015A270(o, 0x13);
+            return;
+        }
+        }
+        if (r18) {
+            sub_0015A270(o, 0x18);
+            return;
+        }
+    }
+    v = _mm_cvtss_f32(_mm_mul_ss(_mm_set_ss(m1_frameTime42C858), _mm_set_ss(-1.0f))) + e->st->downTimer;
+    e->st->downTimer = v;
+    if (v < 0.0f)
+        e->st->downTimer = 0.0f;
+    else if (v > 900.0f)
+        e->st->downTimer = 900.0f;
+    if (!(s->downTimer <= 0.0f))
+        return;
+    if (!(r4_DistanceXZ(o->pos, aab_player->pos) > 30.0f)) {
+        if (e->aiFlags & 1) {
+            M1_STANDUP2_EXIT(0x13);
+            return;
+        }
+        M1_STANDUP2_EXIT(0x12);
+        return;
+    }
+    if (e->aiFlags & 1) {
+        M1_STANDUP2_EXIT(5);
+        return;
+    }
+    if (!s->helper) {
+#define m1_SndStop048250 m1_SndStop048250b
+        M1_STANDUP2_EXIT(4);
+#undef m1_SndStop048250
+        return;
+    }
+    M1_STANDUP2_EXIT(4);
+}
+
+/* 0x160C00: down on the ground (second kind). Condition lists pick a reaction first
+   (0-2: 0x18, 8: 0x12, 9: 0x13). Otherwise the down timer counts
+   down (kept within 0..900); when it has run out leave into 0x13 / 0x12 (by flag 1) if
+   the player is within 30 units (XZ), else 5 (flag 1) or 4. */
+void m1_AiDown160C00(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s = e->st;
+    uint32_t f;
+    float v;
+    {
+        volatile int r18;
+        r18 = r3_CheckConds1558F0(0, o, e) || r3_CheckConds1558F0(1, o, e) ||
+              r3_CheckConds1558F0(2, o, e);
+        if (!r18) {
+        if (r3_CheckConds1558F0(8, o, e)) {
+            sub_0015A270(o, 0x12);
+            return;
+        }
+        if (r3_CheckConds1558F0(9, o, e)) {
+            sub_0015A270(o, 0x13);
+            return;
+        }
+        }
+        if (r18) {
+            sub_0015A270(o, 0x18);
+            return;
+        }
+    }
+    v = _mm_cvtss_f32(_mm_mul_ss(_mm_set_ss(m1_frameTime42C858), _mm_set_ss(-1.0f))) + e->st->downTimer;
+    e->st->downTimer = v;
+    if (v < 0.0f)
+        e->st->downTimer = 0.0f;
+    else if (v > 900.0f)
+        e->st->downTimer = 900.0f;
+    if (!(s->downTimer <= 0.0f))
+        return;
+    if (!(r4_DistanceXZ(o->pos, aab_player->pos) > 30.0f)) {
+        if (e->aiFlags & 1) {
+            M1_STANDUP2_EXIT(0x13);
+            return;
+        }
+        M1_STANDUP2_EXIT(0x12);
+        return;
+    }
+    if (e->aiFlags & 1) {
+        M1_STANDUP2_EXIT(5);
+        return;
+    }
+    if (!s->helper) {
+#define m1_SndStop048250 m1_SndStop048250b
+        M1_STANDUP2_EXIT(4);
+#undef m1_SndStop048250
+        return;
+    }
+    M1_STANDUP2_EXIT(4);
+}
+
+/* 0x15B090: lying dazed. Condition lists pick a reaction first (0-2: 0x18, 0x1D: 0x24,
+   0x1C: 0x21, 0xF: 0xF). Otherwise the landing distance grows by 0.75 per frame unit (kept
+   within 0..200). When the down timer has run out the enemy either reacts with 9 (sleeping
+   kind 3) or leaves into 0xE; otherwise the timer counts down 1.5 per frame unit while the
+   player is over 40 units away (XZ), 5 when nearer (kept within 0..900). */
+void m1_AiDazed15B090(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s = e->st;
+    M1Enemy2State *t;
+    uint32_t f;
+    float v, d;
+    {
+        volatile int r18;
+        r18 = r3_CheckConds1558F0(0, o, e) || r3_CheckConds1558F0(1, o, e) ||
+              r3_CheckConds1558F0(2, o, e);
+        if (!r18) {
+            if (r3_CheckConds1558F0(0x1D, o, e)) {
+                sub_0015A270(o, 0x24);
+                return;
+            }
+            if (r3_CheckConds1558F0(0x1C, o, e)) {
+                sub_0015A270(o, 0x21);
+                return;
+            }
+            if (r3_CheckConds1558F0(0xF, o, e)) {
+                sub_0015A270(o, 0xF);
+                return;
+            }
+        }
+        if (r18) {
+            sub_0015A270(o, 0x18);
+            return;
+        }
+    }
+    v = m1_frameTime42C858 * 0.75f + e->st->landDist;
+    e->st->landDist = v;
+    if (v < 0.0f)
+        e->st->landDist = 0.0f;
+    else if (v > 200.0f)
+        e->st->landDist = 200.0f;
+    d = r4_DistanceXZ(o->pos, aab_player->pos);
+    if (s->downTimer <= 0.0f) {
+        if (sub_00185420(o) == 3) {
+            sub_0015A270(o, 9);
+            return;
+        }
+        M1_STANDUP2_EXIT_SND(0xE);
+        return;
+    }
+    t = e->st;
+    v = (d > 40.0f ? m1_frameTime42C858 * -1.5f : m1_frameTime42C858 * -5.0f) + t->downTimer;
+    t->downTimer = v;
+    if (v < 0.0f)
+        t->downTimer = 0.0f;
+    else if (v > 900.0f)
+        t->downTimer = 900.0f;
+}
+
+/* 0x15C530: thrown and lying. Condition lists pick a reaction first (0-2: 0x18, 0x1D:
+   0x24, 9: 0x13, 0x1A: 9, 0x1B: 0x1F, 0x1C: 0x21, 0x11: 0xD, 0x12: 0x14). Otherwise the
+   landing distance shrinks per frame unit (kept within 0..200); at 0 leave into 5. */
+void m1_AiThrownLie15C530(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s = e->st;
+    uint32_t f;
+    float v;
+    {
+        volatile int r18;
+        r18 = r3_CheckConds1558F0(0, o, e) || r3_CheckConds1558F0(1, o, e) ||
+              r3_CheckConds1558F0(2, o, e);
+        if (!r18) {
+            if (r3_CheckConds1558F0(0x1D, o, e)) {
+                sub_0015A270(o, 0x24);
+                return;
+            }
+            if (r3_CheckConds1558F0(9, o, e)) {
+                sub_0015A270(o, 0x13);
+                return;
+            }
+            if (r3_CheckConds1558F0(0x1A, o, e)) {
+                sub_0015A270(o, 9);
+                return;
+            }
+            if (r3_CheckConds1558F0(0x1B, o, e)) {
+                sub_0015A270(o, 0x1F);
+                return;
+            }
+            if (r3_CheckConds1558F0(0x1C, o, e)) {
+                sub_0015A270(o, 0x21);
+                return;
+            }
+            if (r3_CheckConds1558F0(0x11, o, e)) {
+                sub_0015A270(o, 0xD);
+                return;
+            }
+            if (r3_CheckConds1558F0(0x12, o, e)) {
+                sub_0015A270(o, 0x14);
+                return;
+            }
+        }
+        if (r18) {
+            sub_0015A270(o, 0x18);
+            return;
+        }
+    }
+    v = _mm_cvtss_f32(_mm_mul_ss(_mm_set_ss(m1_frameTime42C858), _mm_set_ss(-0.25f))) + e->st->landDist;
+    e->st->landDist = v;
+    if (v < 0.0f)
+        e->st->landDist = 0.0f;
+    else if (v > 200.0f)
+        e->st->landDist = 200.0f;
+    if (!(s->landDist <= 0.0f))
+        return;
+    M1_STANDUP2_EXIT(5);
+}
+
+/* x * k kept as a multiply by the loaded constant k (cl folds signs and halves). */
+#define M1_MULK(x, k) _mm_cvtss_f32(_mm_mul_ss(_mm_set_ss(x), _mm_set_ss(k)))
+
+/* 0x15AD80: lying with a helper. Condition lists pick a reaction first (0-2: 0x18, 0x1D:
+   0x24, 6 or 0x13: 0x15, 0x1C: 0x21, 0xC: 0xF). The landing distance grows (0.5 with a
+   helper, else 0.75 per frame unit; kept within 0..200). When the down timer has run out
+   leave into 2; otherwise count it down faster the closer the helper (within 40: 4) or the
+   player (within 40: 5 without a helper, 2 with one; within 60: 3) is, else by 1 (kept
+   within 0..900). */
+void m1_AiLieHelper15AD80(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s = e->st;
+    M1Enemy2State *t;
+    M1Actor *h;
+    uint32_t f;
+    float v, d, k;
+    {
+        volatile int r18, r15;
+        r18 = r3_CheckConds1558F0(0, o, e) || r3_CheckConds1558F0(1, o, e) ||
+              r3_CheckConds1558F0(2, o, e);
+        if (!r18) {
+            if (r3_CheckConds1558F0(0x1D, o, e)) {
+                sub_0015A270(o, 0x24);
+                return;
+            }
+            r15 = r3_CheckConds1558F0(6, o, e);
+            if (!r15) {
+                if (r3_CheckConds1558F0(0x1C, o, e)) {
+                    sub_0015A270(o, 0x21);
+                    return;
+                }
+                r15 = r3_CheckConds1558F0(0x13, o, e);
+            }
+            if (r15) {
+                sub_0015A270(o, 0x15);
+                return;
+            }
+            if (r3_CheckConds1558F0(0xC, o, e)) {
+                sub_0015A270(o, 0xF);
+                return;
+            }
+        }
+        if (r18) {
+            sub_0015A270(o, 0x18);
+            return;
+        }
+    }
+    if (s->helper)
+        k = m1_frameTime42C858 * 0.5f;
+    else
+        k = m1_frameTime42C858 * 0.75f;
+    v = k + e->st->landDist;
+    e->st->landDist = v;
+    if (v < 0.0f)
+        e->st->landDist = 0.0f;
+    else if (v > 200.0f)
+        e->st->landDist = 200.0f;
+    d = r4_DistanceXZ(o->pos, aab_player->pos);
+    if (s->downTimer <= 0.0f) {
+        M1_STANDUP2_EXIT(2);
+        return;
+    }
+    h = (M1Actor *)s->helper;
+    if (h) {
+        if (!(r4_DistanceXZ(o->pos, h->pos) > 40.0f))
+            k = M1_MULK(m1_frameTime42C858, -4.0f);
+        else if (!(d > 40.0f))
+            k = M1_MULK(m1_frameTime42C858, -2.0f);
+        else
+            k = M1_MULK(m1_frameTime42C858, -1.0f);
+    } else if (!(d > 40.0f))
+        k = M1_MULK(m1_frameTime42C858, -5.0f);
+    else if (!(d > 60.0f))
+        k = M1_MULK(m1_frameTime42C858, -3.0f);
+    else
+        k = M1_MULK(m1_frameTime42C858, -1.0f);
+    t = e->st;
+    v = k + t->downTimer;
+    t->downTimer = v;
+    if (v < 0.0f)
+        t->downTimer = 0.0f;
+    else if (v > 900.0f)
+        t->downTimer = 900.0f;
+}
+
+/* 0x15C190: thrown and sliding. Condition lists pick a reaction first (0-2: 0x18, 0x1D:
+   0x24, 9: 0x13, 0x1A: 9, 0x1B: 0x1F, 0x1C: 0x21, 0x12: 0x14). Flag 0x100 leaves into 0xD.
+   Otherwise the landing distance shrinks per frame unit (kept within 0..200); at 0 leave
+   into 5, else slide back at a speed that grows with the distance past 100. */
+void m1_AiThrownSlide15C190(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s = e->st;
+    uint32_t f;
+    float v;
+    {
+        volatile int r18;
+        r18 = r3_CheckConds1558F0(0, o, e) || r3_CheckConds1558F0(1, o, e) ||
+              r3_CheckConds1558F0(2, o, e);
+        if (!r18) {
+            if (r3_CheckConds1558F0(0x1D, o, e)) {
+                sub_0015A270(o, 0x24);
+                return;
+            }
+            if (r3_CheckConds1558F0(9, o, e)) {
+                sub_0015A270(o, 0x13);
+                return;
+            }
+            if (r3_CheckConds1558F0(0x1A, o, e)) {
+                sub_0015A270(o, 9);
+                return;
+            }
+            if (r3_CheckConds1558F0(0x1B, o, e)) {
+                sub_0015A270(o, 0x1F);
+                return;
+            }
+            if (r3_CheckConds1558F0(0x1C, o, e)) {
+                sub_0015A270(o, 0x21);
+                return;
+            }
+            if (r3_CheckConds1558F0(0x12, o, e)) {
+                sub_0015A270(o, 0x14);
+                return;
+            }
+        }
+        if (r18) {
+            sub_0015A270(o, 0x18);
+            return;
+        }
+    }
+    if (s->flags & 0x100) {
+        M1_STANDUP2_EXIT_SND(0xD);
+        return;
+    }
+    v = M1_MULK(m1_frameTime42C858, -0.25f) + e->st->landDist;
+    e->st->landDist = v;
+    if (v < 0.0f)
+        e->st->landDist = 0.0f;
+    else if (v > 200.0f)
+        e->st->landDist = 200.0f;
+    if (s->landDist <= 0.0f) {
+        M1_STANDUP2_EXIT(5);
+        return;
+    }
+    v = e->st->landDist - 100.0f;
+    if (v < 0.0f)
+        v = v * 0.005f;
+    else
+        v = v * 0.0025f;
+    s->vel[2] = 0.0f - M1_MUL2(m1_frameRate42C85C * 25.0f) * (v + 1.0f);
+    s->vel[1] = 0.0f;
+    s->vel[0] = 0.0f;
+    s->velScale = 1.0f;
+}
+
+void r3_AddClamped155E30(M1EnemyAi *e, float d);              /* regargs: e=EAX */
+
+/* Inline copy of 0x155E30: add d to the down timer and keep it within 0..900. */
+static __forceinline void m1_DownAdd745(M1EnemyAi *e, float d) {
+    M1Enemy2State *t = e->st;
+    float v = t->downTimer + d;
+    t->downTimer = v;
+    if (v < 0.0f)
+        t->downTimer = 0.0f;
+    else if (v > 900.0f)
+        t->downTimer = 900.0f;
+}
+
+/* 0x15A680: knocked flat. Condition lists 0-2 send the enemy to reaction 0x18. When the
+   down timer has run out leave into 6; otherwise count it down: without a helper by 5
+   (player within 40 units, XZ) or 2; with one by 4 when the helper is within 30 units,
+   else by 3 (player within 30) or 1. */
+void m1_AiFlat15A680(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s = e->st;
+    M1Actor *h;
+    uint32_t f;
+    {
+        volatile int r;
+        r = r3_CheckConds1558F0(0, o, e) || r3_CheckConds1558F0(1, o, e) ||
+            r3_CheckConds1558F0(2, o, e);
+        if (r) {
+            sub_0015A270(o, 0x18);
+            return;
+        }
+    }
+    if (s->downTimer <= 0.0f) {
+        M1_STANDUP2_EXIT(6);
+        return;
+    }
+    h = (M1Actor *)s->helper;
+    if (!h) {
+        if (!(r4_DistanceXZ(o->pos, aab_player->pos) > 40.0f))
+            m1_DownAdd745(e, M1_MULK(m1_frameTime42C858, -5.0f));
+        else
+            m1_DownAdd745(e, M1_MULK(m1_frameTime42C858, -2.0f));
+        return;
+    }
+    if (!(r4_DistanceXZ(o->pos, h->pos) > 30.0f)) {
+        m1_DownAdd745(e, M1_MULK(m1_frameTime42C858, -4.0f));
+        return;
+    }
+    if (!(r4_DistanceXZ(o->pos, aab_player->pos) > 30.0f))
+        r3_AddClamped155E30(e, M1_MULK(m1_frameTime42C858, -3.0f));
+    else
+        r3_AddClamped155E30(e, M1_MULK(m1_frameTime42C858, -1.0f));
+}
+
+/* 0x15B850: dazed after a throw. Condition lists pick a reaction first (0-2: 0x18, 0x1D:
+   0x24, 9: 0x13, 0x1C: 0x21). Otherwise the down timer counts down (kept within 0..900);
+   when it has run out leave into 0x13 if the player is within 30 units (XZ), else 5. */
+void m1_AiThrowDazed15B850(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s = e->st;
+    uint32_t f;
+    float v;
+    {
+        volatile int r18;
+        r18 = r3_CheckConds1558F0(0, o, e) || r3_CheckConds1558F0(1, o, e) ||
+              r3_CheckConds1558F0(2, o, e);
+        if (!r18) {
+            if (r3_CheckConds1558F0(0x1D, o, e)) {
+                sub_0015A270(o, 0x24);
+                return;
+            }
+            if (r3_CheckConds1558F0(9, o, e)) {
+                sub_0015A270(o, 0x13);
+                return;
+            }
+            if (r3_CheckConds1558F0(0x1C, o, e)) {
+                sub_0015A270(o, 0x21);
+                return;
+            }
+        }
+        if (r18) {
+            sub_0015A270(o, 0x18);
+            return;
+        }
+    }
+    v = M1_MULK(m1_frameTime42C858, -1.0f) + e->st->downTimer;
+    e->st->downTimer = v;
+    if (v < 0.0f)
+        e->st->downTimer = 0.0f;
+    else if (v > 900.0f)
+        e->st->downTimer = 900.0f;
+    if (!(s->downTimer <= 0.0f))
+        return;
+    if (!(r4_DistanceXZ(o->pos, aab_player->pos) > 30.0f)) {
+        M1_STANDUP2_EXIT(0x13);
+        return;
+    }
+    M1_STANDUP2_EXIT(5);
+}
