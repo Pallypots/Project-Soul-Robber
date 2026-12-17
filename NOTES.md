@@ -2226,3 +2226,4 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x15E10 r1d_DrawElemC015E10 PASS (r1d_22): copy of r1d_21 with per-corner colour scales.
 - 0x16B80 r1d_DrawElemS016B80 PASS (r1d_23): no-rotation variant of r1d_21.
 - 0x17650 r1d_DrawPlain017650 PASS (r1d_24): plain quad sibling; corner sums in double keep the x87 chain.
+- Batch 2026-12-17: PASS 0x8F430 (m1_gs27: /GS single exit; nested if + volatile result read stops cl duplicating the cookie epilogue), 0x19CE60 (a19_6 main frame loop; _mm_cvtt_ss2si + literal fconsts; alias r6b_ReturnZeroB keeps the two 0x8080 calls), 0x1A0DB0 (a1a_8 state-stack pump; forceinline FindId copy at inlined sites; `for(;;);` for the negative-index spin; volatile reread after the resume call stops cl merging it with enter). Skipped: 0x1A3940 (C++ try/catch), 0x112670 (two-predecessor /GS exit), 0x1AB640 (ucomiss+lahf).
