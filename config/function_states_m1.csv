@@ -1791,3 +1791,5 @@ va,name,state,source,obj,waivers,notes
 0x0018e390,m1_TangentTurn18E390,Structurally compared,src/game/m1_738.c,build/obj_m1/m1_738.obj,,regargs: from=ECX; XMM0 float return written as an ordinary function (as 0x183C40); double sum keeps the x87 length term
 0x00098320,m1_TurnToward098320,Structurally compared,src/game/m1_739.c,build/obj_m1/m1_739.obj,,regargs: o=ESI pt=ECX (ordinary parameters). Capped turn toward a point with yaw wrap
 0x001b6b70,m1_EmitInRange1B6B70,Structurally compared,src/game/m1_740.c,build/obj_m1/m1_740.obj,,emitter box + radius check; goto out keeps the shared clear-flag exit last
+0x00155d10,m1_HitFx155D10,Structurally compared,src/game/m1_741.c,build/obj_m1/m1_741.obj,,regargs: m=EDI (ordinary parameter). Six spawn calls written as switch arms so cl cross-jumps them instead of computing the kind with setne/lea
+0x0003b420,m1_PitchTo03B420,Structurally compared,src/game/m1_742.c,build/obj_m1/m1_742.obj,,regargs: m=EAX; XMM0 float return written as ordinary C (as 0x183C40). Angle between node-local direction to a point and its flat copy

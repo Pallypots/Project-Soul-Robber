@@ -2217,3 +2217,6 @@ Area prefix: `m1` (src\game\m1_*.c, include\m1.h, config\*_m1.csv, build\obj_m1)
 - 0x98320 m1_TurnToward098320 PASS (m1_739, was skip): regargs as ordinary params; wrap loops on the field match.
 - 0x98320/0x1B6B70 PASS (m1_739/740). 0x1B6B70: goto out for the shared fail exit, x87 length via (double) products.
 - 0x1ACCE0 r4f_FadeUpdate1ACCE0 PASS (r4f_31, was skip): int index outer loop (jl on the pointer), T *volatile record pointer (0x136270 precedent), stop-call arms before the fade-step arm.
+- 0x155D10 m1_HitFx155D10 PASS (m1_741, was branch-pushed args): write each call in a switch arm; if/else calls got merged into setne/lea kind arithmetic, switch keeps branch-pushed args.
+- 0x3C2D0 retried (if/else arms, alias callee, byte-offset address, ternary over union views): cl either merges into one unconditional call or keeps two calls; parked $S/park/m1_742_3C2D0.c.
+- 0x3B420 m1_PitchTo03B420 PASS (m1_742, was XMM0-return skip): ordinary float return per 0x183C40.
