@@ -104,3 +104,4 @@ va,name,state,source,obj,waivers,notes
 0x001b7580,r4b_ShadowQuads1B7580,Structurally compared,src/game/r4b_22.c,build/obj_r4b/r4b_22.obj,,"Segment shadow quads (regargs keep=EAX m=ECX out=EDX); light dir only set when keep==0 (uninitialised otherwise, as the original); alias names keep the branch copies apart; fcompi product test matches."
 0x001b05e0,r4b_AnimStep1B05E0,Structurally compared,src/game/r4b_23.c,build/obj_r4b/r4b_23.obj,,animation key stepper; forceinline main-track step used twice; volatile v
 0x001bc320,r4b_OverlayQuad1BC320,Structurally compared,src/game/r4b_24.c,build/obj_r4b/r4b_24.obj,,"overlay quad draw; stage-state struct array, volatile u32->float"
+0x001b9510,r4b_TexRound1B9510,Structurally compared,src/game/r4b_25.c,build/obj_r4b/r4b_25.obj,,texture size rounding; volatile per-format sizes stop lea rematerialisation
