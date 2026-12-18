@@ -1,13 +1,13 @@
-/* Area m1, file 759: boss reaction pick (0x00173710). Names inferred. */
+/* Area m1, file 759: boss reaction pick (0x00173710) and timed move (0x00173CE0). Names inferred. */
 #include <stdint.h>
 
 typedef struct M1Bo759 {
-    uint8_t _0[8]; int32_t kind; uint8_t _c[4]; uint32_t flags; uint8_t _14[0x30 - 0x14];
+    uint8_t _0[8]; int32_t kind; uint32_t drawFlags; uint32_t flags; uint8_t _14[0x30 - 0x14];
     uint8_t *res30; uint8_t _34[0x54 - 0x34]; float f54; uint8_t _58[8]; float pos[4];
 } M1Bo759;
 typedef struct M1Bs759 {
-    uint8_t _0[0x50]; int32_t move; float f54; uint8_t _58[4]; uint32_t f5c; int32_t clip;
-    uint8_t _64[0x74 - 0x64]; float at[4]; uint8_t _84[0xB8 - 0x84]; int32_t busy;
+    uint8_t _0[0x50]; int32_t move; float f54; float t58; uint32_t f5c; int32_t clip;
+    uint8_t _64[0x74 - 0x64]; float at[4]; uint8_t tm84[0xB8 - 0x84]; int32_t busy;
 } M1Bs759;
 typedef struct M1Clip759 { uint8_t _0[0x10]; float len; } M1Clip759;
 
@@ -96,4 +96,68 @@ void m1_BossReact173710(M1Bo759 *o, M1Bs759 *s)
     goto play;
 done:
     s->f54 = m1_frameTime42C858 * 0.0523598790f;
+}
+
+typedef struct M1Mdl759 { uint8_t _0[0xC4]; float speed; } M1Mdl759;
+void   sub_000ED780b(M1Bo759 *o);                        /* leave the move */
+int    sub_00172EE0(uint8_t *tm, float step);            /* regarg tm=EAX: timer advance, 1 when due */
+int    sub_00172FF0(uint8_t *tm);                        /* regarg tm=EAX: timer done */
+void   m1_AnimScale0EE6D0(M1Bo759 *o, float s);
+int    sub_000833E0(uint8_t *anim);
+
+/* 0x00173CE0: timed boss move. With no time left, leave. Phases 0-2 run the timer at
+   0.2 x time (stepping the clip timer by frame x 0.0122 x 2), phase 3+ at time x 2 x
+   rate. Phase 0 waits for the clip end, then plays clip 3 (+7 for kind 9 with flag
+   0x1000) at double speed, or jumps two phases when the timer fired; phase 1 plays
+   clip 2 (+7) when it fired; both clear draw flag 0x20 and set flag 0x100. Phase 2
+   stores the rate and caps the time at 0.5 once the timer ends. */
+void m1_TimedMove173CE0(M1Bo759 *o, M1Bs759 *s)
+{
+    volatile float two = 2.0f;            /* keeps x*2 a multiply with the 2.0 constant */
+    float v;
+    int k = 0;
+    volatile int zero = 0;                /* stops cl folding 7 + 3 on the k == 0 path */
+
+    if (0.0f >= s->t58) {
+        sub_000ED780b(o);
+        return;
+    }
+    if (s->move < 3) {
+        v = s->t58 * 0.2f;
+        k = sub_00172EE0(s->tm84, m1_frameTime42C858 * 0.0122173047f * two);
+    } else {
+        v = s->t58 * two * s->f54;
+    }
+    m1_AnimScale0EE6D0(o, v);
+    switch (s->move) {
+    case 0:
+        if (!sub_000833E0(o->res30))
+            break;
+        if (!k) {
+            m1_PlayClip172C90(s, ((o->kind == 9 && (s->f5c & 0x1000)) ? 7 : zero) + 3);
+            ((M1Mdl759 *)*(uint8_t **)(o->res30 + 0x14))->speed *= two;
+            s->move++;
+            break;
+        }
+        m1_PlayClip172C90(s, ((o->kind == 9 && (s->f5c & 0x1000)) ? 7 : 0) + 2);
+        o->drawFlags &= ~0x20u;
+        o->flags |= 0x100;
+        s->move += 2;
+        break;
+    case 1:
+        if (!k)
+            break;
+        m1_PlayClip172C90(s, ((o->kind == 9 && (s->f5c & 0x1000)) ? 7 : 0) + 2);
+        o->drawFlags &= ~0x20u;
+        o->flags |= 0x100;
+        s->move++;
+        break;
+    case 2:
+        if (sub_00172FF0(s->tm84) && s->t58 > 0.5f) {
+            s->f54 = v;
+            s->t58 = 0.5f;
+            s->move++;
+        }
+        break;
+    }
 }
