@@ -5,19 +5,7 @@
 typedef struct M1V4_773 { float x, y, z, w; } M1V4_773;
 typedef struct M1Mtx773 { M1V4_773 r[4]; } M1Mtx773;
 
-/* One sprite of a list. */
-typedef struct M1Spr773 {
-    uint8_t   pad00[0x40];
-    M1Mtx773  m40;          /* +0x40 */
-    M1V4_773  pos60;        /* +0x60 (overlaps m40.r[2]) */
-} M1Spr773;
-#define SPR(s, off, T) (*(T *)((uint8_t *)(s) + (off)))
-
-typedef struct M1SprNode773 {
-    uint8_t   pad00[0x40];
-    M1Mtx773  m40;          /* +0x40 */
-    M1V4_773  v80;          /* +0x80; next link at +0x84 */
-} M1SprNode773;
+#define SPR(s, off, T) (*(T *)((uint8_t *)(s) + (off)))   /* vector at a raw offset */
 
 typedef struct M1Sprite773 {
     uint8_t  pad00[0x40];
