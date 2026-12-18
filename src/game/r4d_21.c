@@ -1,6 +1,6 @@
-/* Area r4d, file 21: voice position and volume (0x001AB640). Names inferred. */
+/* Area r4d, file 21: voice position and volume (0x001AB640) and volume (0x001AB4E0). Names inferred. */
 #include "r4d.h"
-#pragma intrinsic(sin, cos)
+#pragma intrinsic(sin, cos, log10)
 #pragma float_control(precise, off)   /* lets cl emit fsin/fcos inline like the original */
 
 extern float aac_g365170[];           /* per-voice range factor */
@@ -8,6 +8,60 @@ void OOG_STDCALL sub_00222795(void *o, float x, float y, float z, int apply);
 void OOG_STDCALL sub_00222795b(void *o, float x, float y, float z, int apply); /* same; keeps both calls */
 void OOG_STDCALL sub_002227CD(void *o, void *params);
 void r4f_VoiceVolume1AB4E0(int v, int vol);
+
+typedef struct R4dVolItem21 {
+    uint16_t kind, w2, w4, w6; float f8; float level; void *voice; void *desc;
+} R4dVolItem21;
+typedef struct R4dVolList21 { int32_t count; R4dVolItem21 *items; R4dVolItem21 item; } R4dVolList21;
+extern void   *r4f_voiceH40E5D8[];
+extern uint8_t r4d_volDesc27B810[];
+static int32_t r4d_firstVoice;        /* 0x0040EDC8, set once (guard bit at 0x0040EDCC) */
+static uint32_t r4d_firstVoiceSet;
+void OOG_STDCALL sub_00222625(void *dev, R4dVolList21 *list);
+
+/* 0x001AB4E0: set voice v's volume vol (0 = silent): level = log10(vol / 16383) * 0.15625
+   + 1, clamped to 0..1, sent to the device as a one-item parameter list. */
+void r4f_VoiceVolume1AB4E0(int v, int vol)
+{
+    R4dVolList21 l;
+    R4dDrvVoice *p;
+    void *h = r4f_voiceH40E5D8[v];
+    float f, g;
+
+    if (!h)
+        return;
+    if (!(r4d_firstVoiceSet & 1)) {
+        r4d_firstVoiceSet |= 1;
+        r4d_firstVoice = v;
+    }
+    p = &r4d_drvVoices40CF50[v];
+    if (!p->b28 || p->id00 == -1 || v >= 0x2D)
+        return;
+    if (vol > 0) {
+        f = (float)(log10(vol * 6.10388815e-05f) * 0.15625f + 1.0f);
+        if (0.0f > f)
+            g = 0.0f;
+        else if (f > 1.0f)
+            g = 1.0f;
+        else
+            g = f;
+    } else {
+        g = 0.0f;
+    }
+    p->f0C = vol;
+    l.count = 1;
+    l.item.voice = h;
+    l.item.kind = 1;
+    l.items = &l.item;
+    l.item.w2 = 0;
+    l.item.w4 = 0;
+    l.item.w6 = 0;
+    l.item.f8 = 0.0f;
+    l.item.level = g;
+    l.item.desc = r4d_volDesc27B810;
+    sub_00222625(r4d_drvDev40E690, &l);
+    sub_00223F9C();
+}
 
 /* 0x001AB640: place voice v. dist 0..255 becomes a radius (linear below 127, then
    scaled by the voice's range factor), angle in degrees (0 and 90 exact) gives the

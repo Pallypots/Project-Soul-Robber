@@ -126,9 +126,12 @@ void   r4d_TrackUpdateAll(void);                /* 0x0019AE00 */
 /* ------------------------------------------------------------ sound driver (0x001AA970..0x001AB3C5) */
 typedef struct R4dDrvVoice {  /* 0x0040CF50, 0x70 bytes each */
     int32_t  id00;            /* +0x00 */
-    uint8_t  unk04[0x0C];
+    uint8_t  unk04[0x08];
+    int32_t  f0C;             /* +0x0C last volume */
     int32_t  f10;             /* +0x10 */
-    uint8_t  unk14[0x16];
+    uint8_t  unk14[0x14];
+    uint8_t  b28;             /* +0x28 in use */
+    uint8_t  b29;             /* +0x29 */
     uint8_t  b2A;             /* +0x2A */
     uint8_t  unk2B[0x70 - 0x2B];
 } R4dDrvVoice;
