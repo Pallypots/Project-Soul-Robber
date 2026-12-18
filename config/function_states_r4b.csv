@@ -102,3 +102,4 @@ va,name,state,source,obj,waivers,notes
 0x001b8870,r4b_GifTag1Set1B8870,Structurally compared,src/game/r4b_20.c,build/obj_r4b/r4b_20.obj,,One-register GIF tag; volatile bitfield struct like r4_15.c.
 0x001ba170,r4b_RtInit1BA170,Structurally compared,src/game/r4b_21.c,build/obj_r4b/r4b_21.obj,,Render-target texture setup; inline log2 helper; explicit 64-bit masks on a volatile TEX0 word; walk biased by 4 with signed compares.
 0x001b7580,r4b_ShadowQuads1B7580,Structurally compared,src/game/r4b_22.c,build/obj_r4b/r4b_22.obj,,"Segment shadow quads (regargs keep=EAX m=ECX out=EDX); light dir only set when keep==0 (uninitialised otherwise, as the original); alias names keep the branch copies apart; fcompi product test matches."
+0x001b05e0,r4b_AnimStep1B05E0,Structurally compared,src/game/r4b_23.c,build/obj_r4b/r4b_23.obj,,animation key stepper; forceinline main-track step used twice; volatile v
