@@ -1,4 +1,4 @@
-/* Area r4d, file 21: voice position and volume (0x001AB640) and volume (0x001AB4E0). Names inferred. */
+/* Area r4d, file 21: voice position and volume (0x001AB640) volume (0x001AB4E0) and music volume (0x001AC3E0). Names inferred. */
 #include "r4d.h"
 #pragma intrinsic(sin, cos, log10)
 #pragma float_control(precise, off)   /* lets cl emit fsin/fcos inline like the original */
@@ -105,4 +105,117 @@ void r4d_VoicePlace1AB640(unsigned int vol, unsigned int angle, unsigned int dis
         return;
     }
     r4f_VoiceVolume1AB4E0(v, vol);
+}
+
+typedef struct R4dMus21 { uint8_t _0[0x14]; int32_t vol[4]; int32_t id24; uint8_t _28[0x70 - 0x28]; } R4dMus21;
+extern R4dMus21 r4d_mus40E358[4];
+extern void    *r4d_musVoice40E300[4];
+extern int32_t  r4d_musSel366DD0[];
+extern void    *r4d_playA40E5CC, *r4d_playB40E34C;
+extern uint8_t  r4d_desc27B934[], r4d_desc27B928[], r4d_desc27B918[];
+extern uint8_t  r4d_desc27B910[], r4d_desc27B908[], r4d_desc27B900[], r4d_desc27B8F8[];
+
+/* 0x001AC3E0: set channel ch's volume vol on music id (one of 4 tracks): level =
+   log10(vol / 16383) * 0.15625 + 1, scaled 0.9 (modes 0/1) or 0.92, clamped 0..1. Mix
+   kind 0 or channels 0/1 use the track voice; kind 1 channels 2/3 use the A/B player
+   when present with a 0.985-scaled second level; other kinds pick a per-channel
+   descriptor. Mode != 0 forces the plain descriptor. */
+void r4d_MusVolume1AC3E0(int kind, int ch, int vol, int id)
+{
+    R4dVolList21 l;
+    R4dMus21 *m = r4d_mus40E358;
+    int k;
+    int mode;
+    int sel;
+    float f, g, f8, f2;
+
+    for (k = 0; k < 4; k++, m++) {
+        if (m->id24 == id)
+            break;
+    }
+    if (k == 4)
+        return;
+    m->vol[ch] = vol;
+    mode = r4d_drvMode40E348;
+    if (vol > 0) {
+        f = (float)(log10(vol * 6.10388815e-05f) * 0.15625f + 1.0f);
+        if (mode == 0)
+            f *= 0.899999976f;
+        else if (mode == 1)
+            f *= 0.899999976f;
+        else
+            f *= 0.920000017f;
+        f8 = 0.0f;
+        if (f8 > f)
+            g = f8;
+        else if (f > 1.0f)
+            g = 1.0f;
+        else
+            g = f;
+    } else {
+        f8 = 0.0f;
+        g = f8;
+    }
+    l.count = 1;
+    l.items = &l.item;
+    l.item.kind = 1;
+    l.item.w2 = 0;
+    l.item.w4 = 0;
+    l.item.w6 = 0;
+    l.item.f8 = f8;
+    l.item.level = g;
+    sel = r4d_musSel366DD0[kind];
+    if (sel == 0) {
+        l.item.voice = r4d_musVoice40E300[k];
+        l.item.desc = r4d_desc27B934;
+    } else if (sel == 1) {
+        if (ch == 0 || ch == 1) {
+            l.item.voice = r4d_musVoice40E300[k];
+            l.item.desc = r4d_desc27B934;
+        } else if (ch == 2) {
+            if (!r4d_playA40E5CC) {
+                l.item.voice = r4d_musVoice40E300[k];
+                l.item.desc = r4d_desc27B928;
+            } else {
+                f2 = (float)(log10(vol * 6.10388815e-05f) * 0.15625f + 1.0f) * 0.985000014f;
+                if (0.0f > f2)
+                    ;
+                else if (f2 > 1.0f)
+                    f8 = 1.0f;
+                else
+                    f8 = f2;
+                l.item.f8 = f8;
+                l.item.voice = r4d_playA40E5CC;
+                l.item.desc = r4d_desc27B928;
+            }
+        } else {
+            if (!r4d_playB40E34C) {
+                l.item.voice = r4d_musVoice40E300[k];
+                l.item.desc = r4d_desc27B918;
+            } else {
+                f2 = (float)(log10(vol * 6.10388815e-05f) * 0.15625f + 1.0f) * 0.985000014f;
+                if (0.0f > f2)
+                    ;
+                else if (f2 > 1.0f)
+                    f8 = 1.0f;
+                else
+                    f8 = f2;
+                l.item.f8 = f8;
+                l.item.voice = r4d_playB40E34C;
+                l.item.desc = r4d_desc27B918;
+            }
+        }
+    } else {
+        l.item.voice = r4d_musVoice40E300[k];
+        switch (ch) {
+        case 0: l.item.desc = r4d_desc27B910; break;
+        case 1: l.item.desc = r4d_desc27B908; break;
+        case 2: l.item.desc = r4d_desc27B900; break;
+        case 3: l.item.desc = r4d_desc27B8F8; break;
+        }
+    }
+    if (mode)
+        l.item.desc = r4d_volDesc27B810;
+    sub_00222625(r4d_drvDev40E690, &l);
+    sub_00223F9C();
 }
