@@ -1,4 +1,4 @@
-/* Area m1, file 759: boss reaction pick (0x00173710) and direction from angles (0x0003D2A0). Names inferred. */
+/* Area m1, file 759: boss reaction pick (0x00173710). Names inferred. */
 #include <stdint.h>
 
 typedef struct M1Bo759 {
@@ -96,33 +96,4 @@ void m1_BossReact173710(M1Bo759 *o, M1Bs759 *s)
     goto play;
 done:
     s->f54 = m1_frameTime42C858 * 0.0523598790f;
-}
-
-void sub_000F5D40(float *d, const void *s);
-void sub_001AD940(float *m);                               /* identity */
-void sub_001AD8B0(float *d, const float *m, float a);      /* rotate about x */
-void sub_001AD8E0(float *d, const float *m, float a);      /* rotate about y */
-void m1_VecXform1AD9B0(float *d, const float *m, const float *v);
-
-/* 0x0003D2A0 (input o=EAX, written as a parameter): direction from the two angles (in
-   degrees) at o+0x10: rotate the +z axis by angle 0 about x, then angle 1 about y. */
-void m1_DirFromAngles03D2A0(uint8_t *o, float *out)
-{
-    float v[4];
-    float z[4];
-    float m[16];
-
-    z[0] = 0.0f;
-    z[1] = 0.0f;
-    z[2] = 1.0f;
-    z[3] = 1.0f;
-    sub_000F5D40(v, o + 0x10);
-    v[2] = 0.0f;
-    v[3] = 1.0f;
-    v[0] = (float)((double)v[0] * 3.14159274f * 0.00555555569f);   /* x87 like the original */
-    v[1] = (float)((double)v[1] * 3.14159274f * 0.00555555569f);
-    sub_001AD940(m);
-    sub_001AD8B0(m, m, v[0]);
-    sub_001AD8E0(m, m, v[1]);
-    m1_VecXform1AD9B0(out, m, z);
 }
