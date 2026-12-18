@@ -1,4 +1,4 @@
-/* Area m1, file 759: boss reaction pick (0x00173710) and timed move (0x00173CE0). Names inferred. */
+/* Area m1, file 759: boss reaction pick (0x00173710) timed move (0x00173CE0) and idle (0x00173920). Names inferred. */
 #include <stdint.h>
 
 typedef struct M1Bo759 {
@@ -6,8 +6,8 @@ typedef struct M1Bo759 {
     uint8_t *res30; uint8_t _34[0x54 - 0x34]; float f54; uint8_t _58[8]; float pos[4];
 } M1Bo759;
 typedef struct M1Bs759 {
-    uint8_t _0[0x50]; int32_t move; float f54; float t58; uint32_t f5c; int32_t clip;
-    uint8_t _64[0x74 - 0x64]; float at[4]; uint8_t tm84[0xB8 - 0x84]; int32_t busy;
+    uint8_t _0[0x4C]; int32_t nextMode; int32_t move; float f54; float t58; uint32_t f5c; int32_t clip;
+    uint8_t _64[0x74 - 0x64]; float at[4]; uint8_t tm84[0xB8 - 0x84]; int32_t busy; uint8_t _bc[4]; int32_t mode;
 } M1Bs759;
 typedef struct M1Clip759 { uint8_t _0[0x10]; float len; } M1Clip759;
 
@@ -159,5 +159,87 @@ void m1_TimedMove173CE0(M1Bo759 *o, M1Bs759 *s)
             s->move++;
         }
         break;
+    }
+}
+
+typedef void (*M1BossFn759)(M1Bo759 *o, M1Bs759 *s);
+extern M1BossFn759 m1_bossFn32B1C8;                      /* 0x0032B1C8 */
+void   sub_00172B50(M1Bs759 *s, int k, M1Bo759 *o);      /* regargs: k=EAX s=ECX */
+void   m1_RandHold172D20(M1Bo759 *o, M1Bs759 *s);        /* regargs: o=EAX s=ESI */
+void   m1_BoneRelease1CEDF0(M1Bo759 *o);
+void   m1_BoneHold1CEDA0(M1Bo759 *o);
+void   sub_000494D0(int id, const float *pos, int a);    /* positional sound */
+int    aab_Rand(void);
+
+/* 0x00173920: boss idle. Phase 0: an armed mode (unless kind 0x17 or 7) goes to phase
+   1; with the timer run out, kinds 0x10-0x14 wait, 0x15/0x16 with flag 0x1000 play
+   sound 0x194 and set 5 s, 0xA/6/7 pick reaction 2, 0x17 reaction 2 or 10 at random,
+   kind 3 with flag 0x1000 waits, others reaction 2 or 5. Phase 1: mode 0 holds at
+   random and restarts; mode 3 hands over to mode 6. Phase 2: at timer end play clip 9,
+   release and advance. Phase 3: at clip end play clip 7, hold, step back, 5 s. */
+void m1_BossIdle173920(M1Bo759 *o, M1Bs759 *s)
+{
+    int k;
+    volatile int odd;
+
+    switch (s->move) {
+    case 0:
+        if (s->mode && o->kind != 0x17 && o->kind != 7) {
+            s->move = 1;
+            return;
+        }
+        if (!(0.0f >= s->t58))
+            return;
+        k = o->kind;
+        if (k >= 0x10 && k <= 0x14)
+            return;
+        if (k == 0x15 || k == 0x16) {
+            if (s->f5c & 0x1000) {
+                sub_000494D0(0x194, o->pos, 0);
+                s->t58 = 5.0f;
+            }
+            return;
+        }
+        if (k == 0xA || k == 6 || k == 7) {
+            sub_00172B50(s, 2, o);
+            return;
+        }
+        if (k == 0x17) {
+            sub_00172B50(s, (aab_Rand() & 1) ? 2 : 10, o);
+            return;
+        }
+        if (k == 3 && (s->f5c & 0x1000))
+            return;
+        odd = aab_Rand() % 2 >= 1;         /* volatile: keeps setge/dec/and/add (2 or 5) */
+        sub_00172B50(s, ((odd - 1) & 3) + 2, o);
+        return;
+    case 1:
+        if (s->mode) {
+            if (s->mode == 3) {
+                s->nextMode = 6;
+                s->move = 0;
+                s->f54 = 0.0f;
+                m1_bossFn32B1C8(o, s);
+            }
+            return;
+        }
+        m1_RandHold172D20(o, s);
+        s->move = 0;
+        return;
+    case 2:
+        if (0.0f >= s->t58) {
+            m1_PlayClip172C90(s, 9);
+            m1_BoneRelease1CEDF0(o);
+            s->move++;
+        }
+        return;
+    case 3:
+        if (sub_000833E0(o->res30)) {
+            m1_PlayClip172C90(s, 7);
+            m1_BoneHold1CEDA0(o);
+            s->move--;
+            s->t58 = 5.0f;
+        }
+        return;
     }
 }
