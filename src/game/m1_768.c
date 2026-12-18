@@ -66,3 +66,64 @@ void m1_AiGetUp15DFA0(M1Actor *o, M1EnemyAi *e) {
         return;
     }
 }
+
+float sub_001B2770(const float *a, const float *b);         /* distance */
+void  sub_000F5D40(float *d, const float *s);                /* copy vector */
+float m1_LineHit145DA0(const float *from, const float *to, int a, int *mask, int b);   /* -1: clear */
+int   m1_AiGoto113040c(M1Actor *o, M1EnemyAi *e, int st);   /* same 0x113040 */
+extern M1Actor *aab_player;
+
+/* 0x15F490: alert check. Any of condition lists 0-2 passing sends the enemy to reaction
+   0x18. Otherwise, when the player is within 60 units and the line from the enemy to
+   15 units below the player is clear, leave the state: kind 0x3B goes to 0xD (3 in 4,
+   with a cry) or 0x13 when flag 1 is set, else 0x11 or 0xF with equal chance; other kinds
+   go to 0xF (flag 1) or 2. */
+void m1_AiAlert15F490(M1Actor *o, M1EnemyAi *e) {
+    M1Enemy2State *s;
+    uint32_t f;
+    float to[4], from[4];
+    int mask[2];
+    {
+        volatile int r;
+        r = r3_CheckConds1558F0(0, o, e) || r3_CheckConds1558F0(1, o, e) ||
+            r3_CheckConds1558F0(2, o, e);
+        if (r) {
+            sub_0015A270(o, 0x18);
+            return;
+        }
+    }
+    if (60.0f >= sub_001B2770(o->pos, aab_player->pos)) {
+        sub_000F5D40(to, aab_player->pos);
+        sub_000F5D40(from, o->pos);
+        to[1] -= 15.0f;
+        mask[0] = 2;
+        mask[1] = 2;
+        if (m1_LineHit145DA0(to, from, 0, mask, 0) == -1.0f) {
+            if (e->prevState == 0x3B) {
+                if (e->aiFlags & 1) {
+                    if (sub_001C7EE1() & 3) {
+                        M1_STANDUP2_EXIT_SND(0xD);
+                        return;
+                    }
+                    M1_STANDUP2_EXIT(0x13);
+                    return;
+                }
+                if (sub_001C7EE1() & 1) {
+                    M1_STANDUP2_EXIT(0x11);
+                    return;
+                }
+#define m1_AiGoto113040 m1_AiGoto113040b
+                M1_STANDUP2_EXIT(0xF);
+#undef m1_AiGoto113040
+                return;
+            }
+            if (e->aiFlags & 1) {
+#define m1_AiGoto113040 m1_AiGoto113040c
+                M1_STANDUP2_EXIT(0xF);
+#undef m1_AiGoto113040
+                return;
+            }
+            M1_STANDUP2_EXIT(2);
+        }
+    }
+}

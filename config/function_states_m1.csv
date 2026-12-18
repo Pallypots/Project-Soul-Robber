@@ -1850,3 +1850,4 @@ va,name,state,source,obj,waivers,notes
 0x000e7a20,m1_LoadGauge0E7A20,Structurally compared,src/game/m1_766.c,build/obj_m1/m1_766.obj,,load gauge draw; u64 counter as two signed halves; volatile reads stop ftol hoisting
 0x0004a6a0,m1_MapDraw04A6A0,Structurally compared,src/game/m1_767.c,build/obj_m1/m1_767.obj,,"map screen draw; u64 split, volatile d14 idiv, volatile index read, hang loop helper"
 0x0015dfa0,m1_AiGetUp15DFA0,Structurally compared,src/game/m1_768.c,build/obj_m1/m1_768.obj,,enemy get-up state; float != via plain compare
+0x0015f490,m1_AiAlert15F490,Structurally compared,src/game/m1_768.c,build/obj_m1/m1_768.obj,,"enemy alert check; float == -1 via plain compare, >= for jb"
