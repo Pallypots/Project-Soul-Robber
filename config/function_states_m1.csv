@@ -1852,3 +1852,4 @@ va,name,state,source,obj,waivers,notes
 0x0015dfa0,m1_AiGetUp15DFA0,Structurally compared,src/game/m1_768.c,build/obj_m1/m1_768.obj,,enemy get-up state; float != via plain compare
 0x0015f490,m1_AiAlert15F490,Structurally compared,src/game/m1_768.c,build/obj_m1/m1_768.obj,,"enemy alert check; float == -1 via plain compare, >= for jb"
 0x000cf560,m1_PlayerIs0CF560,Structurally compared,src/game/m1_769.c,build/obj_m1/m1_769.obj,,player condition test; volatile mask stops bt
+0x000e7640,m1_TrailDraw0E7640,Structurally compared,src/game/m1_770.c,build/obj_m1/m1_770.obj,,"trail draw; volatile offset loop, pt[6]-based record view, volatile walk/copy pointers, dim mask volatile"

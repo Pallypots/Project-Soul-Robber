@@ -22,7 +22,10 @@ typedef struct M1Sprite {
     int32_t  u40;
     int32_t  tex[6];            /* +0x44 extra texture handles */
     uint8_t  u5C[0x80 - 0x5C];
-    float    f80;               /* +0x80 */
+    union {
+        float    f80;           /* +0x80 */
+        int32_t  blend80;       /* +0x80 used as an int blend mode by 0xE7640 */
+    };
     uint8_t  u84[4];
     float    speed;             /* +0x88 */
     uint32_t color;             /* +0x8C */
