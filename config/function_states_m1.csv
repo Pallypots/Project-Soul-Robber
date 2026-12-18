@@ -1844,3 +1844,4 @@ va,name,state,source,obj,waivers,notes
 0x00173ce0,m1_TimedMove173CE0,Structurally compared,src/game/m1_759.c,build/obj_m1/m1_759.obj,,timed boss move; regarg timer callees as plain calls; volatile two keeps x*2 multiplies; volatile zero stops 7+3 folding on the k==0 path
 0x00173920,m1_BossIdle173920,Structurally compared,src/game/m1_759.c,build/obj_m1/m1_759.obj,,boss idle phases; regarg callees as plain calls; case-1 mode test nested so the mode-3 block comes first; volatile odd keeps the setge/dec/and/add 2-or-5 pick (cl otherwise uses cmov)
 0x000d6240,m1_ChainStepD6240,Structurally compared,src/game/m1_762.c,build/obj_m1/m1_762.obj,,16-link chain step; volatile pointer reloads fix base pointer and shared tail; x87 vs SSE differs (not compared)
+0x000fa110,m1_OrbitStep0FA110,Structurally compared,src/game/m1_763.c,build/obj_m1/m1_763.obj,,orbit the player; >= compares give the jb branches
