@@ -4,10 +4,10 @@
 | Relocation-aware match | 0 | 0 |
 | Native-integrated | 0 | 0 |
 | Semantic-tested | 0 | 0 |
-| Structurally compared | 7,010 | 1,316,723 |
+| Structurally compared | 7,011 | 1,316,990 |
 | Draft source | 0 | 0 |
 | Analyzed | 0 | 0 |
-| Unanalyzed | 393 | 334,375 |
+| Unanalyzed | 392 | 334,108 |
 | **Game total** | **7,403** | **1,651,098** |
 | Library (not counted) | 2,762 | 484,722 |
 | Unknown owner | 3 | |
