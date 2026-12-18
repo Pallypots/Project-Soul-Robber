@@ -1846,3 +1846,4 @@ va,name,state,source,obj,waivers,notes
 0x000d6240,m1_ChainStepD6240,Structurally compared,src/game/m1_762.c,build/obj_m1/m1_762.obj,,16-link chain step; volatile pointer reloads fix base pointer and shared tail; x87 vs SSE differs (not compared)
 0x000fa110,m1_OrbitStep0FA110,Structurally compared,src/game/m1_763.c,build/obj_m1/m1_763.obj,,orbit the player; >= compares give the jb branches
 0x000233d0,m1_MarkOverlay0233D0,Structurally compared,src/game/m1_764.c,build/obj_m1/m1_764.obj,,"debug marker overlay; volatile pk reload, col, tv, hx, mk pointer"
+0x000253d0,m1_GaugeCmd0253D0,Structurally compared,src/game/m1_765.c,build/obj_m1/m1_765.obj,,progress gauge commands; volatile v for unsigned converts
