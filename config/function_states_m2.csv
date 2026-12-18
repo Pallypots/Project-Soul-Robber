@@ -99,3 +99,4 @@ va,name,state,source,obj,waivers,notes
 0x0009f0f0,m2_ActorMsg9F0F0,Structurally compared,src/game/m2_40.c,build/obj_m2/m2_40.obj,,"Actor message handler; shared anim tail via goto (k/x variables), case 12 placed last to match block order; float a = yaw() gives the fcompi test."
 0x0004fc40,m2_StreamTable4FC40,Structurally compared,src/game/m2_gs4.c,build/obj_m2/m2_gs4.obj,,"Stream table loader (/GS, clto_gs); distinct-type volatile returns keep the three return-0 cookie exits; volatile walk pointers pin the +4 and +0x10 loop bases."
 0x00056a40,m2_SaveStep56A40,Structurally compared,src/game/m2_41.c,build/obj_m2/m2_41.obj,,save game screen step; __movsd for the 0x80-byte header copy; volatile b keeps the sbb/setne message selects
+0x00083d20,m2_SphereStrip083D20,Structurally compared,src/game/m2_42.c,build/obj_m2/m2_42.obj,,"sphere vs triangle strip; int16 sign test, reloaded hit pointer for w stores, copy aliases per edge"
