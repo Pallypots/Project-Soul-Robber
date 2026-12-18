@@ -1835,3 +1835,4 @@ va,name,state,source,obj,waivers,notes
 0x00100700,m1_LockProbe100700,Structurally compared,src/game/m1_755.c,build/obj_m1/m1_755.obj,,lock-on probe; sin/cos helpers declared double so the sums stay on x87; alias keeps both state calls
 0x00103b20,m1_ThrowAim103B20,Structurally compared,src/game/m1_756.c,build/obj_m1/m1_756.obj,,"throw aim check; aim block written in both branches, cl cross-jumps it like the original"
 0x00121540,m1_IdleCheck121540,Structurally compared,src/game/m1_757.c,build/obj_m1/m1_757.obj,,first enemy idle check; volatile hit flag keeps the move-0x11 exit inline; volatile distance is re-read like the original; alias keeps the timer-out call apart
+0x001561f0,m1_AiArc1561F0,Structurally compared,src/game/m1_758.c,build/obj_m1/m1_758.obj,,"arc side test; first pick result compared as double (x87 fucompi+lahf), second as float (ucomiss+lahf); facing helper declared double"
