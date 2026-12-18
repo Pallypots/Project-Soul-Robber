@@ -59,3 +59,63 @@ void *a5b_PoolTake47560(A5bPool13 *p)
         while (sub_001AA520(p->sem) == -1) ;
     return b->data;
 }
+
+typedef struct A5bNode13 { void *_0; struct A5bNode13 *next; void *_8; struct A5bFree13 *blk; } A5bNode13;
+typedef struct A5bFree13 { uint32_t used; void *heap; struct A5bFree13 *next, *prev; uint8_t _10[0x10]; uint32_t size; } A5bFree13;
+typedef struct A5bHeap13 {
+    int32_t topDown; uint8_t *low; uint8_t *high; int32_t freeCount; void *_10; A5bNode13 *freeHead;
+    uint8_t _18[4]; int32_t limit; uint8_t _20[0x10]; int32_t sem;
+} A5bHeap13;
+
+uint8_t *sub_00047240(int low, A5bFree13 *b, uint32_t size);   /* regargs: low=EAX b=ECX size=EBX */
+
+/* 0x00047450: allocate size bytes from the top of the heap. A top-down heap carves a
+   64-byte aligned block just below `high` (fails when that would reach `low`). Otherwise,
+   under the heap lock: while the free list is short, take the highest free block that
+   fits; else walk the block chain down from the last block for the first free one that
+   fits. The block is split by 0x47240 and its data returned (0 when none). */
+void *a5b_HeapAllocTop47450(A5bHeap13 *h, uint32_t size)
+{
+    A5bFree13 *b = 0;
+    A5bFree13 *c;
+    A5bNode13 *n;
+    uint8_t *a, *d, *p;
+    volatile int none;                    /* keeps the not-found exit inline */
+
+    if (h->topDown) {
+        a = (uint8_t *)(((((uintptr_t)h->high - 4) & ~0x3Fu) - size - 0x40) & ~0x3Fu);
+        d = (uint8_t *)(((uintptr_t)a + 0x7F) & ~0x3Fu);
+        if (h->low >= a)
+            return 0;
+        ((A5bFree13 *)a)->heap = h;
+        ((A5bFree13 *)a)->used = 1;
+        ((int32_t *)d)[-1] = 1;
+        return d;
+    }
+    if (h->sem != -1)
+        sub_001AA460(h->sem);
+    if (h->freeCount < h->limit) {
+        for (n = h->freeHead; n; n = n->next) {
+            c = n->blk;
+            if (c->size >= ((size + 0x7F) & ~0x3Fu) && (!b || c > b))
+                b = c;
+        }
+    } else {
+        for (c = (A5bFree13 *)h->high; c; c = c->prev) {
+            if (!(c->used & 1) && c->size >= ((size + 0x7F) & ~0x3Fu)) {
+                b = c;
+                break;
+            }
+        }
+    }
+    none = b == 0;
+    if (none) {
+        if (h->sem != -1)
+            while (sub_001AA520(h->sem) == -1) ;
+        return 0;
+    }
+    p = sub_00047240(0, b, size);
+    if (h->sem != -1)
+        while (sub_001AA520(h->sem) == -1) ;
+    return p + 0x40;
+}
