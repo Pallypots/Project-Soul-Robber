@@ -1856,3 +1856,4 @@ va,name,state,source,obj,waivers,notes
 0x000b4d40,m1_EvWalkB4D40,Structurally compared,src/game/m1_771.c,build/obj_m1/m1_771.obj,,"curve-walk event script; volatile hang loops, volatile range read"
 0x001b5400,m1_SprQuads1B5400,Structurally compared,src/game/m1_773.c,build/obj_m1/m1_773.obj,,"sprite list to quads; volatile float angle args, int-cast pointer compares, volatile walking pointers"
 0x00052520,m1_LoadIcon052520,Structurally compared,src/game/m1_772.c,build/obj_m1/m1_772.obj,,"loading icon frame; __emulu, u64 split, volatile hi word, volatile spin"
+0x001977a0,m1_DebrisBurst1977A0,Structurally compared,src/game/m1_774.c,build/obj_m1/m1_774.obj,,debris burst launch; walk pointer reloaded once per iteration keeps the +0x60 base
