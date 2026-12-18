@@ -1833,3 +1833,4 @@ va,name,state,source,obj,waivers,notes
 0x001391b0,m1_WaitStep1391B0,Structurally compared,src/game/m1_754.c,build/obj_m1/m1_754.obj,,"enemy wait steps; the state-0x20 block written twice, cl cross-jumps it into step 1 like the original"
 0x00139270,m1_WaitStep139270,Structurally compared,src/game/m1_754.c,build/obj_m1/m1_754.obj,,twin of 0x1391B0 (states 0x41/0x16)
 0x00100700,m1_LockProbe100700,Structurally compared,src/game/m1_755.c,build/obj_m1/m1_755.obj,,lock-on probe; sin/cos helpers declared double so the sums stay on x87; alias keeps both state calls
+0x00103b20,m1_ThrowAim103B20,Structurally compared,src/game/m1_756.c,build/obj_m1/m1_756.obj,,"throw aim check; aim block written in both branches, cl cross-jumps it like the original"
